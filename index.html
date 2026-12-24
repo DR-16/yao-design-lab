@@ -1,344 +1,183 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Yao Design Lab</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@300;400;500&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400&family=Instrument+Serif:ital@0;1&family=Italiana&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20260626e" />
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Yao Design Lab</title>
+<style>@view-transition { navigation: auto; }</style>      <!-- said here at once: the style sheet may arrive a moment too late for it -->
+<meta name="description" content="Yao Design Lab: the personal lab of Daniel Rong. Seven works around one fire." />
+<meta name="theme-color" content="#050308" />
+<script>document.documentElement.className = 'fonts-wait'; setTimeout(function () { document.documentElement.classList.remove('fonts-wait'); }, 1300);</script>      <!-- the name waits for its own letters, but not for long; see home.js -->
+<link rel="icon" href="assets/lab/flame.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@300&family=Bodoni+Moda:wght@500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@800&text=WHOIAMYTSLBEXFRD%20&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500&text=%E7%81%AB%E7%84%B0%E7%9A%84%E5%BD%A2%E6%88%90%EF%BC%8C%E4%BB%8E%E4%B8%8D%E5%8F%AA%E6%98%AF%E4%B8%80%E7%A7%8D%E5%85%83%E7%B4%A0%E5%9B%9B%E7%87%83%E7%83%A7%E8%AF%AD%E8%A8%80%E5%90%8C%E5%9B%A2%E6%B2%A1%E6%9C%89%E6%9C%80%E7%BB%88%E7%89%88%E6%9C%AC%E3%80%82%E4%B8%8B%E4%B8%AA&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<link rel="stylesheet" href="assets/lab/lab.css?v=0be691eb" />
+<link rel="stylesheet" href="assets/home/home.css?v=a516a11e" />
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/",
+  "./assets/ai-revolution/object.js": "./assets/ai-revolution/object.js?v=5d95e61c",
+  "./assets/ai-revolution/papercraft.js": "./assets/ai-revolution/papercraft.js?v=67d9b97e",
+  "./assets/ai-revolution/strokes.js": "./assets/ai-revolution/strokes.js?v=fa19541e",
+  "./assets/ai-revolution/things.js": "./assets/ai-revolution/things.js?v=e18d5aac",
+  "./assets/aive/evening.js": "./assets/aive/evening.js?v=dc23bc45",
+  "./assets/aive/object.js": "./assets/aive/object.js?v=76043052",
+  "./assets/compare/body.js": "./assets/compare/body.js?v=d9cfe015",
+  "./assets/compare/car.js": "./assets/compare/car.js?v=8f3be2a4",
+  "./assets/compare/geo.js": "./assets/compare/geo.js?v=d65c11fe",
+  "./assets/compare/mirror.js": "./assets/compare/mirror.js?v=946b9708",
+  "./assets/compare/object.js": "./assets/compare/object.js?v=be45376d",
+  "./assets/compare/world.js": "./assets/compare/world.js?v=1b8c5de9",
+  "./assets/gesture-core/core.js": "./assets/gesture-core/core.js?v=32e8808e",
+  "./assets/gesture-core/hand.js": "./assets/gesture-core/hand.js?v=e1698254",
+  "./assets/gesture-core/object.js": "./assets/gesture-core/object.js?v=0f37c14e",
+  "./assets/gesture-core/rig.js": "./assets/gesture-core/rig.js?v=4c31c316",
+  "./assets/home/about.js": "./assets/home/about.js?v=c2e3e0f6",
+  "./assets/home/lantern.js": "./assets/home/lantern.js?v=16b633d7",
+  "./assets/home/room.js": "./assets/home/room.js?v=f8c26471",
+  "./assets/home/scene.js": "./assets/home/scene.js?v=5f8749c4",
+  "./assets/lab/kit.js": "./assets/lab/kit.js?v=88244c24",
+  "./assets/lessons-in-chemistry/apparatus.js": "./assets/lessons-in-chemistry/apparatus.js?v=b966a0c2",
+  "./assets/lessons-in-chemistry/glass.js": "./assets/lessons-in-chemistry/glass.js?v=0c02eb9b",
+  "./assets/lessons-in-chemistry/object.js": "./assets/lessons-in-chemistry/object.js?v=768a048e",
+  "./assets/lessons-in-chemistry/parts.js": "./assets/lessons-in-chemistry/parts.js?v=c318adbe",
+  "./assets/lessons-in-chemistry/plan.js": "./assets/lessons-in-chemistry/plan.js?v=5aa93f16",
+  "./assets/lessons-in-chemistry/tv.js": "./assets/lessons-in-chemistry/tv.js?v=0a365149",
+  "./assets/still/cloth.js": "./assets/still/cloth.js?v=a0c81ea0",
+  "./assets/still/needle.js": "./assets/still/needle.js?v=6d4a338f",
+  "./assets/still/object.js": "./assets/still/object.js?v=24b082bc",
+  "./assets/whiskey-on-vinyl/object.js": "./assets/whiskey-on-vinyl/object.js?v=cae9b1c2",
+  "./assets/whiskey-on-vinyl/turntable.js": "./assets/whiskey-on-vinyl/turntable.js?v=164f173e"
+} }
+</script>
+<link rel="modulepreload" href="https://unpkg.com/three@0.160.0/build/three.module.js" />
+<link rel="modulepreload" href="assets/lab/kit.js?v=88244c24" />
+<link rel="modulepreload" href="assets/home/scene.js?v=5f8749c4" />
+<link rel="modulepreload" href="assets/home/lantern.js?v=16b633d7" />
 </head>
 <body class="lang-en">
-  <!-- SVG turbulence + displacement filter used to distort the SceneB doubt
-       voices. Defined once, referenced from CSS via filter: url(#fog-distort). -->
-  <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
-    <defs>
-      <filter id="fog-distort" x="-20%" y="-20%" width="140%" height="140%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.045 0.09" numOctaves="2" seed="7" result="noise" />
-        <feDisplacementMap in="SourceGraphic" in2="noise" scale="5.5" xChannelSelector="R" yChannelSelector="G" />
-      </filter>
-    </defs>
-  </svg>
+<script>(function (b) { var l = null; try { l = localStorage.getItem('ydl-lang'); } catch (e) {} b.classList.remove('lang-cn', 'lang-en'); b.classList.add(l === 'cn' || (l !== 'en' && /^zh/i.test(navigator.language || '')) ? 'lang-cn' : 'lang-en'); if (window.WebGL2RenderingContext) b.classList.add('scene-on'); })(document.body);</script>      <!-- before anything is painted: the right language, and not all the chapters at once -->
 
-  <div id="bg">
-    <div class="bg-stripe bg-stripe-1"></div>
-    <div class="bg-stripe bg-stripe-2"></div>
-    <div class="bg-stripe bg-stripe-3"></div>
-    <div class="bg-stripe bg-stripe-4"></div>
-  </div>
+<canvas id="lab" class="lab-canvas" aria-hidden="true"></canvas>
 
+<header class="lab-nav">
+  <a class="lab-home" href="#top">Yao Design Lab<span class="dot">.</span></a>
+  <nav>
+    <a href="#about" data-go="about"><span data-lang="en">About</span><span data-lang="cn">关于</span></a>
+    <a href="#work" data-go="work"><span data-lang="en">Work</span><span data-lang="cn">作品</span></a>
+    <a href="#contact" data-go="contact"><span data-lang="en">Contact</span><span data-lang="cn">联络</span></a>
+  </nav>
+</header>
 
-  <header class="topbar">
-    <div class="brand">Yao Design Lab<span class="dot">.</span></div>
-    <nav class="nav">
-      <a href="#about" data-nav="about"><span data-lang="en">About</span><span data-lang="cn">关于</span></a>
-      <a href="#work"  data-nav="work"><span data-lang="en">Work</span><span data-lang="cn">作品</span></a>
-      <a href="#contact" data-nav="contact"><span data-lang="en">Contact</span><span data-lang="cn">联络</span></a>
-    </nav>
-  </header>
-
-  <main>
-    <section class="hero">
-      <div class="hero-text">
-        <h1 class="hero-title">
-          <span class="hw hw-yao">YAO</span>
-          <em   class="hw hw-design">DESIGN</em>
-          <span class="hw hw-lab" aria-label="LAB">
-            <span>L</span><span>A</span><span>B</span>
-          </span>
-        </h1>
-        <p class="sub hero-slogan">
-          <span data-lang="en">A flame is never<br>made<br>of a single element</span>
-          <span data-lang="cn">火焰的形成<br>从不只是<br>一种元素</span>
-        </p>
-      </div>
-
-      <canvas id="stage"></canvas>
-    </section>
-
-    <!-- Pure-black gateway: a hard cut from the hero's coloured world to the
-         exhibition. No imagery, no decoration — just dark space the viewer
-         falls through before the editorial signage emerges. -->
-    <section class="gateway" aria-hidden="true"></section>
-
-    <!-- Editorial signage: oversized typography in pure black space. Lines
-         reveal one by one as the user scrolls — like walking through a
-         museum vestibule of carved titles before the gallery opens. -->
-    <section class="editorial">
-      <div class="editorial-track">
-        <h2 class="ed-line" data-rev="0"><span data-lang="en">FOUR BURNS</span><span data-lang="cn">四种燃烧</span></h2>
-        <h2 class="ed-line" data-rev="1"><span data-lang="en">FOUR LANGUAGES</span><span data-lang="cn">四种语言</span></h2>
-        <h2 class="ed-line" data-rev="2"><span data-lang="en">FOUR ELEMENTS</span><span data-lang="cn">四种元素</span></h2>
-        <h2 class="ed-line ed-final" data-rev="3"><span data-lang="en">ONE FLAME</span><span data-lang="cn">同一团火</span></h2>
-      </div>
-    </section>
-
-    <!-- Four-category exhibition floor: the four themes laid out side-by-side
-         as a single horizontal directory. Each column shows its category
-         number, name and a vertical column of 9:16 cover placeholders that
-         the user will later replace with real project covers. -->
-    <section id="work" class="exhibition">
-      <div class="ex-grid">
-        <article class="ex-col" data-cat="economy">
-          <div class="ex-meta">
-            <h3 class="ex-name"><span data-lang="en">Economy</span><span data-lang="cn">经济</span></h3>
-          </div>
-          <div class="ex-stack">
-            <a class="cover" href="projects/ai-revolution.html">
-              <img src="assets/projects/economy-ai-revolution.png" alt="The AI Revolution" loading="lazy" />
-              <span class="cover-caption">The AI Revolution</span>
-            </a>
-            <a class="cover" href="projects/compare.html">
-              <img src="assets/projects/economy-car-compare.png" alt="Compare — your auto home" loading="lazy" />
-              <span class="cover-caption">Compare</span>
-            </a>
-          </div>
-        </article>
-        <article class="ex-col" data-cat="emotion">
-          <div class="ex-meta">
-            <h3 class="ex-name"><span data-lang="en">Emotion</span><span data-lang="cn">情感</span></h3>
-          </div>
-          <div class="ex-stack">
-            <a class="cover" href="projects/aive.html">
-              <img src="assets/projects/emotion-ai-girlfriend.png" alt="AIve — an AI you grow with" loading="lazy" />
-              <span class="cover-caption">AIve</span>
-            </a>
-            <a class="cover" href="projects/gesture-core.html">
-              <img src="assets/projects/emotion-gesture-core.png" alt="Gesture Core" loading="lazy" />
-              <span class="cover-caption">Gesture Core</span>
-            </a>
-          </div>
-        </article>
-        <article class="ex-col" data-cat="welfare">
-          <div class="ex-meta">
-            <h3 class="ex-name"><span data-lang="en">Welfare</span><span data-lang="cn">公益</span></h3>
-          </div>
-          <div class="ex-stack">
-            <a class="cover" href="https://dr-16.github.io/lessons-in-chemistry-game/" target="_blank" rel="noopener">
-              <img src="assets/projects/welfare-lessons-chemistry.png" alt="Lessons in Chemistry — a choice story" loading="lazy" />
-              <span class="cover-caption">Lessons in Chemistry</span>
-            </a>
-          </div>
-        </article>
-        <article class="ex-col" data-cat="creative">
-          <div class="ex-meta">
-            <h3 class="ex-name"><span data-lang="en">Creative</span><span data-lang="cn">创意</span></h3>
-          </div>
-          <div class="ex-stack">
-            <a class="cover" href="projects/whiskey-on-vinyl.html">
-              <img src="assets/projects/creative-whiskey.png" alt="Whiskey on Vinyl" loading="lazy" />
-              <span class="cover-caption">Whiskey on Vinyl</span>
-            </a>
-            <a class="cover" href="https://dr-16.github.io/still-site/" target="_blank" rel="noopener">
-              <img src="assets/projects/creative-still.png" alt="STILL" loading="lazy" />
-              <span class="cover-caption">STILL</span>
-            </a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- Contact — sits at the very bottom of the homepage. The CONTACT link
-         in the topbar scrolls here (smooth-pan handled in main.js by the
-         existing data-nav="contact" handler). Plain typography on black,
-         matches the gallery mood; rows are easy to extend later. -->
-    <section id="contact" class="contact">
-      <div class="contact-inner">
-        <p class="contact-eyebrow"><span data-lang="en">Contact</span><span data-lang="cn">联络</span></p>
-        <h2 class="contact-name">Daniel R<span class="contact-loc">  ·  CA</span></h2>
-        <dl class="contact-rows">
-          <div class="contact-row">
-            <dt>WeChat</dt>
-            <dd>yj0919jy</dd>
-          </div>
-          <div class="contact-row is-empty">
-            <dt>TikTok</dt>
-            <dd>—</dd>
-          </div>
-          <div class="contact-row is-empty">
-            <dt>Instagram</dt>
-            <dd>—</dd>
-          </div>
-        </dl>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- ===== ABOUT VIEW ===== Triggered by clicking the top cylinder ring (WHO I AM).
-       Sits on top of the hero, fades in via .active. Contains a black frosted backdrop,
-       a separate WebGL canvas for liquid-glass flame + particle portrait, and a
-       CSS-3D "spiral staircase" of text that rotates as you scroll inside the view. -->
-  <section id="aboutView" class="about-view" aria-hidden="true">
-    <button class="about-close" type="button" id="aboutClose">
-      <span class="about-close-arrow">←</span>
-      <span class="about-close-label" data-lang="en">Back</span>
-      <span class="about-close-label" data-lang="cn">返回</span>
-    </button>
-
-    <canvas id="aboutStage" class="about-stage"></canvas>
-
-    <!-- internal scroller drives the staircase rotation -->
-    <div class="about-scroll" id="aboutScroll">
-      <div class="about-scroll-inner">
-        <!-- spiral staircase of text panels; rotateY set per panel, container rotateY animated on scroll -->
-        <div class="staircase" id="staircase">
-         <div class="staircase-rotor" id="staircaseRotor">
-          <!-- DNA spiral: each step rises 110px and rotates 60° from the previous one.
-               step 1 sits lowest, step 6 sits highest. Container scrolls + rotates together. -->
-          <div class="step" style="--ry: 0deg;   --ty: 275px">
-            <p class="step-num">01</p>
-            <h3 data-lang="en">Turning Ideas Into Things</h3>
-            <h3 data-lang="cn">把想法变成事物</h3>
-            <p data-lang="en">Most of my projects begin as simple thoughts. Building them helps me understand what works, what fails.</p>
-            <p data-lang="cn">我的大多数项目，都从一个简单的想法开始。把它们做出来，才能看清什么行得通、什么不行。</p>
-          </div>
-          <div class="step" style="--ry: 60deg;  --ty: 165px">
-            <p class="step-num">02</p>
-            <h3 data-lang="en">Curiosity Has Always Been My Motivation</h3>
-            <h3 data-lang="cn">好奇心一直是我的动力</h3>
-            <p data-lang="en">Business, technology, design, and psychology are the areas of mine. Exploring different areas often leads to unexpected connections and new possibilities.</p>
-            <p data-lang="cn">商业、技术、设计与心理学，是我关切的几个领域。在它们之间穿行，常常带来意想不到的连接和崭新的可能。</p>
-          </div>
-          <div class="step" style="--ry: 120deg; --ty: 55px">
-            <p class="step-num">03</p>
-            <h3 data-lang="en">Creation Is How I Learn</h3>
-            <h3 data-lang="cn">创造是我学习的方式</h3>
-            <p data-lang="en">I was born in 2009. Since the age of fifteen, creating value has become one of the ways I define myself.</p>
-            <p data-lang="cn">我出生于 2009 年。从十五岁起，创造价值成为我定义自己的方式之一。</p>
-          </div>
-          <div class="step" style="--ry: 180deg; --ty: -55px">
-            <p class="step-num">04</p>
-            <h3 data-lang="en">&ldquo;Don&rsquo;t Ever Leave Yourself Behind Today&rdquo;</h3>
-            <h3 data-lang="cn">&ldquo;别把今天的自己留在身后&rdquo;</h3>
-            <p data-lang="en">Each step forward helps build the future I want to live in, a world full of act, now i am better.</p>
-            <p data-lang="cn">每一步向前，都在搭建我想要生活的未来——一个充满行动的世界。此刻的我，更好了。</p>
-          </div>
-          <div class="step" style="--ry: 240deg; --ty: -165px">
-            <p class="step-num">05</p>
-            <h3 data-lang="en">I Am Still Figuring Things Out</h3>
-            <h3 data-lang="cn">我还在摸索</h3>
-            <p data-lang="en">YAO FLAME LAB is here due to It is a record of exploration experimentation and continuous learning.</p>
-            <p data-lang="cn">YAO FLAME LAB 之所以存在，因为它是一份关于探索、实验与持续学习的记录。</p>
-          </div>
-          <div class="step step-final" style="--ry: 300deg; --ty: -275px">
-            <p class="step-num">06</p>
-            <h3 data-lang="en">This Is Daniel Rong</h3>
-            <h3 data-lang="cn">他是 Daniel Rong</h3>
-            <p data-lang="en">A young creator<br>A persistent builder<br>A 16 years old from West Vancouver<br><br>Still learning<br>Still exploring<br>Still building</p>
-            <p data-lang="cn">一个年轻的创作者<br>一个执着的建造者<br>一个来自西温哥华的 16 岁少年<br><br>仍在学习<br>仍在探索<br>仍在创造</p>
-          </div>
-
-         </div>
-
-        </div>
-        <div class="about-end">
-          <p data-lang="en">— End of section. Scroll up to revisit, or close to return.</p>
-          <p data-lang="cn">— 段落结束。向上滚动可重看，或点关闭返回主页。</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- SceneB "doubt voices": 8 scattered phrases that materialize progressively
-         as the user advances through corridor panels 1→4 (2 per panel, all 8 by
-         panel 4). They sit on a lower z than corridor frames + centre lines, so
-         any overlap is naturally muted by the backdrop-blur of the frames. -->
-    <div class="scene-b-fog" id="sceneBFog" aria-hidden="true">
-      <span class="fog-word c-violet" style="--x: 8vw;  --y: 16vh; --rot: -8deg;  --scale: 1.4;">Too young</span>
-      <span class="fog-word c-yellow" style="--x: 88vw; --y: 12vh; --rot:  6deg;  --scale: 1.2;">Impossible</span>
-      <span class="fog-word c-red"    style="--x: 14vw; --y: 36vh; --rot:-14deg;  --scale: 1.5;">Not practical</span>
-      <span class="fog-word c-blue"   style="--x: 84vw; --y: 32vh; --rot: 10deg;  --scale: 1.3;">Maybe one day</span>
-      <span class="fog-word c-yellow" style="--x: 11vw; --y: 64vh; --rot:  4deg;  --scale: 1.1;">Nobody cares</span>
-      <span class="fog-word c-violet" style="--x: 90vw; --y: 68vh; --rot: -6deg;  --scale: 1.6;">Unfinished</span>
-      <span class="fog-word c-blue"   style="--x: 20vw; --y: 88vh; --rot: 12deg;  --scale: 1.2;">What if it fails</span>
-      <span class="fog-word c-red"    style="--x: 74vw; --y: 86vh; --rot: -8deg;  --scale: 1.0;">Someone already did it</span>
-    </div>
-
-    <!-- SceneB centre lines: 4 lines that accumulate as the user advances
-         through corridor panels 1→4. Panel 1 → line 1; panel 4 → all 4 lines.
-         Scrolling back removes lines. -->
-    <div class="scene-b-lines" id="sceneBLines" aria-hidden="true">
-      <p>
-        <span data-lang="en">Too Many Ideas&hellip;</span>
-        <span data-lang="cn">我经常思考很多</span>
-      </p>
-      <p>
-        <span data-lang="en">Not Everything Becomes Reality</span>
-        <span data-lang="cn">但并非所有都会成真</span>
-      </p>
-      <p>
-        <span data-lang="en">However The Process Changed Me</span>
-        <span data-lang="cn">即使如此 过程改变了我</span>
-      </p>
-      <p>
-        <span data-lang="en">So I Built This Lab</span>
-        <span data-lang="cn">于是我建造了这个实验室</span>
-      </p>
-    </div>
-
-    <!-- ===== SCENE B: WHY THIS LAB EXISTS =====
-         Lives at the top level of the about view (NOT inside .staircase) so
-         its `position: fixed` resolves against the viewport, not against the
-         staircase's transform context. 4 panels alternating left/right; the
-         track is pulled forward via translateZ on scroll. -->
-    <div class="corridor-stage" id="corridorStage">
-      <div class="corridor-track" id="corridorTrack">
-        <div class="corridor-step" style="--tx: -420px; --tz: -300px">
-          <p class="step-num">01</p>
-          <p class="step-placeholder">Panel 01 · placeholder</p>
-        </div>
-        <div class="corridor-step" style="--tx:  420px; --tz: -800px">
-          <p class="step-num">02</p>
-          <p class="step-placeholder">Panel 02 · placeholder</p>
-        </div>
-        <div class="corridor-step" style="--tx: -420px; --tz: -1300px">
-          <p class="step-num">03</p>
-          <p class="step-placeholder">Panel 03 · placeholder</p>
-        </div>
-        <div class="corridor-step" style="--tx:  420px; --tz: -1800px">
-          <p class="step-num">04</p>
-          <p class="step-placeholder">Panel 04 · placeholder</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- subtle scroll hint at first open -->
-    <div class="about-hint" id="aboutHint">
-      <span data-lang="en">Scroll to rotate</span>
-      <span data-lang="cn">滚动以旋转</span>
+<main>
+  <section class="poster" id="top">
+    <div class="stage">
+      <h1 aria-label="Yao Design Lab">
+        <span class="w-yao" aria-hidden="true">YAO</span>
+        <em class="w-design" aria-hidden="true">DESIGN</em>
+        <span class="w-lab" aria-hidden="true"><i>L</i><i>A</i><i>B</i></span>
+      </h1>
+      <p class="slogan"><span data-lang="en">A flame is never<br/>made<br/>of a single element</span><span data-lang="cn">火焰的形成<br/>从不只是<br/>一种元素</span></p>
     </div>
   </section>
 
-  <!-- Phone-portrait hint: shows ONLY on touch-primary devices held in
-       portrait. CSS media query controls visibility — no UA sniffing.
-       Fades itself out via JS after a few seconds so it doesn't nag. -->
-  <div class="rotate-hint" id="rotateHint" aria-hidden="true">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <rect x="3"  y="7" width="13" height="10" rx="1.5"></rect>
-      <rect x="17" y="9" width="4"  height="6"  rx="1"></rect>
-      <path d="M8 21 a8 8 0 0 0 8 -8" stroke-dasharray="2 2"></path>
-    </svg>
-    <span data-lang="en">Rotate to landscape for the full experience</span>
-    <span data-lang="cn">横屏观看效果最佳</span>
-  </div>
+  <section class="burns" id="burns">
+    <div class="stage">
+      <h2><span data-lang="en">Four burns</span><span data-lang="cn">四种燃烧</span></h2>
+      <h2><span data-lang="en">Four languages</span><span data-lang="cn">四种语言</span></h2>
+      <h2><span data-lang="en">Four elements</span><span data-lang="cn">四种元素</span></h2>
+      <h2><span data-lang="en">One flame</span><span data-lang="cn">同一团火</span></h2>
+      <div class="names" aria-hidden="true">
+        <b class="emotion"><span data-lang="en">Emotion</span><span data-lang="cn">情感</span></b>
+        <b class="economy"><span data-lang="en">Economy</span><span data-lang="cn">经济</span></b>
+        <b class="welfare"><span data-lang="en">Welfare</span><span data-lang="cn">公益</span></b>
+        <b class="creative"><span data-lang="en">Creative</span><span data-lang="cn">创意</span></b>
+      </div>
+    </div>
+  </section>
 
-  <div class="lang-switch" id="langSwitch" aria-label="Language switch">
-    <button type="button" data-set-lang="en" class="active">EN</button>
-    <span class="lang-divider">/</span>
-    <button type="button" data-set-lang="cn">中文</button>
-  </div>
+  <section class="works" id="work">
+    <div class="stage">
+      <article class="work economy" data-work="ai-revolution">
+        <a class="cover" href="projects/ai-revolution.html" tabindex="-1" aria-hidden="true"><img src="assets/home/covers/economy-ai-revolution.jpg" width="320" height="320" alt="" loading="lazy" /></a>
+        <p class="el"><span data-lang="en">Economy</span><span data-lang="cn">经济</span></p>
+        <h3><a href="projects/ai-revolution.html">The AI Revolution</a></h3>
+        <p><span data-lang="en">A small game you can play. Finish high school in 2026, make four decisions, and see where ten years of AI leave you.</span><span data-lang="cn">一个能玩的小游戏。2026 年高中毕业，做四个决定，看看 AI 的十年把你带到哪里。</span></p>
+        <a class="go" href="projects/ai-revolution.html"><span data-lang="en">See how it was made</span><span data-lang="cn">看它是怎么做的</span></a>
+      </article>
+      <article class="work economy" data-work="compare">
+        <a class="cover" href="projects/compare.html" tabindex="-1" aria-hidden="true"><img src="assets/home/covers/economy-car-compare.jpg" width="320" height="320" alt="" loading="lazy" /></a>
+        <p class="el"><span data-lang="en">Economy</span><span data-lang="cn">经济</span></p>
+        <h3><a href="projects/compare.html">Compare</a></h3>
+        <p><span data-lang="en">For people who don’t know cars. Type two models and get one report, side by side.</span><span data-lang="cn">给不懂车的人。输入两款车名，得到一份左右并列的对比报告。</span></p>
+        <a class="go" href="projects/compare.html"><span data-lang="en">Get in the car</span><span data-lang="cn">上车看看</span></a>
+      </article>
+      <article class="work emotion" data-work="aive">
+        <a class="cover" href="projects/aive.html" tabindex="-1" aria-hidden="true"><img src="assets/home/covers/emotion-ai-girlfriend.jpg" width="320" height="320" alt="" loading="lazy" /></a>
+        <p class="el"><span data-lang="en">Emotion</span><span data-lang="cn">情感</span></p>
+        <h3><a href="projects/aive.html">AIve</a></h3>
+        <p><span data-lang="en">A chat companion that runs only on your own computer. She has moods, remembers things, and takes her time.</span><span data-lang="cn">一个只跑在你自己电脑上的聊天伴侣。她有情绪，会记事，要慢慢才熟。</span></p>
+        <a class="go" href="projects/aive.html"><span data-lang="en">Look into her room</span><span data-lang="cn">去她房间看看</span></a>
+      </article>
+      <article class="work emotion" data-work="gesture-core">
+        <a class="cover" href="projects/gesture-core.html" tabindex="-1" aria-hidden="true"><img src="assets/home/covers/emotion-gesture-core.jpg" width="320" height="320" alt="" loading="lazy" /></a>
+        <p class="el"><span data-lang="en">Emotion</span><span data-lang="cn">情感</span></p>
+        <h3><a href="projects/gesture-core.html">Gesture Core</a></h3>
+        <p><span data-lang="en">Raise a hand to the camera and conduct fifteen thousand points of light.</span><span data-lang="cn">对着摄像头抬起手，隔空指挥一万五千颗发光的粒子。</span></p>
+        <a class="go" href="projects/gesture-core.html"><span data-lang="en">Raise your hand</span><span data-lang="cn">抬起手</span></a>
+      </article>
+      <article class="work welfare" data-work="lessons-in-chemistry">
+        <a class="cover" href="projects/lessons-in-chemistry.html" tabindex="-1" aria-hidden="true"><img src="assets/home/covers/welfare-lessons-chemistry.jpg" width="320" height="320" alt="" loading="lazy" /></a>
+        <p class="el"><span data-lang="en">Welfare</span><span data-lang="cn">公益</span></p>
+        <h3><a href="projects/lessons-in-chemistry.html">Lessons in Chemistry</a></h3>
+        <p><span data-lang="en">A game based on Bonnie Garmus’s novel. You are a woman chemist in 1952. At every fork, you choose.</span><span data-lang="cn">改编自 Bonnie Garmus 的小说。你是 1952 年的一位女化学家，走到岔路口，由你来选。</span></p>
+        <a class="go" href="projects/lessons-in-chemistry.html"><span data-lang="en">Enter the lab</span><span data-lang="cn">走进实验室</span></a>
+      </article>
+      <article class="work creative" data-work="whiskey-on-vinyl">
+        <a class="cover" href="projects/whiskey-on-vinyl.html" tabindex="-1" aria-hidden="true"><img src="assets/home/covers/creative-whiskey.jpg" width="320" height="320" alt="" loading="lazy" /></a>
+        <p class="el"><span data-lang="en">Creative</span><span data-lang="cn">创意</span></p>
+        <h3><a href="projects/whiskey-on-vinyl.html">Whiskey on Vinyl</a></h3>
+        <p><span data-lang="en">A bar that hasn’t been built yet. Walk in, sit down, and stay for one side of a record.</span><span data-lang="cn">一间还没建的酒吧。走进去，坐下来，听完一面唱片。</span></p>
+        <a class="go" href="projects/whiskey-on-vinyl.html"><span data-lang="en">Walk in</span><span data-lang="cn">走进去</span></a>
+      </article>
+      <article class="work creative" data-work="still">
+        <a class="cover" href="projects/still.html" tabindex="-1" aria-hidden="true"><img src="assets/home/covers/creative-still.jpg" width="320" height="320" alt="" loading="lazy" /></a>
+        <p class="el"><span data-lang="en">Creative</span><span data-lang="cn">创意</span></p>
+        <h3><a href="projects/still.html">STILL</a></h3>
+        <p><span data-lang="en">A quiet T-shirt brand with nothing printed on the front. The brand is a class exercise. The website is real.</span><span data-lang="cn">一个安静的 T 恤品牌，正面不印 logo。品牌是一次课堂作业，网站是真的。</span></p>
+        <a class="go" href="projects/still.html"><span data-lang="en">Follow the thread</span><span data-lang="cn">跟着线走</span></a>
+      </article>
+      <nav class="index" aria-label="Works">
+        <a href="#ai-revolution">The AI Revolution</a><a href="#compare">Compare</a><a href="#aive">AIve</a><a href="#gesture-core">Gesture Core</a><a href="#lessons-in-chemistry">Lessons in Chemistry</a><a href="#whiskey-on-vinyl">Whiskey on Vinyl</a><a href="#still">STILL</a>
+      </nav>
+    </div>
+  </section>
 
-  <div class="cursor" id="cursor"></div>
+  <section class="contact" id="contact">
+    <div class="contact-in">
+      <h2 class="last"><span data-lang="en">There is no final version.<br/>Only the next one.</span><span data-lang="cn">没有最终版本。<br/>只有下一个。</span></h2>
+      <dl>
+        <dt><span data-lang="en">Name</span><span data-lang="cn">名字</span></dt><dd>Daniel R, CA</dd>
+        <dt>WeChat</dt><dd>yj0919jy</dd>
+        <dt>TikTok</dt><dd class="none">—</dd>
+        <dt>Instagram</dt><dd class="none">—</dd>
+      </dl>
+    </div>
+  </section>
+</main>
 
-  <!-- Three.js via CDN, browser-only -->
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
-      }
-    }
-  </script>
-  <script type="module" src="main.js?v=20260626j"></script>
+<div class="into" id="into" aria-hidden="true"></div>
+<div id="aboutRoot"></div>
+
+<div class="lab-lang" aria-label="Language">
+  <button type="button" data-set-lang="en">EN</button><button type="button" data-set-lang="cn">中文</button>
+</div>
+
+<script src="assets/lab/page.js?v=dbaaba54" onerror="document.body.classList.remove('scene-on')"></script>
+<script src="assets/home/home.js?v=0fb93709"></script>
 </body>
 </html>

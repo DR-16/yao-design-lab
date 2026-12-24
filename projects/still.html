@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>STILL · 一根针，一根线 — Yao Design Lab</title>
+<style>@view-transition { navigation: auto; }</style>      <!-- said here at once: the style sheet may arrive a moment too late for it -->
+<meta name="description" content="STILL: a class project. The brand does not exist. The website does." />
+<meta name="theme-color" content="#233448" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,500&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500&text=Yao%20Design%20Lab.&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400&display=swap&text=%E2%80%94%E3%80%82%E4%B8%80%E4%B8%8D%E4%B9%9F%E4%BA%86%E4%BA%8B%E4%BB%B6%E4%BE%9D%E5%81%9A%E5%88%B0%E5%88%BB%E5%8A%A8%E5%8D%B0%E5%93%97%E5%96%A7%E5%9B%9B%E5%9C%A8%E5%A7%8B%E5%AE%89%E5%AE%B9%E5%B0%9A%E5%B0%B1%E5%B8%83%E5%BA%A6%E5%BC%80%E5%BE%88%E5%BF%AB%E6%80%A7%E6%81%A4%E6%90%AD%E6%94%B6%E6%96%99%E6%97%B6%E6%98%93%E6%98%AF%E6%9C%89%E6%9C%8D%E6%AC%A1%E6%AD%A3%E7%84%B6%E7%8E%B0%E7%94%A8%E7%9A%84%E7%A6%BB%E7%A7%8D%E7%A8%80%E7%A9%BF%E8%A1%A3%E8%BF%87%E8%BF%99%E8%BF%BD%E9%80%9F%E9%82%A3%E9%85%8D%E9%87%8C%E9%92%88%E9%9D%99%E9%9D%A2%EF%BC%8C" rel="stylesheet" data-noto />
+<link rel="stylesheet" href="../assets/lab/lab.css?v=0be691eb" />
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/",
+  "../assets/lab/kit.js": "../assets/lab/kit.js?v=88244c24",
+  "../assets/still/cloth.js": "../assets/still/cloth.js?v=a0c81ea0",
+  "../assets/still/needle.js": "../assets/still/needle.js?v=6d4a338f",
+  "../assets/still/scene.js": "../assets/still/scene.js?v=7fb3d512",
+  "../assets/still/shirts.js": "../assets/still/shirts.js?v=8c10a67d"
+} }
+</script>
+<link rel="modulepreload" href="https://unpkg.com/three@0.160.0/build/three.module.js" />
+<link rel="modulepreload" href="../assets/lab/kit.js?v=88244c24" />
+<link rel="modulepreload" href="../assets/still/scene.js?v=7fb3d512" />
+<link rel="modulepreload" href="../assets/still/cloth.js?v=a0c81ea0" />
+<link rel="modulepreload" href="../assets/still/needle.js?v=6d4a338f" />
+<link rel="modulepreload" href="../assets/still/shirts.js?v=8c10a67d" />
+
+<style>
+  :root {
+    --navy: #26384C; --deep: #1A2535; --rose: #C89B96; --rose-soft: #DDB7B1; --ivory: #FAF7F2; --warm: #F2EDE5; --ink: #20242A; --ink-2: #41454B;
+    --lab-accent: var(--rose); --lab-ink: #F6F1E9; --lab-dim: rgba(246,241,233,.80); --lab-line: rgba(246,241,233,.30); --lab-glass: rgba(26,37,53,.80); --lab-shade: rgba(26,37,53,.0);
+    --display: "Cormorant Garamond", "Noto Serif SC", "Songti SC", Georgia, serif;
+    --text: "Inter", "PingFang SC", "Hiragino Sans GB", system-ui, sans-serif;
+    --mm: min(1.425vh, 1.93vw);                         /* one millimetre of the first picture on screen; scene.js uses the same sum */
+  }
+  @supports (height: 1lvh) { :root { --mm: min(1.425lvh, 1.93vw); } }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--navy); color: var(--ivory); font-family: var(--text); font-weight: 400; line-height: 1.7; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+  body { overflow-x: clip; }
+  a { color: inherit; }
+  ::selection { background: var(--rose); color: var(--deep); }
+
+  /* the frame follows the light: ink on a bright picture, ivory on a dark one */
+  body.day { --lab-ink: var(--ink); --lab-dim: #2a2e35; --lab-line: rgba(32,36,42,.26); --lab-glass: rgba(250,247,242,.82); }
+  .lab-nav, .lab-home, .lab-name, .lab-lang, .lab-lang button, .lab-enter { transition: color .35s, background-color .35s, border-color .35s, transform .25s, box-shadow .25s; }
+  body.day .lab-lang button.active { background: rgba(32,36,42,.10); }
+  body.day .lab-enter { border-color: rgba(32,36,42,.55); }
+  body.day .lab-enter:hover { box-shadow: 0 10px 26px rgba(60,48,40,.22); }
+  .lab-home .dot { color: var(--rose); } body.day .lab-home .dot { color: #9A5F59; }
+  .lab-enter { font-family: var(--text); }
+  .lab-nav::before { display: none; } body:not(.scene-on) .lab-nav { background: rgba(26,37,53,.93); } body:not(.scene-on) { --lab-glass: rgba(26,37,53,.88); }      /* the flat page has ivory chapters: there the bar brings its own ground */
+  body .lab-name { color: rgba(246,241,233,.92); } body.day-r .lab-name { color: #2a2e35; }
+  .lab-home, .lab-name { position: relative; }                          /* where the picture under them is neither light nor dark, the corner gets a soft shade, no deeper than the words need (--shade, set below) */
+  .lab-home::before, .lab-name::before, .lab-home::after, .lab-name::after { content: ""; position: absolute; inset: -80px -170px -44px; z-index: -1; background: radial-gradient(closest-side, rgba(26,37,53,.82), rgba(26,37,53,.58) 48%, rgba(26,37,53,.16) 78%, rgba(26,37,53,0)); opacity: 0; transition: opacity .35s; pointer-events: none; }
+  .lab-home::after, .lab-name::after { background: radial-gradient(closest-side, rgba(247,243,236,.70), rgba(247,243,236,.46) 48%, rgba(247,243,236,.12) 78%, rgba(247,243,236,0)); }
+  body:not(.day) .lab-home::before, body:not(.day-r) .lab-name::before, body.day .lab-home::after, body.day-r .lab-name::after { opacity: var(--shade, 0); }
+
+  /* ---------------------------------------------------------- the film */
+  .film { position: relative; }
+  .scene-on .film { height: 1746vh; }                       /* MARKS below: the film is 1.176 long, 14 screens for every 1, and one screen to stand on */
+  .stage { position: relative; z-index: 2; }
+  .scene-on .stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+  @supports (height: 1svh) { .scene-on .stage { height: 100svh; } }
+
+  h1, h2, h3, .big { font-family: var(--display); font-weight: 300; line-height: 1.12; letter-spacing: -.005em; }
+  .lang-cn .big, .lang-cn h2 { letter-spacing: .01em; line-height: 1.32; }
+  .beat p { font-size: 16.5px; line-height: 1.75; }
+  .lang-cn .beat p { font-size: 16.5px; line-height: 1.8; }
+  .beat .big { font-size: clamp(38px, 4.5vw, 74px); }
+  .lang-cn .beat .big { font-size: clamp(32px, 3.45vw, 56px); }
+  .beat .big + p { margin-top: 1.1em; }
+  .beat p, .beat li, .beat .big, .end p, .end .big { text-wrap: balance; }
+  br.m { display: none; } .w { display: inline-block; }                        /* Chinese lines end after a comma or a full stop, never inside a word */
+  .ink { color: var(--ink); }
+  .note { opacity: .86; }
+
+  .scene-on .beat { position: absolute; left: 7vw; width: min(34vw, 520px); opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity .18s, transform .5s cubic-bezier(.2,.7,.2,1), visibility 0s .18s; }
+  .scene-on .beat.on { opacity: 1; visibility: visible; transform: none; transition: opacity .6s .2s, transform .9s cubic-bezier(.2,.7,.2,1) .2s, visibility 0s; }      /* the old words go before the new ones come */
+
+  /* the first picture: the needle is the I */
+  .scene-on .title { left: 0; right: 0; width: auto; text-align: center; top: 0; bottom: 0; }
+  .title h1 { --fs: 20.6; font-size: calc(var(--fs) * var(--mm)); line-height: 0; letter-spacing: 0; white-space: nowrap; }
+  .scene-on .title h1 { position: absolute; left: 0; right: 0; top: calc(50vh + (14.3 - .3185 * var(--fs)) * var(--mm)); display: grid; grid-template-columns: 1fr calc(5.0 * var(--mm)) 1fr; }
+  @supports (height: 1lvh) { .scene-on .title h1 { top: calc(50lvh + (14.3 - .3185 * var(--fs)) * var(--mm)); } }
+  .title h1 span:first-child { text-align: right; } .title h1 span:last-child { text-align: left; } .title h1 i { font-style: normal; }
+  .title h1 i { transition: opacity .9s .35s; } .scene-on .title h1 i { display: flex; justify-content: center; }        /* the printed I is wider than its column: let it stand out on both sides */
+  .scene-lit .title h1 i { opacity: 0; }                              /* the printed I gives way to the needle */
+  .scene-on .title .what { position: absolute; left: 0; right: 0; top: calc(50vh + 24.2 * var(--mm)); padding: 0 24px; }
+  @supports (height: 1lvh) { .scene-on .title .what { top: calc(50lvh + 24.2 * var(--mm)); } }
+  .title .what { font-size: clamp(17px, 1.42vw, 21px); line-height: 1.6; }
+  .title .what small { display: block; margin-top: 4px; font-size: 14.5px; line-height: 1.6; color: var(--lab-dim); }
+  .hint { display: none; }
+  .scene-on .hint { display: block; position: absolute; left: 0; right: 0; bottom: 30px; text-align: center; font-size: 13.5px; color: var(--lab-dim); opacity: 0; transition: opacity .6s; }
+  .scene-on .hint.on { opacity: 1; }
+
+  .loud { top: 27vh; } .begin { top: 17vh; } .name { top: 16vh; } .name .pos { font-family: var(--display); font-style: italic; font-size: 1.35em; }
+  .cloth { top: 15vh; } .cloth .big, .lang-cn .cloth .big { font-size: clamp(54px, 6.6vw, 108px); line-height: 1; }
+  .cloth p { margin-top: .9em !important; }
+  .scene-on .echo { top: 13vh; }
+  .scene-on .echo::before { content: ""; position: absolute; inset: -70px -110px -80px -120px; z-index: -1; background: radial-gradient(closest-side, rgba(18,27,41,.72), rgba(18,27,41,.0)); }
+
+  .scene-on .whisper::before { content: ""; position: absolute; inset: -100px -60px -80px -240px; z-index: -1; background: radial-gradient(closest-side, rgba(247,243,236,.66), rgba(247,243,236,.58) 45%, rgba(247,243,236,.24) 75%, rgba(247,243,236,0)); }            /* the light wanders behind these words: a thin mist keeps them readable */
+
+  /* on the wall under the shirts */
+  .scene-on .four { left: 0; right: 0; width: auto; text-align: center; top: 73.5vh; }
+  .lang-cn .four .big { font-size: clamp(34px, 3.6vw, 60px); }
+  .scene-on .refuse { left: 0; right: 0; width: auto; top: 71.5vh; text-align: center; }
+  .refuse h2 { font-size: clamp(30px, 2.9vw, 46px); }
+  .refuse ol { list-style: none; margin-top: 2.6vh; }
+  .scene-on .refuse ol { display: grid; grid-template-columns: repeat(4, 1fr); width: calc(4 * min(33.17vh, 23.74vw)); margin-left: auto; margin-right: auto; }
+  .refuse li { font-family: var(--display); font-size: clamp(19px, 1.55vw, 25px); font-weight: 400; line-height: 1.35; padding: 0 .3em; }
+  .lang-cn .refuse li { font-size: clamp(17px, 1.32vw, 21px); line-height: 1.6; }
+  @media (min-width: 721px) and (max-width: 920px) { .lang-cn .refuse li { font-size: 16px; padding: 0; } }
+  .scene-on .refuse li { opacity: 0; transform: translateY(8px); transition: opacity .16s, transform .8s; }
+  .scene-on .refuse li.on { opacity: 1; transform: none; transition: opacity .55s .18s, transform .8s .18s; }
+
+  .scene-on .hour { left: 0; right: 0; width: auto; top: 71vh; text-align: center; }
+  .beat .clock { font-family: var(--display); font-weight: 300; font-size: clamp(54px, 6.2vw, 104px); line-height: 1; font-variant-numeric: lining-nums tabular-nums; letter-spacing: .01em; transition: color .7s; }
+  .beat .date { font-size: 15px; line-height: 1.5; margin-top: .5vh; transition: color .5s, opacity .4s; } .turning .date { opacity: 0; }
+  .scene-on .hours { position: relative; height: 7.5em; margin-top: 1.4vh; }
+  .hours p { transition: opacity .16s, color .7s; } .hours p.on { transition: opacity .5s .18s, color .7s; }
+  .scene-on .hours p { position: absolute; left: 50%; top: 0; width: min(92vw, 36em); transform: translateX(-50%); opacity: 0; }
+  .scene-on .hours p.on { opacity: 1; }
+
+  /* ----------------------------------------------------------- the end */
+  .end { position: relative; z-index: 2; color: var(--ivory); }
+  .scene-on .end { min-height: 100vh; margin-top: 118vh; display: flex; align-items: center; padding: 0 7vw; }
+  .at-end .lab-enter { opacity: 0; visibility: hidden; transition: opacity .4s, visibility 0s .4s; }            /* the same link stands beside the needle */
+  .scene-on .end > div { opacity: 0; pointer-events: none; transition: opacity .7s; } .scene-on .end.on > div, .scene-on .end:focus-within > div { opacity: 1; pointer-events: auto; }
+  .end .big { font-size: clamp(42px, 5vw, 82px); }
+  .lang-cn .end .big { font-size: clamp(36px, 4vw, 64px); }
+  .end p { max-width: min(29em, 36vw); margin-top: 1em; font-size: 17px; line-height: 1.75; }
+  .open { display: inline-flex; align-items: baseline; gap: .6em; margin-top: 1.7em; padding: .82em 1.6em .86em; border: 1px solid var(--rose-soft); color: var(--ivory); text-decoration: none; font-size: 17px; line-height: 1.4; background: rgba(26,37,53,.35); transition: background .35s, color .35s, border-color .35s; }
+  .open:hover { background: var(--rose-soft); color: var(--deep); }
+  .open .arr { transition: transform .3s; } .open:hover .arr { transform: translateX(5px); }
+  .lab-next { padding: 16vh 6vw 6vh; } .scene-on .lab-next { margin-top: 12vh; }
+  .lab-next b { font-family: var(--display); font-weight: 300; }
+  .foot { position: relative; z-index: 2; text-align: center; padding: 0 5vw 40px; font-size: 14px; color: var(--lab-dim); }
+  .foot a { color: var(--lab-ink); text-underline-offset: 4px; text-decoration-thickness: 1px; }
+
+  @media (max-height: 790px) and (min-width: 721px) { .scene-on .hint { display: none; } }
+  @media (max-aspect-ratio: 105/100) { .scene-on .end { align-items: flex-end; padding-bottom: 23vh; } .end p { max-width: 29em; } }
+  body:not(.scene-on) .end p { max-width: 29em; }
+
+  /* ---------------------------------------------------------- phones */
+  @media (max-width: 720px) {
+    .title h1 { --fs: 16.4; }
+    .scene-on .title h1 { grid-template-columns: 1fr calc(4.2 * var(--mm)) 1fr; }
+    .scene-on .beat { left: 24px; right: 24px; width: auto; }
+    .scene-on .title, .scene-on .refuse, .scene-on .hour, .scene-on .four { left: 0; right: 0; }
+    .beat p, .lang-cn .beat p, .end p { font-size: 16.5px; line-height: 1.7; }
+    .title .what { font-size: 17px; } .title .what small { font-size: 14.5px; }
+    .begin, .name { top: 92px; } .loud { top: 43vh; } .cloth, .scene-on .echo { top: 88px; }
+    .scene-on .loud, .scene-on .begin { right: auto; width: min(57vw, 300px); } br.m { display: inline; }                        /* the needle stands on the right */
+    .scene-on .echo::before { inset: -50px -24px -50px; background: linear-gradient(180deg, rgba(18,27,41,0), rgba(18,27,41,.42) 30%, rgba(18,27,41,.42) 70%, rgba(18,27,41,0)); }
+    .scene-on .four, .scene-on .refuse, .scene-on .hour { top: 88px; padding: 0 24px; }
+    .scene-on .refuse ol { display: block; position: relative; width: auto; margin-top: 14px; }
+    .scene-on .refuse li, .lang-cn.scene-on .refuse li { position: absolute; left: 0; right: 0; top: 0; padding: 0; font-size: 21px; line-height: 1.5; }
+    .scene-on .refuse li:not(.now) { opacity: 0; }
+    .scene-on .hours p { width: calc(100vw - 48px); } .scene-on .hours { margin-top: 10px; }
+    .beat .big { font-size: clamp(36px, 10vw, 46px); } .lang-cn .beat .big { font-size: clamp(29px, 8.1vw, 38px); }
+    .cloth .big, .lang-cn .cloth .big { font-size: 62px; }
+    .scene-on .hint { bottom: 84px; }
+    .scene-on .end { align-items: flex-end; padding: 0 24px 22vh; }
+    .lab-next { padding-bottom: 60px; } .foot { padding-bottom: 96px; }
+  }
+  /* a phone on its side */
+  @media (min-width: 721px) and (max-height: 520px) {
+    .scene-on .hint { bottom: 16px; }
+    .title .what { font-size: 14.5px; } .title .what small { display: none; }
+    .scene-on .title .what, .scene-on .four, .scene-on .refuse, .scene-on .hour { left: 292px; right: 16px; padding: 0; }        /* the two buttons stand on the left */
+    .scene-on .four, .scene-on .refuse, .scene-on .hour { top: 73vh; }
+    .refuse h2, .lang-cn .refuse h2 { font-size: 24px !important; } .scene-on .refuse ol { display: block; position: relative; width: auto; margin-top: 4px; }
+    .scene-on .refuse li { position: absolute; left: 0; right: 0; top: 0; padding: 0; font-size: 17px; } .scene-on .refuse li:not(.now) { opacity: 0; }
+    .beat .clock { font-size: 40px; } .beat .date { display: none; } .scene-on .hours { margin-top: 4px; } .scene-on .hours p { width: 100%; font-size: 14.5px; line-height: 1.5; }
+    .beat p, .lang-cn .beat p { font-size: 15px; line-height: 1.6; }
+    .beat .big { font-size: 34px; } .lang-cn .beat .big { font-size: 28px; } .cloth .big, .lang-cn .cloth .big { font-size: 48px; }
+  }
+
+  /* ---------------------------------------- without the scene: the same words on the same colours, standing still */
+  body:not(.scene-on) .title { min-height: 88vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 110px 24px 70px; background: radial-gradient(ellipse 70% 60% at 50% 40%, #2f4359, var(--navy) 60%, #1f2e40); }
+  body:not(.scene-on) .title h1 { font-size: clamp(76px, 15vw, 190px); line-height: 1; margin: .12em 0 .22em; }
+  .tee { display: none; } body:not(.scene-on) .tee { display: block; position: absolute; right: max(28px, calc(50vw - 380px)); top: 50%; width: min(30vw, 150px); height: auto; transform: translateY(-50%); }
+  body:not(.scene-on) .beat { top: auto; } body:not(.scene-on) .cloth { position: relative; min-height: 236px; } .hush { --t: #FEFCF8; --s: #CFC4AC; } .breath { --t: #DCCFAF; --s: #A89870; } .whisper { --t: #C0BCB0; --s: #8A8676; } .echo { --t: #2F4157; --s: #101A28; } body:not(.scene-on) .cloth p { max-width: 58%; }
+  body:not(.scene-on) .swing { display: none; }                      /* nothing swings there, so nobody says it does */
+  @media (prefers-reduced-motion: reduce) { .swing { display: none; } }
+  body.scene-on:not(.scene-lit) .beat { transition: none; } body.scene-on:not(.scene-lit) .beat:not(.title) { opacity: 0 !important; }      /* until the picture is there, only the title may stand on the navy */
+  .mark { display: none; } body:not(.scene-on) .mark { display: block; width: min(420px, 74vw); height: auto; }
+  body:not(.scene-on) .beat:not(.title) { padding: clamp(56px, 9vh, 110px) max(24px, calc(50vw - 380px)); background: var(--ivory); color: var(--ink); }
+  body:not(.scene-on) .beat.loud { background: var(--navy); color: var(--ivory); }
+  body:not(.scene-on) .beat.cloth { padding-top: 44px; padding-bottom: 44px; background: var(--c, var(--warm)); } body:not(.scene-on) .beat.echo { background: #1f3044; color: var(--ivory); }
+  body:not(.scene-on) .beat .big { font-size: clamp(34px, 5vw, 58px); }
+  body:not(.scene-on) .beat.name + .beat.name { padding-top: 0; }
+  body:not(.scene-on) .refuse li { padding: .9em 0; border-top: 1px solid rgba(32,36,42,.18); }
+  body:not(.scene-on) .hour { background: linear-gradient(180deg, #f1dfc3, #d9a894 42%, #55607a 72%, var(--navy)) !important; }
+  body:not(.scene-on) .hours p { padding: 1.4em 0; } body:not(.scene-on) .hours p:nth-child(n+3) { color: var(--ivory); } body:not(.scene-on) .clock { display: none; }
+  body:not(.scene-on) .hours b { display: block; font-family: var(--display); font-weight: 300; font-size: 44px; line-height: 1.1; font-variant-numeric: lining-nums; }
+  .scene-on .hours b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  body:not(.scene-on) .end { background: var(--navy); padding: clamp(70px, 12vh, 130px) max(24px, calc(50vw - 380px)); }
+  body:not(.scene-on) .lab-next, body:not(.scene-on) .foot { background: var(--navy); } body:not(.scene-on) .foot { padding-bottom: 110px; }
+  @media (prefers-reduced-motion: reduce) { .beat, .hint, .refuse li, .hours p, .clock, .date, .end > div, .lab-canvas, .lab-home, .lab-name, .lab-home::before, .lab-name::before { transition: none !important; } }
+</style>
+</head>
+
+<body class="lang-cn">
+<script>(function (b) { var l = null; try { l = localStorage.getItem('ydl-lang'); } catch (e) {} b.classList.remove('lang-cn', 'lang-en'); b.classList.add(l === 'cn' || (l !== 'en' && /^zh/i.test(navigator.language || '')) ? 'lang-cn' : 'lang-en'); if (window.WebGL2RenderingContext) b.classList.add('scene-on'); })(document.body);</script>      <!-- before anything is painted: the right language, and not all the chapters at once -->
+
+<canvas id="still" class="lab-canvas" aria-hidden="true"></canvas>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="tee" viewBox="30 30 180 236"><path d="M48 70Q58 55 80 50L100 42Q120 60 140 42L160 50Q182 55 192 70L200 108L172 114L170 252Q120 258 70 252L68 114L40 108Z" fill="var(--t)" stroke="var(--s)"/><path d="M100 42Q120 56 140 42M80 50Q76 78 70 112M160 50Q164 78 170 112M72 247Q120 252 168 247" fill="none" stroke="var(--s)" stroke-width=".9"/><rect x="114" y="46.500" width="12" height="4" fill="#C89B96"/></symbol></svg>
+
+<header class="lab-nav">
+  <a class="lab-home" href="../#still"><span class="arr">←</span>Yao Design Lab<span class="dot">.</span></a>
+  <span class="lab-name">STILL</span>
+</header>
+
+<main>
+<div class="film" id="track">
+  <div class="stage" id="stage">
+
+    <section class="beat title on">
+      <svg class="mark" viewBox="0 0 530 545" aria-hidden="true"><path d="M337 24Q340.5 51.5 329.5 59.8Q318.5 68 303.8 69.2Q289 70.5 273.5 68Q258 65.5 244.5 58Q231 50.5 226.5 37Q222 23.5 235.8 19.2Q249.5 15 260.8 26Q272 37 274.8 51.8Q277.5 66.5 271.2 80.5Q265 94.5 250.2 95.8Q235.5 97 231 82Q226.5 67 234.5 53.2Q242.5 39.5 257.8 35Q273 30.5 287.2 35.5Q301.5 40.5 303.8 55Q306 69.5 292 75Q278 80.5 263.5 79.2Q249 78 235 73.2Q221 68.5 207.2 63.5Q193.5 58.5 179 55Q164.5 51.5 149.5 50.5Q134.5 49.5 119.8 53Q105 56.5 92.8 64.8Q80.5 73 72.8 85.5Q65 98 64.2 113Q63.5 128 69.5 141.5Q75.5 155 87.2 164.5Q99 174 113.8 178.2Q128.5 182.5 143.2 182.2Q158 182 172.5 178Q187 174 201 168.5Q215 163 228.2 157Q241.5 151 241.5 151Q241.5 151 261.5 140.8Q281.5 130.5 281.5 130.5Q281.5 130.5 295.2 123Q309 115.5 322.5 109.2Q336 103 349.8 98.2Q363.5 93.5 378.2 90.5Q393 87.5 407.8 87Q422.5 86.5 438.2 90Q454 93.5 467 102.2Q480 111 484 125.5Q488 140 480 152.2Q472 164.5 459 171.2Q446 178 431.8 180.8Q417.5 183.5 402.5 183.8Q387.5 184 372.8 182Q358 180 343.5 176.2Q329 172.5 314.8 167.2Q300.5 162 293.8 158.8Q287 155.5 258.8 143.2Q230.5 131 216.2 125.5Q202 120 187.5 115.2Q173 110.5 158.5 107.2Q144 104 128.8 102.2Q113.5 100.5 98.2 101.8Q83 103 68.8 108Q54.5 113 42.5 122.2Q30.5 131.5 22.5 145Q14.5 158.5 12.8 173.8Q11 189 14.8 203.8Q18.5 218.5 27.5 230.8Q36.5 243 49.5 250.8Q62.5 258.5 77.2 261.5Q92 264.5 106.8 263.8Q121.5 263 135.8 260Q150 257 164 251.8Q178 246.5 191.2 239.8Q204.5 233 216.8 225.5Q229 218 241.5 209.2Q254 200.5 266.8 192.5Q279.5 184.5 292.5 176.8Q305.5 169 319 162.2Q332.5 155.5 346.2 150Q360 144.5 374.5 141.2Q389 138 404 136.2Q419 134.5 434.8 135Q450.5 135.5 465.2 139Q480 142.5 493 150.8Q506 159 513 172Q520 185 519.8 200Q519.5 215 511.5 228.5Q503.5 242 490.8 250.8Q478 259.5 463.8 264Q449.5 268.5 433.5 270Q417.5 271.5 402.5 271Q387.5 270.5 372.8 268Q358 265.5 343.2 262Q328.5 258.5 314.5 254.2Q300.5 250 285.5 245.5Q270.5 241 256.5 236.5Q242.5 232 228.5 227.8Q214.5 223.5 199.2 220.8Q184 218 168.2 218.2Q152.5 218.5 138.2 223.2Q124 228 115.5 241.5Q107 255 112 269.5Q117 284 130.8 288.5Q144.5 293 157 285Q169.5 277 168.5 271.5" fill="none" stroke="#CBA4A9" stroke-width="2.6" stroke-linecap="round"/><path fill-rule="evenodd" d="M258.5 123c4 0 7.4 5 7.4 14l-1.6 200-5.8 200-5.8-200-1.6-200c0-9 3.4-14 7.4-14zm0 7.5c-1.8 0-3 6-3 17.500s1.200 17.500 3 17.500 3-6 3-17.500-1.200-17.500-3-17.500z" fill="#CBA4A9"/></svg>
+      <h1 aria-label="STILL"><span aria-hidden="true">ST</span><i aria-hidden="true">I</i><span aria-hidden="true">LL</span></h1>
+      <p class="what"><span data-lang="cn">一次课堂作业。品牌是虚构的，网站是真的。</span><span data-lang="en">A class project. The brand does not exist. The website does.</span>
+        <small><span data-lang="cn">Marketing 11 期末项目。衣服不出售。</span><span data-lang="en">Marketing 11 final project. Nothing is for sale.</span></small></p>
+    </section>
+    <p class="hint on"><span data-lang="cn">往下滑，跟着针走</span><span data-lang="en">Scroll and follow the needle</span></p>
+
+    <section class="beat loud">
+      <h2 class="big"><span data-lang="cn">喧哗很容易。<br/>安静很稀有。</span><span data-lang="en">Loud is easy.<br/>Quiet is rare.</span></h2>
+      <p><span data-lang="cn">这是品牌的口号。网站也照着它做：字细，颜色少，留白多。</span><span data-lang="en">The brand’s line. The site behaves the same way: thin type, few colours, a lot of empty space.</span></p>
+    </section>
+
+    <section class="beat begin ink">
+      <h2 class="big"><span data-lang="cn">针穿过布的<br class="m"/>那一刻，<br/>STILL<br class="m"/> 就开始了。</span><span data-lang="en">The moment a needle passes through cloth&nbsp;— that is where STILL begins.</span></h2>
+      <p class="note"><span data-lang="cn">品牌故事的最后一句。</span><span data-lang="en">The last line of the brand story.</span></p>
+    </section>
+
+    <section class="beat name ink">
+      <h2 class="big"><span data-lang="cn">安静，不动。</span><span data-lang="en">Quiet, motionless.</span></h2>
+      <p><span class="pos">still, adj.</span><br/><span data-lang="cn">衣服这样做。</span><span data-lang="en">How the clothes are made.</span></p>
+    </section>
+    <section class="beat name later ink">
+      <h2 class="big"><span data-lang="cn">依然，到现在也是。</span><span data-lang="en">Yet, even now.</span></h2>
+      <p><span class="pos">still, adv.</span><br/><span data-lang="cn">衣服这样穿。</span><span data-lang="en">How they are meant to be worn.</span></p>
+    </section>
+
+    <section class="beat cloth hush ink" style="--c:#F4EFE4">
+      <svg class="tee" viewBox="0 0 180 236" aria-hidden="true"><use href="#tee" width="180" height="236"/></svg>
+      <h2 class="big">Hush</h2>
+      <p><span data-lang="cn">厚棉，240 g/m²。哑光。</span><span data-lang="en">Heavyweight cotton, 240 g/m². Matt.</span></p>
+    </section>
+    <section class="beat cloth breath ink" style="--c:#E6DABF">
+      <svg class="tee" viewBox="0 0 180 236" aria-hidden="true"><use href="#tee" width="180" height="236"/></svg>
+      <h2 class="big">Breath</h2>
+      <p><span data-lang="cn">欧洲亚麻，石洗过。<span class="swing">光会漏过来。</span></span><span data-lang="en">European linen, stonewashed. <span class="swing">Light comes through.</span></span></p>
+    </section>
+    <section class="beat cloth whisper ink" style="--c:#CFCBC0">
+      <svg class="tee" viewBox="0 0 180 236" aria-hidden="true"><use href="#tee" width="180" height="236"/></svg>
+      <h2 class="big">Whisper</h2>
+      <p><span data-lang="cn">丝光长绒棉。<span class="swing">有一道会走的光。</span></span><span data-lang="en">Mercerised long-staple cotton. <span class="swing">The sheen moves.</span></span></p>
+    </section>
+    <section class="beat cloth echo">
+      <svg class="tee" viewBox="0 0 180 236" aria-hidden="true"><use href="#tee" width="180" height="236"/></svg>
+      <h2 class="big">Echo</h2>
+      <p><span data-lang="cn">深蓝，带编号。面料和编号都是作业里的设定。</span><span data-lang="en">Navy, numbered. The fabrics and the number belong to the exercise.</span></p>
+    </section>
+
+    <section class="beat four ink">
+      <h2 class="big"><span data-lang="cn">四件 T 恤。四种安静。</span><span data-lang="en">Four tees. <br class="m"/>Four kinds of quiet.</span></h2>
+      <p class="swing"><span data-lang="cn">滑得越快，晃得越厉害。停下来，它们就静了。</span><span data-lang="en">The faster you scroll, the more they swing. Stop, and they are still.</span></p>
+    </section>
+
+    <section class="beat refuse ink">
+      <h2 class="big"><span data-lang="cn">不做的事。</span><span data-lang="en">What we will not do.</span></h2>
+      <ol>
+        <li><span data-lang="cn">不追快时尚的速度。</span><span data-lang="en">No fast-fashion speed.</span></li>
+        <li><span data-lang="cn">正面不印 logo。</span><span data-lang="en">No logo on the front.</span></li>
+        <li><span data-lang="cn">不用一次性的面料。</span><span data-lang="en">No disposable fabric.</span></li>
+        <li><span data-lang="cn">不做离不开搭配的衣服。</span><span data-lang="en">No piece that needs another.</span></li>
+      </ol>
+    </section>
+
+    <section class="beat hour ink">
+      <div class="clock" id="clock" aria-hidden="true">20:08</div>
+      <div class="date"><span data-lang="cn">2026 年 5 月 31 日，一个晚上</span><span data-lang="en">31 May 2026, one evening</span></div>
+      <div class="hours">
+        <p><b>20:08</b><span data-lang="cn">计划书里原本是幻灯片，后来改成网站：幻灯片是讲解品牌，网站是成为品牌。</span><span data-lang="en">The plan had been a slideshow. It became a website: slides explain a brand, a site can be one.</span></p>
+        <p><b>21:49</b><span data-lang="cn">第一版滚动动画让整页空白。拆掉，重写。现在就算动画出错，字也都在。</span><span data-lang="en">The first scroll animation left the page blank. It was taken out and rewritten, so the words show even if the motion fails.</span></p>
+        <p><b>21:55</b><span data-lang="cn">衣服要更真实，四件都重画了。</span><span data-lang="en">The shirts had to look more real. All four were redrawn.</span></p>
+        <p><b>22:07</b><span data-lang="cn">22:04 上线。22:07 改完最后一处。</span><span data-lang="en">Online at 22:04. The last change came at 22:07.</span></p>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<section class="end" id="end">
+  <div>
+    <h2 class="big"><span data-lang="cn">在这里收针。</span><span data-lang="en">Tied off here.</span></h2>
+    <p><span data-lang="cn">网站里没有购物车。衣服不卖，可以随便逛。</span><span data-lang="en">There is no cart on the site. Look around as long as you like.</span></p>
+    <a class="open" href="https://dr-16.github.io/still-site/" target="_blank" rel="noopener"><span data-lang="cn">打开 STILL 的网站</span><span data-lang="en">Open the STILL website</span><span class="arr">→</span></a>
+  </div>
+</section>
+</main>
+
+<a class="lab-next" href="ai-revolution.html"><small><span data-lang="cn">下一件作品</span><span data-lang="en">Next in the lab</span></small><b>The AI Revolution</b></a>
+
+<footer class="foot">
+  <p>© 2026 Daniel Rong · <a href="../#work"><span data-lang="cn">返回实验室</span><span data-lang="en">Back to the lab</span></a></p>
+</footer>
+
+<a class="lab-enter" href="https://dr-16.github.io/still-site/" target="_blank" rel="noopener"><span data-lang="cn">打开网站</span><span data-lang="en">Open the site</span><span class="arr">→</span></a>
+<div class="lab-lang" aria-label="Language"><button type="button" data-set-lang="en">EN</button><button type="button" data-set-lang="cn">中文</button></div>
+
+<script src="../assets/lab/page.js?v=dbaaba54" onerror="document.body.classList.remove('scene-on')"></script>
+<script>
+  Lab.lang();
+  for (const e of document.querySelectorAll('main [data-lang="cn"], main [data-lang="cn"] .swing')) if (!e.children.length) e.innerHTML = e.textContent.replace(/[^，。：；？！]+[，。：；？！]*/g, '<span class="w">$&</span>');
+  (function () {
+    const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], { clamp, mix } = Lab;
+    /* the film. Its time runs 14 screens of scrolling for every 1; when the needle does what (scene.js), and which words are up meanwhile */
+    const MARKS = { fall: [0.028, 0.165], near: [0.120, 0.190], touch: [0.182, 0.206], stab: [0.206, 0.268], pull: [0.268, 0.324], sweep: [0.360, 0.404],
+      seam: [[0.406, 0.440], [0.464, 0.538], [0.570, 0.637]], mark: [0.673, 0.780], lift: [0.818, 0.908], no: [0.940, 1.022], night: [1.026, 1.176] }, LAST = MARKS.night[1];
+    const WORDS = [['.title', -1, 0.026], ['.loud', 0.054, 0.112, 0.072, 0.115], ['.begin', 0.192, 0.274], ['.name:not(.later)', 0.320, 0.361], ['.later', 0.367, 0.418], ['.hush', 0.431, 0.486], ['.breath', 0.514, 0.592], ['.whisper', 0.620, 0.694], ['.echo', 0.765, 0.834], ['.four', 0.892, 0.935], ['.refuse', 0.940, 1.024]].map(([s, ...at]) => [$(s), ...at]);          // from, to; on a tall screen from, to
+    const HOURS = [[0.02, 0.328], [0.465, 0.690], [0.715, 0.870], [0.895, 9]], CLOCK = [[0, 1208], [0.12, 1208], [0.465, 1309], [0.690, 1309], [0.715, 1315], [0.870, 1315], [0.905, 1327], [1, 1327]];      // shares of the evening; the clock in minutes
+    const track = $('#track'), end = $('#end'), refusals = $$('.refuse li'), hours = $$('.hours p'), clock = $('#clock'), hour = $('.hour'), hint = $('.hint'), canvas = $('#still'), body = document.body;
+
+    /* the first pictures need no download; the shirts do. Until they are there the film waits at the number, and without them there is the flat page */
+    let furnished = false; const film = { t: 0, e: 0 };
+    const scene = Lab.scene({ canvas, load: ({ phone, still }) => import('../assets/still/scene.js').then((m) => m.createStill(canvas, { phone, still, marks: MARKS, assets: '../assets/still/' })), onFail: update,
+      onReady(c) { update(); look(); c.arriving.then(() => { const from = film.t; furnished = true; update(); if (film.t - from > 0.15 || film.e > 0) c.frame(film.t, film.e); }, () => canvas.dispatchEvent(new Event('webglcontextlost'))); } });      // whoever is far ahead already does not have to fly there
+    /* turning a phone keeps you at the same moment, also after the film */
+    const place = Lab.place(scene, () => Lab.through(track), track), when = () => { place(); return Lab.through(track) * LAST; };
+
+    /* Words that stand on the moving picture ask the scene how bright it is behind them and take the colour that reads better. Where neither reads well, a soft shade helps (the corners) or the small print waits (the hour) */
+    const INK = 0.018, IVORY = 0.87, against = (c, l) => (Math.max(c, l) + 0.05) / (Math.min(c, l) + 0.05), voices = [['.lab-home', 'day'], ['.lab-name', 'day-r'], ['#clock', 'ink']].map(([s, ink]) => ({ el: $(s), at: s === '#clock' ? hour : body, ink, dark: false }));
+    function look() {
+      const c = scene.controller, w = canvas.clientWidth, h = canvas.clientHeight; if (!c || !c.watch) return;
+      c.watch(voices.map(({ el }) => { const r = el.getBoundingClientRect(), big = el === clock; return [(big ? w / 2 - Math.min(w * 0.44, 250) : r.left - 6) / w, (r.top - 4) / h, (big ? w / 2 + Math.min(w * 0.44, 250) : r.right + 6) / w, (big ? r.bottom + 120 : r.bottom + 4) / h]; }), (seen) => {
+        if (!scene.on) return; voices.forEach((v, i) => { const [lo, hi] = seen[i], ink = Math.min(against(INK, lo), against(INK, hi)), ivory = Math.min(against(IVORY, lo), against(IVORY, hi));
+          if (v.dark ? ivory > ink * 1.1 : ink > ivory * 1.1) v.dark = !v.dark; const best = v.dark ? ink : ivory; v.at.classList.toggle(v.ink, v.dark); if (v.at === hour) hour.classList.toggle('turning', best < 4); else v.el.style.setProperty('--shade', clamp((5 - best) / 2.4).toFixed(2)); }); });
+    }
+
+    function update() {
+      const now = when(), waiting = scene.on && !furnished, t = waiting ? Math.min(now, MARKS.lift[0] - 0.003) : now, r = end.getBoundingClientRect(), stop = scrollY + r.top + r.height / 2 - innerHeight / 2;
+      const e = waiting ? 0 : Lab.after(track, end) + Math.max(0, scrollY - stop) / innerHeight;           // up to 1 until the last words are in the middle, then one for every further screen
+      film.t = t; film.e = e; scene.set(t, e);
+      if (!scene.on) { body.classList.remove('day', 'day-r', 'at-end'); hour.classList.add('ink'); hour.classList.remove('turning'); return; }
+      const tall = scene.small.matches || innerWidth < innerHeight * 1.05;
+      for (const [el, a, b, c, d] of WORDS) el.classList.toggle('on', t >= (tall && c || a) && t <= (tall && d || b));
+      hint.classList.toggle('on', t < 0.012);
+      refusals.forEach((el, i) => { const from = (k) => mix(...MARKS.no, (k ? k + 0.28 : 0.01) / 4); el.classList.toggle('on', t >= from(i)); el.classList.toggle('now', t >= from(i) && (i === 3 || t < from(i + 1))); });
+      const n = clamp((t - MARKS.night[0]) / (LAST - MARKS.night[0])); hour.classList.toggle('on', t >= MARKS.night[0] + 0.002 && t < LAST - 0.004);
+      hours.forEach((el, i) => el.classList.toggle('on', n >= HOURS[i][0] && n < HOURS[i][1]));
+      let k = 0; while (k < CLOCK.length - 2 && n > CLOCK[k + 1][0]) k++; const m = Math.round(mix(CLOCK[k][1], CLOCK[k + 1][1], clamp((n - CLOCK[k][0]) / (CLOCK[k + 1][0] - CLOCK[k][0])))); clock.textContent = Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0');
+      const here = e > (tall ? 0.925 : 0.962) && end.firstElementChild.getBoundingClientRect().top > (tall ? innerHeight * 0.17 : 58); end.classList.toggle('on', here); body.classList.toggle('at-end', here);      // it leaves before it would slide under the top bar
+    }
+    Lab.onScroll(update);
+    if (matchMedia('(hover: hover)').matches) addEventListener('pointermove', (e) => { const c = scene.controller; if (c && e.pointerType === 'mouse') c.lean(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2); }, { passive: true });
+    addEventListener('resize', () => requestAnimationFrame(look));
+  })();
+</script>
+
+</body>
+</html>

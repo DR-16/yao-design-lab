@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>Lessons in Chemistry · 78 °C — Yao Design Lab</title>
+<style>@view-transition { navigation: auto; }</style>      <!-- said here at once: the style sheet may arrive a moment too late for it -->
+<meta name="description" content="A text game about a woman chemist in 1952. Her choices are yours to make. 一个文字选择游戏：1952 年，替一位女化学家做选择。" />
+<meta name="theme-color" content="#050B07" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;400;500&family=VT323&family=Bodoni+Moda:wght@500&family=Instrument+Serif&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&display=swap&text=%E4%B8%8D%E4%B8%A4%E4%B8%AA%E4%B9%9F%E4%BA%94%E4%BB%8E%E4%BC%97%E4%BF%A1%E5%81%9A%E5%86%99%E5%8C%96%E5%8F%98%E5%90%8C%E5%90%8D%E5%A7%8B%E5%AD%97%E5%AD%A6%E5%AE%9E%E5%AE%A4%E5%B1%80%E5%BA%A6%E5%BC%80%E6%88%8F%E6%88%90%E6%88%BF%E6%8B%A9%E6%94%B9%E6%98%AF%E6%A0%B7%E6%B8%A9%E6%B8%B8%E7%9B%AE%E7%AC%AC%E7%BB%93%E8%8A%82%E8%8F%9C%E8%A6%81%E8%A7%82%E8%BF%99%E9%80%89%E9%81%8D%E9%95%BF%E9%97%AE%E9%97%B4%E9%A2%98%E9%AA%8C" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Cedarville+Cursive&display=swap&text=%20%25%27%2B-.0123456789%3DCEHKMNOTVZabcdefghilmnortyz%C2%B0" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap&text=%20ACEGHILMNORSTY" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600&display=swap&text=%E4%B8%80%EF%BC%8C%EF%BC%9A%EF%BC%9F" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/lab/lab.css?v=0be691eb" />
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/",
+  "../assets/lab/kit.js": "../assets/lab/kit.js?v=88244c24",
+  "../assets/lessons-in-chemistry/apparatus.js": "../assets/lessons-in-chemistry/apparatus.js?v=b966a0c2",
+  "../assets/lessons-in-chemistry/five.js": "../assets/lessons-in-chemistry/five.js?v=7af3f9f5",
+  "../assets/lessons-in-chemistry/glass.js": "../assets/lessons-in-chemistry/glass.js?v=0c02eb9b",
+  "../assets/lessons-in-chemistry/kitchen.js": "../assets/lessons-in-chemistry/kitchen.js?v=b89ef907",
+  "../assets/lessons-in-chemistry/lab.js": "../assets/lessons-in-chemistry/lab.js?v=49a74853",
+  "../assets/lessons-in-chemistry/notices.js": "../assets/lessons-in-chemistry/notices.js?v=8c880e41",
+  "../assets/lessons-in-chemistry/paper.js": "../assets/lessons-in-chemistry/paper.js?v=0ecbe8c1",
+  "../assets/lessons-in-chemistry/parts.js": "../assets/lessons-in-chemistry/parts.js?v=c318adbe",
+  "../assets/lessons-in-chemistry/plan.js": "../assets/lessons-in-chemistry/plan.js?v=5aa93f16",
+  "../assets/lessons-in-chemistry/play.js": "../assets/lessons-in-chemistry/play.js?v=8132b15f",
+  "../assets/lessons-in-chemistry/scene.js": "../assets/lessons-in-chemistry/scene.js?v=5403197c",
+  "../assets/lessons-in-chemistry/tv.js": "../assets/lessons-in-chemistry/tv.js?v=0a365149"
+} }
+</script>
+<link rel="modulepreload" href="https://unpkg.com/three@0.160.0/build/three.module.js" />
+<link rel="modulepreload" href="../assets/lab/kit.js?v=88244c24" />
+<link rel="modulepreload" href="../assets/lessons-in-chemistry/scene.js?v=5403197c" />
+<link rel="modulepreload" href="../assets/lessons-in-chemistry/plan.js?v=5aa93f16" />
+<link rel="modulepreload" href="../assets/lessons-in-chemistry/lab.js?v=49a74853" />
+<link rel="modulepreload" href="../assets/lessons-in-chemistry/glass.js?v=0c02eb9b" />
+<link rel="modulepreload" href="../assets/lessons-in-chemistry/paper.js?v=0ecbe8c1" />
+<link rel="modulepreload" href="../assets/lessons-in-chemistry/notices.js?v=8c880e41" />
+<link rel="modulepreload" href="../assets/lessons-in-chemistry/parts.js?v=c318adbe" />
+<link rel="modulepreload" href="../assets/lessons-in-chemistry/apparatus.js?v=b966a0c2" />
+<link rel="modulepreload" href="https://unpkg.com/three@0.160.0/examples/jsm/geometries/RoundedBoxGeometry.js" />
+<link rel="modulepreload" href="https://unpkg.com/three@0.160.0/examples/jsm/utils/BufferGeometryUtils.js" />
+
+<style>
+  :root {
+    --lab-accent: #f0a800; --lab-ink: #edf2da; --lab-dim: rgba(224,236,204,0.82); --lab-glass: rgba(5,14,8,0.66); --lab-line: rgba(200,232,152,0.28); --lab-shade: rgba(2,7,4,0.92);
+    --bg: #050b07; --leaf: #c8e898; --amber: #f0a800; --deep: #10301d;
+    --round: "Jost", "Futura", "Century Gothic", "Helvetica Neue", sans-serif;
+    --head: "Noto Serif SC", "ZCOOL XiaoWei", "Songti SC", "STSong", serif;
+    --read: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    --screen: "VT323", "SF Mono", Menlo, monospace;
+  }
+  .lang-en { --head: var(--round); --read: var(--round); }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--bg); }
+  body { background: var(--bg); color: var(--lab-ink); font-family: var(--read); font-size: 17px; line-height: 1.75; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: clip; }
+  ::selection { background: #2f6b38; color: #fff; }
+
+  /* ---------------------------------------------------------------- the pinned film
+     The camera and the light belong to assets/lessons-in-chemistry/scene.js; here are only the words.
+     1678 = the lengths of the acts added up, plus one screen. */
+  #track { position: relative; height: 1778vh; }
+  .stage { position: sticky; top: 0; height: 100vh; overflow: hidden; z-index: 2; }
+
+  .beat { position: absolute; top: 53%; width: clamp(330px, 32.5vw, 500px); transform: translateY(calc(-50% + 16px)); opacity: 0; visibility: hidden; transition: opacity 0.55s ease, transform 0.8s cubic-bezier(0.2,0.7,0.2,1), visibility 0s 0.55s; }
+  .beat.on { opacity: 1; visibility: visible; transform: translateY(-50%); transition-delay: 0s; }
+  .beat.l { left: max(28px, 6.4vw); }
+  .beat.r { right: max(28px, 5.4vw); }
+  .beat h2 { font-family: var(--head); font-weight: 400; font-size: clamp(30px, 2.75vw, 42px); line-height: 1.28; color: #f6f8e8; margin-bottom: 0.52em; text-wrap: balance; }
+  .lang-en .beat h2 { font-size: clamp(29px, 2.6vw, 40px); line-height: 1.16; letter-spacing: -0.005em; }
+  .beat p { font-size: clamp(16px, 1.22vw, 18.5px); line-height: 1.8; color: var(--lab-ink); text-wrap: pretty; }
+  .lang-en .beat p { line-height: 1.62; font-size: clamp(17px, 1.27vw, 19px); }
+  .lang-cn .beat p { text-wrap: balance; }
+  .beat p + p { margin-top: 0.9em; }
+  .scene-on .beat h2, .scene-on .beat p { text-shadow: 0 1px 16px rgba(2,8,4,0.75), 0 0 3px rgba(2,8,4,0.55); }
+
+  /* a breath of shade behind the words, only as much as reading needs */
+  .veil { position: absolute; inset: 0; opacity: 0; transition: opacity 0.7s ease; pointer-events: none; }
+  .veil.on { opacity: 1; }
+  .veil.l { background: radial-gradient(ellipse 58% 74% at 13% 53%, rgba(2,8,5,0.80), rgba(2,8,5,0.52) 45%, transparent 78%); }
+  .veil.b { background: radial-gradient(ellipse 42% 15% at 50% 81%, rgba(2,8,5,0.80), rgba(2,8,5,0.45) 55%, transparent 100%); }
+  .veil.r { background: radial-gradient(ellipse 52% 74% at 87% 53%, rgba(3,10,6,0.72), rgba(3,10,6,0.46) 45%, transparent 78%); }
+
+  .lab-nav::before { inset: 0 0 -46px; -webkit-backdrop-filter: none; backdrop-filter: none; background: linear-gradient(180deg, rgba(2,7,4,0.90), rgba(2,7,4,0.62) 38%, rgba(2,7,4,0.22) 72%, transparent); -webkit-mask-image: none; mask-image: none; }
+  /* title */
+  .beat.title { width: min(46vw, 700px); }
+  .beat.title .kind { font-family: var(--round); font-size: 15px; font-weight: 500; letter-spacing: 0.02em; color: var(--leaf); line-height: 1.5; }
+  .beat.title h1 { font-family: var(--round); font-weight: 200; line-height: 1; color: #f6f8e8; }
+  .beat.title h1 .deg { display: block; font-size: min(14.6vw, 29vh); line-height: 0.94; letter-spacing: -0.035em; margin: 0.03em 0 0.09em -0.045em; text-shadow: 0 0 44px rgba(130,220,120,0.26), 0 2px 26px rgba(2,8,4,0.6); white-space: nowrap; }
+  .beat.title h1 .deg i { font-style: normal; letter-spacing: -0.02em; margin-left: -0.05em; }
+  .beat.title h1 .work { display: block; font-weight: 400; font-size: clamp(24px, 2.35vw, 36px); letter-spacing: 0; line-height: 1.25; text-shadow: 0 1px 16px rgba(2,8,4,0.75); }
+  .beat.title p { margin-top: 0.75em; max-width: 30em; }
+  .lang-en .beat.title p { text-wrap: balance; }
+  .ln { display: inline-block; }
+  .scene-on.again .beat, .scene-on.again .hint { opacity: 0 !important; transition: none !important; }
+  .hint { position: absolute; left: 0; right: 0; bottom: 38px; text-align: center; font-size: 14px; line-height: 1.5; color: var(--lab-dim); opacity: 0; transition: opacity 0.5s; pointer-events: none; }
+  .hint.on { opacity: 1; }
+  .hint i { display: inline-block; font-style: normal; margin-left: 8px; animation: sink 1.9s ease-in-out infinite; }
+  @keyframes sink { 0%,100% { transform: translateY(-1px); } 50% { transform: translateY(4px); } }
+
+  /* the reading, next to the mercury */
+  .degree { position: absolute; left: 0; top: 0; font-family: var(--screen); font-size: 27px; line-height: 1; color: #ffc23a; white-space: nowrap; opacity: 0; transition: opacity 0.4s; pointer-events: none; text-shadow: 0 0 14px rgba(240,168,0,0.55), 0 0 4px rgba(2,8,4,0.95); will-change: transform; }
+  .degree.on { opacity: 1; }
+  .degree::before { content: ""; position: absolute; z-index: -1; inset: -16px -30px -16px -26px; background: radial-gradient(closest-side, rgba(3,9,5,0.80), rgba(3,9,5,0.62) 58%, transparent); }
+  .degree::after { content: ""; position: absolute; left: calc(100% + 5px); top: 50%; width: 13px; height: 1px; background: #ffc23a; }
+
+  /* the lights are on: dark words on the door of the refrigerator */
+  .beat.day h2, .beat.day p { color: #12301e; text-shadow: none; transition: color 0.6s; }
+  body:not(.scene-lit) .beat.day h2, body:not(.scene-lit) .beat.day p { color: var(--lab-ink); }                 /* the door is not there yet */
+  .scene-on .beat.day { right: auto; left: var(--doorX, 58vw); width: min(420px, var(--doorW, 26vw)); top: 60%; }
+
+  /* viewer mail, the way the game counts it */
+  .post { list-style: none; margin: 1.05em 0 0; max-width: 370px; font-family: var(--screen); font-size: 25px; line-height: 1.42; color: var(--leaf); }
+  .post li { display: flex; align-items: baseline; gap: 10px; opacity: 0.66; transition: opacity 0.4s, color 0.4s; }
+  .post li::before { content: ""; order: 1; flex: 1; border-bottom: 2px dotted currentColor; opacity: 0.5; transform: translateY(-5px); }
+  .post b { order: 2; font-weight: 400; }
+  .post li.in { opacity: 1; }
+  .post li.now { color: #ffc23a; }
+  .post + p { margin-top: 0.9em; font-size: 15px; color: var(--lab-dim); }
+
+  /* the one choice this page lets you make */
+  .choose { display: flex; gap: 12px; margin-top: 1.25em; flex-wrap: wrap; }
+  .choose button { flex: 1 1 130px; min-height: 52px; padding: 10px 18px; text-align: left; font: 500 17px/1.35 var(--read); color: var(--leaf); background: rgba(10,26,13,0.72); border: 1.5px solid #4fa04f; border-radius: 3px; cursor: pointer; transition: transform 0.18s, color 0.18s, border-color 0.18s, background 0.18s; }
+  .choose button::before { content: "▸"; margin-right: 10px; color: inherit; }
+  .choose button:hover, .choose button[aria-pressed="true"] { color: #ffc23a; border-color: var(--amber); transform: translateX(3px); }
+  .choose button[aria-pressed="true"] { background: rgba(70,48,4,0.62); }
+  .flatpick { display: none; }                          /* the same two answers as real buttons, for the page without the film */
+  .answer { min-height: 1.8em; margin-top: 0.8em !important; color: #ffd36a !important; }
+
+  /* closing */
+  .beat.end { left: 50%; top: auto; bottom: 10.6vh; width: min(820px, 64vw); margin-left: calc(min(820px, 64vw) / -2); transform: translateY(14px); text-align: center; }
+  .beat.end.on { transform: none; }
+  .beat.end p { font-size: 16px; line-height: 1.7; text-wrap: balance; }
+  .go { display: none; }
+  .tv-start { position: absolute; left: 0; top: 0; z-index: 5; display: none; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 4px; outline-offset: 4px; }
+  .tv-start.on { display: block; }
+  .tv-start span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+  /* after the film: the picture scrolls away with the page, and the way on stands on the front of the bench */
+  .scene-on .lab-next { padding-top: 5vh; padding-bottom: 5vh; }
+  .foot { position: relative; z-index: 3; text-align: center; padding: 0 5vw 104px; }
+  .foot p { font-size: 14px; line-height: 1.7; color: var(--lab-dim); }
+  .foot a { color: var(--lab-ink); text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  .lab-enter { font-weight: 500; }
+
+  .plate { display: none; }
+
+  /* ---------------------------------------------------------------- phones and upright tablets: picture above, words below.
+     The same condition is given to Lab.scene at the bottom of this file. */
+  @media (max-width: 720px) and (max-aspect-ratio: 1/1), (max-aspect-ratio: 4/5) {
+    #track { height: 1539vh; }
+    .stage { height: 100vh; height: 100svh; }
+    .beat, .beat.l, .beat.r, .scene-on .beat.day { left: 20px; right: 20px; width: auto; top: auto; bottom: 82px; transform: translateY(14px); }
+    .beat.on { transform: none; }
+    .beat h2, .lang-en .beat h2 { font-size: 27px; line-height: 1.22; margin-bottom: 0.38em; }
+    .beat p, .lang-en .beat p { font-size: 16px; line-height: 1.68; }
+    .lang-en .beat p { line-height: 1.5; font-size: 16.5px; }
+    .veil.b { display: none; }
+    .veil.l, .veil.r { background: linear-gradient(0deg, rgba(2,8,5,0.94) 0%, rgba(2,8,5,0.86) 34%, rgba(2,8,5,0.45) 50%, transparent 62%); }
+    .veil.l.low { background: linear-gradient(0deg, rgba(2,8,5,0.94) 0%, rgba(2,8,5,0.80) 26%, rgba(2,8,5,0.30) 38%, transparent 46%); }                  /* the lower answer on the television must stay bright */
+    .beat.day h2, .beat.day p { color: var(--lab-ink); }
+    .beat.title { width: auto; }
+    .beat.title h1 .deg { font-size: min(31vw, 17vh); }
+    .beat.title h1 .work { font-size: 25px; }
+    .beat.title p { margin-top: 0.5em; }
+    .beat.title { bottom: 118px; } .hint { left: 20px; right: 20px; bottom: 82px; text-align: left; font-size: 14px; }
+    .degree { font-size: 24px; }
+    .post { font-size: 21px; line-height: 1.32; margin-top: 0.6em; max-width: none; } .post + p { margin-top: 0.5em; font-size: 14.5px !important; }
+    .choose { margin-top: 0.8em; gap: 10px; flex-wrap: nowrap; } .choose button { min-height: 46px; padding: 8px 14px; flex: 1 1 0; font-size: 16px; }
+    .answer { margin-top: 0.5em !important; }
+    .beat.end { left: 20px; right: 20px; width: auto; margin-left: 0; bottom: 96px; }
+    .foot { padding-bottom: 96px; }
+  }
+  @media (min-width: 600px) and (max-aspect-ratio: 4/5) {
+    .beat, .beat.l, .beat.r, .scene-on .beat.day, .beat.title, .beat.end { left: 9vw; right: 9vw; bottom: 104px; } .beat h2, .lang-en .beat h2 { font-size: 40px; } .beat p, .lang-en .beat p { font-size: 20px; line-height: 1.66; max-width: 34em; } .beat.end p { max-width: none; }
+    .beat.title h1 .deg { font-size: min(24vw, 17vh); } .beat.title h1 .work { font-size: 34px; } .beat.title .kind { font-size: 18px; } .degree { font-size: 32px; } .post { font-size: 27px; max-width: 460px; } .post + p { font-size: 17px !important; } .choose { max-width: 480px; } .beat.title { bottom: 150px; } .hint { left: 9vw; bottom: 106px; font-size: 17px; }
+  }
+  @media (max-width: 599px) and (max-height: 700px) and (max-aspect-ratio: 1/1) {
+    .beat p, .lang-en .beat p { font-size: 16px; line-height: 1.5; } .beat p + p { margin-top: 0.6em; } .beat h2, .lang-en .beat h2 { font-size: 24px; } .beat, .beat.l, .beat.r, .scene-on .beat.day { bottom: 74px; }
+    .beat.title { bottom: 108px; } .beat.title h1 .deg { font-size: min(25vw, 14vh); }
+  }
+  /* a phone on its side, a low window */
+  @media (min-aspect-ratio: 1/1) and (max-height: 560px) {
+    .beat { width: clamp(300px, 38vw, 460px); top: 50%; } .beat.l { left: 24px; } .beat.r { right: 22px; }
+    .beat h2, .lang-en .beat h2 { font-size: 23px; margin-bottom: 0.3em; } .beat p, .lang-en .beat p { font-size: 15px; line-height: 1.55; }
+    .beat.title .kind { font-size: 14.5px; } .beat.title h1 .deg { font-size: 25vh; } .beat.title h1 .work { font-size: 21px; } .hint { display: none; }
+    .post { font-size: 19px; line-height: 1.25; margin-top: 0.5em; } .post + p { display: none; } .choose { margin-top: 0.7em; } .choose button { min-height: 40px; padding: 5px 14px; font-size: 15px; } .answer { margin-top: 0.35em !important; }
+    .beat.end { bottom: 12px; } .beat.end p { font-size: 15px; line-height: 1.45; } .degree { font-size: 20px; }
+  }
+  @media (min-aspect-ratio: 1/1) and (max-height: 520px) { .beat.end { left: 300px; right: 20px; width: auto; margin-left: 0; } }          /* the language switch stands on the left here */
+  @media (max-width: 720px) and (min-aspect-ratio: 1/1) and (max-height: 520px) { .lab-nav { padding: 12px 18px; } .lab-enter { left: 14px; bottom: 12px; padding: 9px 16px; } .lab-lang { right: auto; left: 176px; bottom: 12px; padding: 3px; } }
+
+  /* ---------------------------------------------------------------- without WebGL: the same story as a quiet page with pictures */
+  body:not(.scene-on) #track { height: auto; }
+  body:not(.scene-on) .stage { position: relative; height: auto; overflow: visible; max-width: 1080px; margin: 0 auto; padding: 110px 6vw 30px; }
+  body:not(.scene-on) .beat { position: relative; inset: auto; width: auto; max-width: none; margin: 0 0 84px; transform: none; opacity: 1; visibility: visible; display: grid; grid-template-columns: 1.15fr 1fr; gap: 14px 44px; align-items: center; text-align: left; }
+  body:not(.scene-on) .beat > :not(.plate) { grid-column: 2; }
+  body:not(.scene-on) .beat > .plate { display: block; grid-column: 1; grid-row: 1 / span 6; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 26px; background: #0b1a10; border: 1px solid #1f4a2a; }
+  body:not(.scene-on) .beat h2 { margin-bottom: 0; align-self: end; } body:not(.scene-on) .beat h2 + p { align-self: start; }
+  body:not(.scene-on) .beat.day h2, body:not(.scene-on) .beat.day p { color: var(--lab-ink); }
+  body:not(.scene-on) .veil, body:not(.scene-on) .hint, body:not(.scene-on) .degree, body:not(.scene-on) .tv-start { display: none; }
+  body:not(.scene-on) .go { display: inline-block; justify-self: start; margin-top: 8px; padding: 15px 26px; font-family: var(--screen); font-size: 25px; line-height: 1; color: #ffc23a; border: 2px solid var(--amber); text-decoration: none; }
+  body:not(.scene-on) .post li { opacity: 1; } body:not(.scene-on) .onfilm { display: none; } body:not(.scene-on) .flatpick { display: flex; }
+  @media (max-width: 720px) { body:not(.scene-on) .beat { display: block; margin-bottom: 60px; } body:not(.scene-on) .beat > .plate { margin-bottom: 20px; } body:not(.scene-on) .beat h2 { margin-bottom: 0.4em; } body:not(.scene-on) .go { margin-top: 18px; } }
+
+  @media (prefers-reduced-motion: reduce) { .beat, .veil, .hint, .degree, .choose button { transition: none; } .hint i { animation: none; } }
+</style>
+<noscript><style>.plate { display: none !important; } .beat > :not(.plate) { grid-column: 1 / -1 !important; }</style></noscript>
+</head>
+
+<body class="lang-cn">
+<script>(function (b) { var l = null; try { l = localStorage.getItem('ydl-lang'); } catch (e) {} b.classList.remove('lang-cn', 'lang-en'); b.classList.add(l === 'cn' || (l !== 'en' && /^zh/i.test(navigator.language || '')) ? 'lang-cn' : 'lang-en'); if (window.WebGL2RenderingContext) b.classList.add('scene-on'); })(document.body);</script>      <!-- before anything is painted: the right language, and not all the chapters at once -->
+<script>
+  (function () { var n = performance.getEntriesByType && performance.getEntriesByType('navigation')[0]; if (n && n.type !== 'navigate') document.body.classList.add('again'); })();      /* a reload, or back again: the browser is about to jump to where the reader was, so do not show the title first */
+</script>
+
+<canvas id="room" class="lab-canvas" aria-hidden="true"></canvas>
+
+<header class="lab-nav">
+  <a class="lab-home" href="../#work"><span class="arr">←</span>Yao Design Lab<span class="dot">.</span></a>
+  <span class="lab-name">Lessons in Chemistry</span>
+</header>
+
+<main>
+<div id="track">
+  <div class="stage" id="stage">
+    <div class="veil l"></div><div class="veil r"></div><div class="veil b"></div>
+
+    <section class="beat l title on" data-act="title">
+      <img class="plate" data-src="../assets/lessons-in-chemistry/flat-title.jpg" alt="" />
+      <div>
+        <p class="kind"><span data-lang="cn">浏览器里的文字选择游戏</span><span data-lang="en">A choice story you play in the browser</span></p>
+        <h1><span class="deg">78 <i>°C</i></span><span class="work">Lessons in Chemistry</span></h1>
+        <p><span data-lang="cn"><span class="ln">1952 年，你是一位女化学家。</span><span class="ln">她的选择，由你来做。</span></span><span data-lang="en">You play a woman chemist in 1952. Her choices are yours to make.</span></p>
+      </div>
+    </section>
+
+    <section class="beat l" data-act="what">
+      <img class="plate" data-src="../assets/lessons-in-chemistry/flat-flask.jpg" alt="" />
+      <h2><span data-lang="cn">从一间实验室开始</span><span data-lang="en">It starts in a laboratory</span></h2>
+      <p><span data-lang="cn">地点是加州的一间研究所，你替 Elizabeth Zott 往下走。每一幕是一小段文字，走到岔路口时由你来选。一局 10 到 15 分钟，全英文，免费，不用注册。</span><span data-lang="en">The place is a research institute in California, and from there you make Elizabeth Zott’s choices. Each scene is a short piece of text, and at some of them you have to choose. A round takes 10 to 15 minutes. It is in English, free, and needs no account.</span></p>
+    </section>
+
+    <section class="beat l" data-act="why">
+      <img class="plate" data-src="../assets/lessons-in-chemistry/flat-notebook.jpg" alt="" />
+      <h2><span data-lang="cn">同一个问题，问两遍</span><span data-lang="en">The same question, twice</span></h2>
+      <p><span data-lang="cn">读完 Bonnie Garmus 的小说，我先写了一篇论文，问的是：聪明和独立，为什么会变成女性的劣势？写完四个小时后，我开始做这个游戏。论文是我讲给你听，游戏要你自己选。</span><span data-lang="en">After reading Bonnie Garmus’s novel I first wrote an essay. It asked why intelligence and independence turn into disadvantages for a woman. Four hours after finishing it I started on this game. In the essay I tell you. In the game you have to choose.</span></p>
+    </section>
+
+    <section class="beat l" data-act="choice">
+      <img class="plate" data-src="../assets/lessons-in-chemistry/flat-papers.jpg" alt="" />
+      <h2><span data-lang="cn">第一个选择：名字</span><span data-lang="en">The first choice: a name</span></h2>
+      <p><span data-lang="cn">她做了十六个月的研究，上司拿去发表，没写她的名字。当面要回署名，还是先忍住，偷偷留一份底？这时会有纸砸满屏幕。第一版我试玩时什么都没看见，纸 0.3 秒就飞完了，后来放慢到 1.5 秒。</span><span data-lang="en">Her supervisor publishes sixteen months of her research without her name on it. Demand credit to his face, or hold still and secretly keep a copy? This is where papers hit the screen. When I first played it I saw nothing, because they were gone in 0.3 seconds. Now they take 1.5.</span></p>
+    </section>
+
+    <section class="beat r day" data-act="same">
+      <img class="plate" data-src="../assets/lessons-in-chemistry/flat-note.jpg" alt="" />
+      <h2><span data-lang="cn"><span class="ln">两个房间，</span><span class="ln">同一个温度</span></span><span data-lang="en"><span class="ln">Two rooms,</span> <span class="ln">one temperature</span></span></h2>
+      <p><span data-lang="cn">游戏里，实验记录写着 78&nbsp;°C。后来她家厨房冰箱的便条上，也是 78&nbsp;°C。</span><span data-lang="en">In the game the lab notebook says 78&nbsp;°C. Later the note on her fridge at home says 78&nbsp;°C too.</span></p>
+    </section>
+
+    <section class="beat r" data-act="egg">
+      <img class="plate" data-src="../assets/lessons-in-chemistry/flat-egg.jpg" alt="" />
+      <h2><span data-lang="cn">做菜也是化学</span><span data-lang="en">Cooking is chemistry too</span></h2>
+      <p><span data-lang="cn">离开研究所以后，她上电视教做菜。她对着镜头举起一个鸡蛋，讲的还是化学。</span><span data-lang="en">After the institute she teaches cooking on television. She holds an egg up to the camera, and what she explains is still chemistry.</span></p>
+    </section>
+
+    <section class="beat r" data-act="mail">
+      <img class="plate" data-src="../assets/lessons-in-chemistry/flat-letters.jpg" alt="" />
+      <h2><span data-lang="cn">观众开始写信</span><span data-lang="en">Viewers begin to write</span></h2>
+      <div>
+        <ul class="post" id="post">
+          <li><span>Week 1</span><b>127</b></li><li><span>Week 4</span><b>1,847</b></li><li><span>Week 12</span><b>18,443</b></li><li><span>Week 26</span><b>103,000+</b></li>
+        </ul>
+        <p><span data-lang="cn">游戏里的来信数字，从第 1 周到第 26 周。</span><span data-lang="en">Viewer mail in the game, from week 1 to week 26.</span></p>
+      </div>
+    </section>
+
+    <section class="beat r" data-act="ask">
+      <img class="plate" data-src="../assets/lessons-in-chemistry/flat-ask.jpg" alt="" />
+      <h2><span data-lang="cn">节目要不要改？</span><span data-lang="en">Change the show?</span></h2>
+      <div>
+        <p><span data-lang="cn">电视台要她改得软一点，多几道菜，少几个方程式。故事在这里真正分成两边。你选哪边？</span><span data-lang="en">The network wants it softer: more recipes, fewer equations. This is where the story really splits. Which side do you take?</span></p>
+        <div class="choose" id="choose" role="group">
+          <button type="button" data-side="-1" aria-pressed="false"><span data-lang="cn">拒绝</span><span data-lang="en">Refuse</span></button>
+          <button type="button" data-side="1" aria-pressed="false"><span data-lang="cn">答应</span><span data-lang="en">Accept</span></button>
+        </div>
+        <p class="answer" id="answer" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="beat r" data-act="five">
+      <img class="plate" data-src="../assets/lessons-in-chemistry/flat-five.jpg" alt="" />
+      <h2><span data-lang="cn">两个结局变成五个</span><span data-lang="en">Two endings became five</span></h2>
+      <div>
+        <p><span data-lang="cn">第一晚只有两个结局。第二天我加了这一问，结局变成五个，也第一次有了坏结局。那天我还以为三选一的那一幕没做出来，后来发现打开的是电脑里的旧文件。</span><span data-lang="en">On the first night the game had two endings. The next day I added this question and there were five, including the first bad one. That day I also thought the scene with three options was missing, until I saw that I had opened an old file on my computer.</span></p>
+        <p><span data-lang="cn">全游戏有 11 处真正的选择，决定结局的只有 3 处，就是这根管子分叉的地方。其余的改变你怎么走到那里。</span><span data-lang="en">The game has 11 real choices. Only three decide the ending: the places where this tube divides. The others change how you get there.</span></p>
+      </div>
+    </section>
+
+    <section class="beat l" data-act="play">
+      <img class="plate" data-src="../assets/lessons-in-chemistry/flat-play.jpg" alt="" />
+      <h2><span data-lang="cn">游戏长这样</span><span data-lang="en">This is what it looks like</span></h2>
+      <div>
+        <p><span data-lang="cn">绿色的字，一小段一小段地出现。这是第一个要你选的地方，<span class="onfilm">在电视上</span>点一个试试。</span><span data-lang="en">Green letters that arrive one paragraph at a time. This is the first place where you have to choose. Pick one<span class="onfilm"> on the television</span>.</span></p>
+        <div class="choose flatpick" id="flatPick" role="group">
+          <button type="button" data-page="1" aria-pressed="false"><span data-lang="cn">当面要回署名</span><span data-lang="en">“My name belongs on this research.”</span></button>
+          <button type="button" data-page="2" aria-pressed="false"><span data-lang="cn">先忍住</span><span data-lang="en">Swallow it. Quietly copy the raw data.</span></button>
+        </div>
+        <p class="answer" id="tvSay" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="beat end" data-act="end">
+      <img class="plate" data-src="../assets/lessons-in-chemistry/flat-tv.jpg" alt="" />
+      <p><span data-lang="cn">改编自 Bonnie Garmus 的小说《Lessons in Chemistry》。学生作品，非官方。</span><span data-lang="en">Based on the novel “Lessons in Chemistry” by Bonnie Garmus. A student work, not an official one.</span></p>
+      <a class="go" href="https://dr-16.github.io/lessons-in-chemistry-game/" target="_blank" rel="noopener">▶ START GAME</a>
+    </section>
+
+    <div class="degree" id="degree" aria-hidden="true"></div>
+    <button type="button" class="tv-start" id="cardNo" tabindex="-1" aria-hidden="true"></button><button type="button" class="tv-start" id="cardYes" tabindex="-1" aria-hidden="true"></button>
+    <button type="button" class="tv-start" id="tvOne"><span>“My name belongs on this research. I designed every experiment.”</span></button>
+    <a class="tv-start" id="tvStart" href="https://dr-16.github.io/lessons-in-chemistry-game/" target="_blank" rel="noopener"><span>START GAME</span></a>
+    <button type="button" class="tv-start" id="tvTwo"><span id="tvTwoSays">Swallow it. Quietly copy the raw data to a private file.</span></button>
+    <p class="hint on"><span data-lang="cn">往下滚，就是加热</span><span data-lang="en">Scroll to turn up the heat</span><i>↓</i></p>
+  </div>
+</div>
+</main>
+
+<a class="lab-next" href="whiskey-on-vinyl.html"><small><span data-lang="cn">下一件作品</span><span data-lang="en">Next in the lab</span></small><b>Whiskey on Vinyl</b></a>
+
+<footer class="foot">
+  <p>Lessons in Chemistry · a Yao Design Lab project</p>
+  <p>© 2026 Daniel Rong · <a href="../#work"><span data-lang="cn">返回实验室</span><span data-lang="en">back to the lab</span></a></p>
+</footer>
+
+<a class="lab-enter" href="https://dr-16.github.io/lessons-in-chemistry-game/" target="_blank" rel="noopener">
+  <span data-lang="cn">开始游戏</span><span data-lang="en">Play the game</span><span class="arr">→</span>
+</a>
+
+<div class="lab-lang" aria-label="Language">
+  <button type="button" data-set-lang="en">EN</button><button type="button" data-set-lang="cn">中文</button>
+</div>
+
+<script src="../assets/lab/page.js?v=dbaaba54" onerror="document.body.classList.remove('scene-on'); document.querySelectorAll('.plate').forEach(function (i) { i.src = i.dataset.src; })"></script>
+<script>
+  Lab.lang();
+  (function () {
+    const $ = (id) => document.getElementById(id), track = $('track'), beats = [...document.querySelectorAll('.beat')], hint = document.querySelector('.hint'), veils = { l: document.querySelector('.veil.l'), r: document.querySelector('.veil.r'), b: document.querySelector('.veil.b') };
+    const day = document.querySelector('.beat.day'), degree = $('degree'), start = $('tvStart'), one = $('tvOne'), two = $('tvTwo'), cards = [$('cardNo'), $('cardYes')], post = [...$('post').children], choose = $('choose'), answer = $('answer');
+
+    /* the acts of the film: name, length in hundredths of a screen height. scene.js moves the camera by the same list. */
+    const ACTS = [['title', 42], ['toFlask', 62], ['what', 84], ['toBook', 48], ['why', 84], ['storm', 92], ['choice', 84], ['toGlass', 100], ['glass', 52], ['toNote', 46], ['same', 76], ['toPan', 54], ['egg', 96], ['toMail', 56], ['mail', 92], ['toFive', 56], ['ask', 92], ['five', 88], ['wide', 74], ['tube', 84], ['play', 86], ['away', 70], ['end', 60]];
+    const at = {}, order = ACTS.map((a) => a[0]); { const sum = ACTS.reduce((s, a) => s + a[1], 0); let x = 0; for (const [k, n] of ACTS) at[k] = [x / sum, (x += n) / sum]; }
+    const part = (k, f) => at[k][0] + (at[k][1] - at[k][0]) * f, near = (k, d) => order[order.indexOf(k) + d];
+    /* words come up while the camera is arriving and leave when it starts to go */
+    const span = beats.map((b) => { const k = b.dataset.act, p = near(k, -1), n = near(k, 1), rest = (q) => /^(what|why|choice|same|egg|mail|ask|five|play)$/.test(q); return [k === 'title' ? -1 : rest(p) ? at[k][0] : part(p, 0.86), !n ? 9 : rest(n) ? at[k][1] : part(n, k === 'title' ? 0.20 : 0.10)]; });
+    let now = '', side = 0, page = 0, shown = '', doorX = -1;
+
+    /* which words are up. Asked with the time of the picture, not of the scroll bar: the camera follows a little later, and the words go with the camera. */
+    function show(t) {
+      let i = -1; span.forEach(([a, b], k) => { if (t >= a && t < b) i = k; });
+      const key = i + '|' + scene.small.matches; if (key !== now) { now = key; beats.forEach((b, k) => b.classList.toggle('on', k === i)); const b = beats[i], bright = b === day && !scene.small.matches; veils.l.classList.toggle('on', !!b && b.classList.contains('l')); veils.l.classList.toggle('low', !!b && b.dataset.act === 'play'); veils.r.classList.toggle('on', !!b && b.classList.contains('r') && !bright); veils.b.classList.toggle('on', !!b && b.dataset.act === 'end'); }
+      hint.classList.toggle('on', t < part('toFlask', 0.1));
+      const m = (t - part('toMail', 0.35)) / (part('mail', 0.72) - part('toMail', 0.35)), k = m >= 0.97 ? 3 : m > 0.70 ? 2 : m > 0.42 ? 1 : m > 0.1 ? 0 : -1; post.forEach((l, j) => { l.classList.toggle('in', j <= k); l.classList.toggle('now', j === k); });
+    }
+
+    /* what the scene tells us in every frame: the temperature, where the mercury stands, where START GAME is */
+    function hud(h) {
+      if (document.body.classList.contains('scene-lit')) show(h.t);                             // before that the picture is only rehearsing, and the words follow the scroll bar
+      const T = Math.round(h.T), w = h.tip[2], on = scene.on && w > 7 && w < 90 && h.t < part('toGlass', 0.55) && !(h.t > part('toBook', 0.35) && h.t < part('storm', 0.45)) && h.tip[1] > 60;
+      if (shown !== T + '|' + on) { shown = T + '|' + on; degree.textContent = T + ' °C'; degree.classList.toggle('on', on); }
+      if (on) degree.style.transform = `translate(${(h.tip[0] - w / 2 - 20).toFixed(1)}px,${h.tip[1].toFixed(1)}px) translate(-100%,-50%)`;
+      if (h.door[1] > h.door[0]) { const x = Math.round(h.door[0]), q = Math.round(h.door[1] - h.door[0]); if (x !== doorX) { doorX = x; day.style.setProperty('--doorX', x + 'px'); day.style.setProperty('--doorW', q + 'px'); } }
+      lifted = $('stage').getBoundingClientRect().top;                          // below zero once the stage scrolls away with the page
+      cards.forEach((c, i) => over(c, h.card[i], h.asking)); const [a, b] = h.boxes, gap = Math.max(0, b[1] - a[1] - a[3]), near = Math.min(0.5, gap / 2 / Math.max(4, 46 - a[3]));
+      if (h.open) { over(start, a, h.page > 0, 1 - near, near); over(one, a, !h.page, 1 - near, near); } else { over(start, h.button, h.button[4] > 0.5); over(one, a, false); }
+      over(two, b, h.open, near, 1 - near);
+    }
+    let lifted = 0;
+    /* how many windows the page has moved on after the film. The scene asks for it at the moment it draws, so that the picture sticks to the page. */
+    const past = () => Math.max(0, innerHeight - track.getBoundingClientRect().bottom) / innerHeight;
+    /* real links and buttons lie over what is painted on the tube, never smaller than a finger. Two that stand close together grow away from each other: up and down say how much of the growth goes where */
+    function over(el, q, on, up = 0.5, down = 0.5) {
+      el.classList.toggle('on', !!on); if (!on) return; const m = Math.max(4, 46 - q[3]);
+      el.style.transform = `translate(${(q[0] - 4).toFixed(1)}px,${(q[1] - m * up - lifted).toFixed(1)}px)`; el.style.width = (q[2] + 8).toFixed(1) + 'px'; el.style.height = (q[3] + m * (up + down)).toFixed(1) + 'px';
+    }
+
+    const scene = Lab.scene({
+      canvas: $('room'), phone: '(max-width: 720px) and (max-aspect-ratio: 1/1), (max-aspect-ratio: 4/5)',
+      load: ({ phone, still }) => import('../assets/lessons-in-chemistry/scene.js').then((m) => m.createLab($('room'), { phone, still, acts: ACTS, onHud: hud, gone: past, assets: '../assets/lessons-in-chemistry/' })),
+      onReady(c) { if (side) c.choose(side); if (page) c.turn(page); },
+      onFail() { flat(); },
+    });
+    function flat() { document.querySelectorAll('.plate[data-src]').forEach((i) => { i.loading = 'lazy'; i.src = i.dataset.src; i.removeAttribute('data-src'); }); for (const el of [start, one, two, ...cards, degree]) el.classList.remove('on'); post.forEach((l) => l.classList.remove('now')); }
+    if (!scene.on) flat();
+
+    /* The window can change its height (a phone turned over, a window made smaller). Inside the film Lab.place keeps the moment;
+       after it, the reader stays at the same share of what is left of the page. */
+    const when = Lab.place(scene, () => Lab.through(track)), rest = () => { const end = track.offsetTop + track.offsetHeight - innerHeight; return [end, Math.max(1, document.documentElement.scrollHeight - innerHeight - end)]; };
+    let tall = track.offsetHeight, last = 0, gone = 0;
+    function update() {
+      const high = track.offsetHeight; if (high !== tall) { tall = high; if (last > 0 && last < 1) scrollTo({ top: track.offsetTop + (high - innerHeight) * last, behavior: 'instant' }); else if (last === 1) { const [end, more] = rest(); scrollTo({ top: end + gone * more, behavior: 'instant' }); } }
+      const t = last = when(); { const [end, more] = rest(); gone = Math.min(1, Math.max(0, (scrollY - end) / more)); }
+      scene.set(t, past());
+      if (!scene.on) return;
+      if (!scene.controller || !document.body.classList.contains('scene-lit')) show(t);      // otherwise the picture says when, see hud
+    }
+
+    /* the choice: the liquid takes the side you pick */
+    const SAY = { '-1': ['这一边有三个结局。', 'This side leads to three endings.'], 1: ['这一边有两个结局。', 'This side leads to two endings.'] };
+    choose.addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return; const v = +b.dataset.side; side = side === v ? 0 : v;
+      [...choose.children].forEach((q) => q.setAttribute('aria-pressed', String(+q.dataset.side === side)));
+      answer.innerHTML = side ? `<span data-lang="cn">${SAY[side][0]}</span><span data-lang="en">${SAY[side][1]}</span>` : ''; if (scene.controller) scene.controller.choose(side);
+    });
+    cards.forEach((c, i) => c.addEventListener('click', () => choose.children[i].click()));      // ticking the card itself does the same
+    /* the first choice of the game, on the television. Box one is an answer or, after it, START GAME; box two is the other answer or “choose again”. */
+    const NOW = { 1: ['她当面说：这是原创研究，我应该是第一作者。', 'She tells him it is original research, and that she should be first author.'], 2: ['她悄悄抄了一份笔记，锁起来。', 'She makes one quiet copy of her notes and locks it away.'] };
+    const film = (f) => { if (scene.controller) f(scene.controller); };
+    function turn(p) {
+      page = p; film((c) => c.turn(p)); [...$('flatPick').children].forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.page === p))); $('tvTwoSays').textContent = p ? 'Choose again' : 'Swallow it. Quietly copy the raw data to a private file.';
+      $('tvSay').innerHTML = p ? `<span data-lang="cn">${NOW[p][0]}</span><span data-lang="en">${NOW[p][1]}</span>` : '';
+    }
+    one.addEventListener('click', (e) => { turn(1); if (!e.detail) requestAnimationFrame(() => requestAnimationFrame(() => start.focus({ preventScroll: true }))); });
+    two.addEventListener('click', () => turn(page ? 0 : 2)); $('flatPick').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) turn(page === +b.dataset.page ? 0 : +b.dataset.page); });
+    for (const [a, on] of [['pointerenter', 1], ['focus', 1], ['pointerleave', 0], ['blur', 0]]) {
+      start.addEventListener(a, () => film((c) => { c.hover(on); c.point(on && page ? 1 : 0); })); one.addEventListener(a, () => film((c) => c.point(on ? 1 : 0))); two.addEventListener(a, () => film((c) => c.point(on ? 2 : 0)));
+    }
+
+    Lab.onScroll(update);
+    const found = () => { removeEventListener('scroll', found); requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.remove('again'))); }; addEventListener('scroll', found, { passive: true }); setTimeout(found, 260);
+  })();
+</script>
+
+</body>
+</html>

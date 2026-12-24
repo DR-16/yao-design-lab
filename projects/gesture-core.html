@@ -4,1172 +4,468 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
 <title>DR Gesture Core · 让手掌抓住光 — Yao Design Lab</title>
+<style>@view-transition { navigation: auto; }</style>      <!-- said here at once: the style sheet may arrive a moment too late for it -->
 <meta name="theme-color" content="#02060c" />
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Share+Tech+Mono&family=Noto+Sans+SC:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,400;1,400&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500&family=Share+Tech+Mono&family=Bodoni+Moda:wght@500&family=Instrument+Serif&display=swap" rel="stylesheet" />
+<!-- only the characters of the headlines -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400&display=swap&text=%E3%80%82%E4%B8%80%E4%B8%89%E4%B8%A4%E4%B9%88%E4%BA%86%E4%BB%80%E4%BB%A3%E4%BB%A5%E4%BD%8F%E5%85%89%E5%87%86%E5%88%B0%E5%8A%BF%E5%8F%8C%E5%8F%AA%E5%8F%AF%E5%9B%9B%E5%9C%A8%E5%AE%83%E5%B0%B1%E5%BC%80%E5%BC%A0%E5%BE%97%E6%89%8B%E6%89%93%E6%8A%93%E6%8B%89%E6%8B%B3%E6%8C%87%E6%8E%8C%E6%8F%A1%E6%98%AF%E6%9C%80%E6%9C%89%E6%A0%B9%E6%B2%A1%E6%BA%90%E7%8E%B0%E7%9A%84%E7%9C%8B%E7%9D%80%E7%9D%A1%E7%A0%81%E8%A1%8C%E8%A1%A8%E8%AE%A4%E8%AE%A9%E8%BF%90%E9%83%BD%E9%9A%BE%EF%BC%8C%EF%BC%9F" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/lab/lab.css?v=0be691eb" />
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/",
+  "../assets/gesture-core/core.js": "../assets/gesture-core/core.js?v=32e8808e",
+  "../assets/gesture-core/hand.js": "../assets/gesture-core/hand.js?v=e1698254",
+  "../assets/gesture-core/rig.js": "../assets/gesture-core/rig.js?v=4c31c316",
+  "../assets/gesture-core/scene.js": "../assets/gesture-core/scene.js?v=cccf033b",
+  "../assets/gesture-core/sky.js": "../assets/gesture-core/sky.js?v=9af44482",
+  "../assets/lab/kit.js": "../assets/lab/kit.js?v=88244c24"
+} }
+</script>
+<link rel="modulepreload" href="https://unpkg.com/three@0.160.0/build/three.module.js" />
+<link rel="modulepreload" href="../assets/lab/kit.js?v=88244c24" />
+<link rel="modulepreload" href="../assets/gesture-core/scene.js?v=cccf033b" />
+<link rel="modulepreload" href="../assets/gesture-core/hand.js?v=e1698254" />
+<link rel="modulepreload" href="../assets/gesture-core/core.js?v=32e8808e" />
+<link rel="modulepreload" href="../assets/gesture-core/sky.js?v=9af44482" />
+<link rel="modulepreload" href="../assets/gesture-core/rig.js?v=4c31c316" />
 
 <style>
-  /* =================================================================
-     DR Gesture Core · behind — Yao Design Lab
-     Sci-fi HUD aesthetic. Cyan #00f0ff + orange #ff8a1a on deep space.
-     Central visual is a Fibonacci particle sphere (pure SVG dots) that
-     spins + breathes with scroll. Cards on the right cycle per SPIN
-     phase, matching the Whiskey on Vinyl layout the user preferred.
-     ================================================================= */
+  /* DR Gesture Core · the world of the product: near-black blue, cyan for the right hand, orange for the left.
+     The words stand on the left (below, on upright screens); the hand and the light have the rest. */
   :root {
-    --cyan:       #00f0ff;
-    --cyan-dim:   #008ba3;
-    --cyan-glow:  rgba(0, 240, 255, 0.6);
-    --orange:     #ff8a1a;
-    --orange-dim: #a05010;
-    --orange-glow:rgba(255, 138, 26, 0.7);
-    --red:        #ff3344;
-    --ink-1:      #02060c;
-    --ink-2:      #060f1e;
-    --ink-3:      #0a1830;
-    --paper:      #d9f4fb;
-    --paper-dim:  #7ea9b8;
-    --panel-bg:   rgba(0, 30, 45, 0.28);
-    --panel-line: rgba(0, 240, 255, 0.35);
-    --rule:       rgba(0, 240, 255, 0.20);
-
-    --display:    "Orbitron", "Share Tech Mono", monospace;
-    --mono:       "Share Tech Mono", "Orbitron", monospace;
-    --serif-zh:   "Noto Sans SC", "PingFang SC", sans-serif;
-    --serif-en:   "Cormorant Garamond", Georgia, serif;
+    --lab-accent: #00f0ff; --lab-ink: #e8f7fb; --lab-dim: rgba(212, 235, 243, 0.82); --lab-glass: rgba(3, 11, 19, 0.62); --lab-shade: rgba(2, 5, 11, 0.78);
+    --ink: #e8f7fb; --soft: rgba(214, 235, 243, 0.88); --line: rgba(160, 220, 235, 0.20); --c: #7be9f3; --edge: 6vw;
+    --display: "Orbitron", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    --body: "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+    --mono: "Share Tech Mono", "SF Mono", Menlo, "PingFang SC", monospace;
   }
-
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: #02060c; }
+  body { background: #02060c; color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.75; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: hidden; }
+  a { color: inherit; }
+  ::selection { background: rgba(0, 240, 255, 0.28); }
 
-  html, body {
-    background: var(--ink-1);
-    color: var(--paper);
-    font-family: var(--serif-zh);
-    font-weight: 300;
-    line-height: 1.8;
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
-  }
-  body { overflow-x: clip; }
-  a { color: inherit; text-decoration: none; }
-  img { display: block; max-width: 100%; }
-  ::selection { background: var(--cyan-dim); color: var(--ink-1); }
+  .shade { position: fixed; inset: 0; z-index: 1; pointer-events: none; display: none; background: linear-gradient(90deg, rgba(2, 5, 11, 0.74) 0%, rgba(2, 5, 11, 0.52) 24%, rgba(2, 5, 11, 0) 47%); }
+  .scene-on .shade { display: block; }
 
-  /* ---------- deep space ambient (fixed layer) ---------- */
-  .space-bg {
-    position: fixed; inset: 0; z-index: 0;
-    pointer-events: none;
-    background:
-      radial-gradient(ellipse 85% 55% at 18% 85%, rgba(0, 55, 140, 0.55) 0%, transparent 52%),
-      radial-gradient(ellipse 60% 80% at 80% 14%, rgba(0, 100, 72, 0.42) 0%, transparent 50%),
-      radial-gradient(ellipse 45% 45% at 64% 58%, rgba(40, 0, 75, 0.30) 0%, transparent 44%),
-      radial-gradient(ellipse 30% 30% at 35% 25%, rgba(0, 30, 80, 0.25) 0%, transparent 40%),
-      radial-gradient(ellipse at center, #060f1e 0%, #020709 65%, #000105 100%);
+  /* ---------- the pinned part: one gesture after another ---------- */
+  .track { position: relative; z-index: 2; height: 1556vh; }
+  .stage { position: sticky; top: 0; height: 100vh; overflow: hidden; touch-action: pan-y; cursor: grab; -webkit-user-select: none; user-select: none; }
+  .gripping, .gripping .stage { cursor: grabbing; }
+  .beat {
+    position: absolute; left: var(--edge); top: 49%; width: clamp(270px, 31vw, 580px); transform: translateY(-50%);
+    opacity: 0; visibility: hidden; transition: opacity 0.2s ease, visibility 0s 0.2s;
   }
-  /* scanlines overlay */
-  .scanlines {
-    position: fixed; inset: 0; z-index: 2;
-    pointer-events: none;
-    background: repeating-linear-gradient(
-      0deg,
-      transparent 0 2px,
-      rgba(0, 240, 255, 0.025) 2px 3px
-    );
-    mix-blend-mode: overlay;
-  }
-  /* vignette */
-  .vignette {
-    position: fixed; inset: 0; z-index: 3;
-    pointer-events: none;
-    background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.65) 100%);
-  }
-  /* subtle background stars — CSS box-shadow trick */
-  .stars {
-    position: fixed; inset: 0; z-index: 1;
-    pointer-events: none;
-    background-image:
-      radial-gradient(1px 1px at 20% 30%, var(--cyan-glow), transparent),
-      radial-gradient(1px 1px at 80% 70%, var(--cyan-glow), transparent),
-      radial-gradient(1px 1px at 40% 80%, rgba(255,255,255,0.5), transparent),
-      radial-gradient(1px 1px at 65% 20%, var(--cyan-glow), transparent),
-      radial-gradient(1px 1px at 90% 40%, rgba(255,255,255,0.4), transparent),
-      radial-gradient(1px 1px at 10% 60%, var(--cyan-glow), transparent),
-      radial-gradient(2px 2px at 50% 50%, rgba(255,255,255,0.4), transparent),
-      radial-gradient(1px 1px at 30% 45%, var(--cyan-glow), transparent);
-    opacity: 0.6;
-    animation: twinkle 6s ease-in-out infinite;
-  }
-  @keyframes twinkle {
-    0%, 100% { opacity: 0.5; }
-    50%      { opacity: 0.85; }
-  }
+  .beat.on { opacity: 1; visibility: visible; transition: opacity 0.6s 0.2s ease, visibility 0s; }          /* one goes, then the other comes: never two headlines on top of each other */
+  .beat > * { cursor: auto; -webkit-user-select: text; user-select: text; text-shadow: 0 0 18px rgba(2, 5, 11, 0.75); }
+  .pic { display: none; }
 
-  /* ---------- nav ---------- */
-  .proj-nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 20px 32px;
-    background: linear-gradient(180deg, rgba(2,6,12,0.82), rgba(2,6,12,0));
-    backdrop-filter: blur(10px);
-  }
-  .back-link, .nav-brand {
-    font-family: var(--mono);
-    font-size: 12px;
-    letter-spacing: 0.28em;
-    color: var(--cyan);
-    text-transform: uppercase;
-    transition: color 0.25s, text-shadow 0.25s;
-  }
-  .back-link:hover { color: var(--paper); text-shadow: 0 0 12px var(--cyan-glow); }
-  .nav-brand { color: var(--paper-dim); }
+  .name { font: 500 14px/1.3 var(--display); letter-spacing: 0.2em; color: var(--c); margin-bottom: 18px; }
+  h1, h2 { font-family: var(--display); color: #f3fcff; text-wrap: balance; }
+  h1 { font-weight: 300; font-size: clamp(60px, min(8.8vw, 17vh), 150px); line-height: 1.1; margin-left: -0.05em; }
+  h2 { font-weight: 300; font-size: clamp(38px, min(4.6vw, 9.4vh), 76px); line-height: 1.16; margin-left: -0.04em; }
+  .lang-en h1 { font-weight: 400; font-size: clamp(38px, min(4.9vw, 11vh), 84px); line-height: 1.14; }
+  .lang-en h2 { font-weight: 400; font-size: clamp(28px, min(2.95vw, 6.6vh), 50px); line-height: 1.22; }
+  @media (min-aspect-ratio: 5/4) { .lang-en h1, .lang-en h2 { width: max-content; max-width: 37vw; } }          /* English headlines keep the lines they were given; the text under them keeps its measure */
+  .how { margin-top: 20px; font-size: clamp(18px, 1.42vw, 25px); line-height: 1.66; color: var(--ink); text-wrap: balance; }
+  .note { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); font-size: clamp(16px, 1.1vw, 20px); line-height: 1.78; color: var(--soft); text-wrap: pretty; }
+  .note b { font: 500 13px/1 var(--display); letter-spacing: 0.06em; color: var(--c); margin-right: 0.9em; }
+  .note i { font-style: normal; background: linear-gradient(var(--c), var(--c)) 0 100% / 0 1px no-repeat; transition: background-size 0.6s ease, color 0.4s ease; }
+  .note i.now { color: #fff; background-size: 100% 1px; }                                                       /* a word gets its line when the scene has come to it */
+  .nb { white-space: nowrap; }
+  .lang-en .how { line-height: 1.55; } .lang-en .note { line-height: 1.66; }
+  .try { margin-top: 34px; font-size: clamp(16px, 1.1vw, 19px); line-height: 1.75; color: var(--soft); display: flex; gap: 14px; }
+  .try::before { content: ""; flex: none; width: 26px; height: 1px; margin-top: 0.86em; background: var(--lab-accent); }
+  .try .touch { display: none; } .try span > span { display: block; }
+  @media (hover: none) { .try .touch { display: block; } .try .mouse { display: none; } }
 
-  /* ---------- intro section ---------- */
-  .intro-section {
-    position: relative; z-index: 5;
-    max-width: 960px; margin: 0 auto;
-    padding: 140px 6vw 60px;
-    text-align: center;
+  /* ---------- table of contents: the gestures themselves ---------- */
+  .sign { display: block; fill: currentColor; overflow: visible; }
+  symbol path { fill: none; stroke: currentColor; stroke-width: 0.86; stroke-linecap: round; stroke-linejoin: round; }
+  .signs {
+    position: absolute; left: 146px; bottom: 28px; height: 44px; padding: 0 12px; display: flex; align-items: center; cursor: auto;
+    border: 1px solid var(--lab-line); border-radius: 999px; background: var(--lab-glass); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    opacity: 0; visibility: hidden; transition: opacity 0.5s, visibility 0s 0.5s;
   }
-  .intro-section .eyebrow {
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.4em;
-    color: var(--orange);
-    text-transform: uppercase;
-    text-shadow: 0 0 8px var(--orange-glow);
-  }
-  .intro-section h1 {
-    font-family: var(--display);
-    font-weight: 700;
-    font-size: clamp(46px, 6.4vw, 80px);
-    color: var(--paper);
-    line-height: 1.05;
-    letter-spacing: 0.04em;
-    margin-top: 20px;
-    text-transform: uppercase;
-    text-shadow: 0 0 32px rgba(0, 240, 255, 0.35);
-  }
-  .intro-section h1 em {
-    font-style: normal;
-    color: var(--cyan);
-    text-shadow: 0 0 24px var(--cyan-glow);
-  }
-  .intro-section .tagline {
-    margin-top: 18px;
-    font-family: var(--mono);
-    font-size: clamp(13px, 1.4vw, 16px);
-    letter-spacing: 0.24em;
-    color: var(--cyan-dim);
-    text-transform: uppercase;
-  }
-  .intro-section p.lead {
-    margin: 30px auto 0;
-    font-family: var(--serif-zh);
-    font-size: clamp(15px, 1.7vw, 18px);
-    color: var(--paper);
-    max-width: 580px; line-height: 1.8;
-  }
-  .intro-section .stack-tags {
-    margin-top: 32px;
-    display: flex; flex-wrap: wrap; justify-content: center;
-    gap: 6px 12px;
-    font-family: var(--mono);
-    font-size: 10.5px;
-    letter-spacing: 0.22em;
-    color: var(--paper-dim);
-    text-transform: uppercase;
-  }
-  .intro-section .stack-tags span {
-    padding: 3px 10px;
-    background: var(--panel-bg);
-    border: 1px solid var(--panel-line);
-    border-radius: 2px;
-  }
-  .intro-section .hint {
-    margin-top: 40px;
-    font-family: var(--mono);
-    font-size: 10px; letter-spacing: 0.32em;
-    color: var(--cyan-dim); text-transform: uppercase;
-  }
-  .intro-section .hint .arr { display: inline-block; margin-left: 10px; animation: nudge 1.8s ease-in-out infinite; }
-  @keyframes nudge { 0%,100%{transform:translateY(0)} 50%{transform:translateY(4px)} }
+  .lang-en .signs { left: 170px; }
+  .signs.on { opacity: 1; visibility: visible; transition: opacity 0.5s; }
+  .signs a { position: relative; display: flex; align-items: center; height: 100%; padding: 0 7px; color: rgba(205, 233, 243, 0.80); text-decoration: none; transition: color 0.3s; }
+  .signs .pair { padding: 0 11px; } .signs a:hover { color: #fff; } .signs a.on { color: var(--lab-accent); }
+  .signs a > span { position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); padding: 2px 12px; border: 1px solid var(--lab-line); border-radius: 999px; background: rgba(3, 11, 19, 0.92); font-size: 14px; line-height: 1.7; white-space: nowrap; color: var(--ink); opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+  .signs a:hover > span, .signs a:focus-visible > span { opacity: 1; }
 
-  /* ============================================================
-     SCROLL TRACK · sticky stage
-     ============================================================ */
-  .scroll-track { position: relative; height: 850vh; }
-  .scene-stage {
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    width: 100%;
-    overflow: hidden;
-  }
+  /* ---------- the last three: what it left behind, all the gestures, the way in ---------- */
+  .gains { list-style: none; margin-top: 30px; }
+  .gains li { padding: 16px 0; border-top: 1px solid var(--line); font-size: clamp(17px, 1.3vw, 23px); line-height: 1.68; color: var(--ink); text-wrap: pretty; }
+  .pick { margin-top: 12px; font-size: clamp(16px, 1.25vw, 19px); line-height: 1.6; color: var(--soft); }
+  .sheet { list-style: none; margin-top: 26px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px 10px; }
+  .sheet a { display: block; text-decoration: none; }
+  .sheet { --a: 1.14; }                                                                                            /* height of a picture against its width; all ten are cut from one sheet, whatever the shape */
+  .shot { display: block; aspect-ratio: 1 / var(--a); margin-bottom: 9px; border: 1px solid var(--line); border-radius: 12px; background: #040912 calc(var(--x) * 25%) calc((var(--y) * 1.1413 + (1.1413 - var(--a)) * 0.45) / (2.2826 - var(--a)) * 100%) / 500% auto no-repeat; transition: border-color 0.3s, box-shadow 0.3s; }
+  .tiles .shot { background-image: url(../assets/gesture-core/still/table.jpg?v=2); }
+  .sheet a:hover .shot { border-color: rgba(150, 226, 240, 0.65); }
+  .sheet a.on .shot { border-color: var(--lab-accent); box-shadow: 0 0 0 1px var(--lab-accent), 0 0 28px rgba(0, 240, 255, 0.30); }
+  .sheet b, .sheet a > span { display: block; line-height: 1.45; white-space: nowrap; }
+  .sheet b { font-weight: 500; font-size: clamp(16px, 1.05vw, 19px); color: var(--ink); } .sheet a > span { font-size: clamp(15px, 0.98vw, 18px); color: var(--soft); }
+  .lang-en .sheet b { font-size: clamp(15px, 0.98vw, 18px); } .lang-en .sheet a > span { font-size: clamp(14px, 0.92vw, 17px); }
+  .lead { font-size: clamp(17px, 1.35vw, 20px); color: var(--soft); margin-bottom: 14px; }
+  .go { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 34px; }
+  .go a { display: inline-flex; align-items: center; min-height: 54px; padding: 14px 32px; border-radius: 999px; font-family: var(--display); font-size: 17px; line-height: 1.3; text-decoration: none; text-shadow: none; transition: transform 0.25s, box-shadow 0.25s, background 0.25s; }
+  .go .main { background: var(--lab-accent); color: #00161c; font-weight: 500; box-shadow: 0 0 44px rgba(0, 240, 255, 0.28); }
+  .go .main:hover { transform: translateY(-2px); box-shadow: 0 0 64px rgba(0, 240, 255, 0.45); }
+  .go .side { border: 1px solid rgba(150, 226, 240, 0.45); background: rgba(3, 11, 19, 0.55); } .go .side:hover { background: rgba(20, 60, 74, 0.6); }
+  .fine { margin-top: 28px; font-size: clamp(15px, 1.02vw, 18px); line-height: 1.7; color: var(--soft); } .fine + .fine { margin-top: 4px; }
+  .who { font-family: var(--mono); font-size: 16px; }
+  .at-go .lab-enter { opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0s 0.3s; }
+  .scene-on.leaving .beat.on { opacity: 0; visibility: hidden; transition: opacity 0.35s ease, visibility 0s 0.35s; }          /* the last words go before the top bar can cut through them; the picture stays */
 
-  /* ---------- particle sphere (SVG · Fibonacci distribution) ---------- */
-  .sphere-wrap {
-    position: absolute;
-    left: 30%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    width: min(70vh, 45vw);
-    aspect-ratio: 1;
-    z-index: 4;
-  }
-  .sphere-wrap svg {
-    width: 100%; height: 100%;
-    overflow: visible;
-    display: block;
-    animation: sphereSpin 26s linear infinite, sphereBreathe 5s ease-in-out infinite;
-    filter: drop-shadow(0 0 22px var(--cyan-glow));
-  }
-  @keyframes sphereSpin {
-    from { transform: rotateY(0deg); }
-    to   { transform: rotateY(360deg); }
-  }
-  @keyframes sphereBreathe {
-    0%, 100% { opacity: 0.85; }
-    50%      { opacity: 1; }
-  }
-  .sphere-wrap svg circle {
-    fill: var(--cyan);
-  }
+  .scene-on .lab-next { text-align: left; padding: 8vh var(--edge) 5vh; z-index: 3; text-shadow: 0 0 18px rgba(2, 5, 11, 0.9); pointer-events: none; } .scene-on .lab-next > * { pointer-events: auto; } .lab-next b { font-size: clamp(34px, 4.3vw, 66px); }
+  .foot { position: relative; z-index: 3; padding: 3vh var(--edge) 110px; font-size: 14px; line-height: 1.8; color: var(--lab-dim); text-shadow: 0 0 14px rgba(2, 5, 11, 0.9); }
+  .foot a { text-underline-offset: 4px; text-decoration-color: rgba(150, 226, 240, 0.5); }
+  .lab-enter { font-family: var(--display); }
 
-  /* HUD rings around the sphere */
-  .hud-rings {
-    position: absolute;
-    left: 30%; top: 50%;
-    transform: translate(-50%, -50%);
-    width: min(85vh, 55vw);
-    aspect-ratio: 1;
-    z-index: 3;
-    pointer-events: none;
+  /* narrow or very low windows: no room for the row of hands */
+  @media (max-width: 1240px), (max-height: 520px) { .signs { display: none; } }
+  /* windows only a little wider than high: the table needs more of the width */
+  @media (min-aspect-ratio: 5/4) and (max-width: 1100px) and (min-height: 461px) { #table, [data-beat="table"] { width: 38vw; } .sheet { gap: 14px 8px; } .sheet b, .lang-en .sheet b { font-size: 14px; } .sheet a > span, .lang-en .sheet a > span { font-size: 13px; } }
+  /* low windows */
+  @media (max-height: 720px) {
+    .name { margin-bottom: 10px; } .how { margin-top: 12px; font-size: 17px; } .note { margin-top: 14px; padding-top: 13px; font-size: 15px; line-height: 1.66; } .try { margin-top: 18px; font-size: 15px; }
+    .beat { top: 47%; } .pick { margin-top: 6px; font-size: 15px; } .sheet { --a: 0.94; margin-top: 14px; row-gap: 12px; } .shot { margin-bottom: 6px; } .gains { margin-top: 16px; } .gains li { padding: 10px 0; font-size: 16px; } .go { margin-top: 22px; } .fine { margin-top: 16px; }
   }
-  .hud-rings .ring {
-    position: absolute;
-    left: 50%; top: 50%;
-    transform: translate(-50%, -50%);
-    border: 1px solid var(--panel-line);
-    border-radius: 50%;
-    animation: ringSpin 40s linear infinite;
+  /* a phone on its side */
+  @media (max-height: 460px) {
+    .beat, #table, [data-beat="table"] { width: 41vw; } .beat { top: 50%; } .name { font-size: 12px; margin-bottom: 4px; } h2 { font-size: 28px; } .lang-en h2 { font-size: 21px; } h1 { font-size: 52px; } .lang-en h1 { font-size: 32px; }
+    .how { font-size: 15px; line-height: 1.5; margin-top: 6px; } .note { font-size: 14px; line-height: 1.5; margin-top: 8px; padding-top: 8px; } .try { margin-top: 10px; font-size: 14px; line-height: 1.55; }
+    .gains { margin-top: 8px; } .gains li { padding: 6px 0; font-size: 15px; line-height: 1.45; } .pick { font-size: 14px; margin-top: 0; } .sheet { --a: 0.72; margin-top: 8px; gap: 8px; } .shot { margin-bottom: 3px; border-radius: 9px; } .sheet b, .sheet a > span, .lang-en .sheet b, .lang-en .sheet a > span { font-size: 13px; line-height: 1.3; }
+    .lead { font-size: 15px; margin-bottom: 2px; } .go { margin-top: 12px; } .go a { min-height: 42px; padding: 8px 22px; font-size: 15px; } .fine { margin-top: 10px; font-size: 14px; line-height: 1.5; } .who { font-size: 14px; }
   }
-  .hud-rings .ring.r1 { width: 100%; height: 100%; border-color: rgba(0,240,255,0.30); }
-  .hud-rings .ring.r2 { width: 78%; height: 78%; border-color: rgba(0,240,255,0.18); border-style: dashed; animation-duration: 60s; animation-direction: reverse; }
-  .hud-rings .ring.r3 { width: 108%; height: 108%; border-color: rgba(255,138,26,0.24); border-style: dashed; animation-duration: 90s; }
-  .hud-rings .ring.r1::before, .hud-rings .ring.r1::after {
-    content: ""; position: absolute;
-    width: 8px; height: 8px;
-    background: var(--cyan);
-    box-shadow: 0 0 10px var(--cyan-glow);
-    border-radius: 50%;
-  }
-  .hud-rings .ring.r1::before { left: -4px; top: 50%; margin-top: -4px; }
-  .hud-rings .ring.r1::after  { right: -4px; top: 50%; margin-top: -4px; }
-  @keyframes ringSpin {
-    from { transform: translate(-50%, -50%) rotate(0deg); }
-    to   { transform: translate(-50%, -50%) rotate(360deg); }
-  }
+  @media (max-height: 380px) { .name { display: none; } .note { line-height: 1.42; } .lang-en .note { line-height: 1.36; } .gains li { padding: 4px 0; font-size: 14px; line-height: 1.42; } .fine { margin-top: 8px; line-height: 1.42; } }
+  @media (max-height: 340px) { h1 { font-size: 40px; } h2 { font-size: 24px; } .lang-en h1 { font-size: 24px; } .lang-en h2 { font-size: 18px; } .how { font-size: 13px; line-height: 1.4; } .note { font-size: 12px; line-height: 1.34; margin-top: 5px; padding-top: 5px; } .lang-en .note { line-height: 1.26; } .try { font-size: 12px; margin-top: 5px; line-height: 1.4; } .gains { margin-top: 4px; } .gains li { font-size: 12.5px; padding: 2px 0; line-height: 1.32; } .sheet { --a: 0.62; margin-top: 4px; gap: 5px; } .sheet b, .lang-en .sheet b { font-size: 12px; line-height: 1.15; white-space: normal; } .sheet a > span, .lang-en .sheet a > span { display: none; } .lead { font-size: 13px; } .go { margin-top: 6px; } .go a { min-height: 36px; padding: 6px 18px; font-size: 14px; } .fine { font-size: 12px; margin-top: 4px; line-height: 1.28; } .who { font-size: 12px; } }
+  @media (min-aspect-ratio: 5/4) and (min-height: 461px) and (max-height: 600px) { .gains li { padding: 7px 0; font-size: 15px; line-height: 1.5; } .lead { font-size: 16px; margin-bottom: 6px; } .go { margin-top: 16px; } .go a { min-height: 46px; padding: 10px 26px; } .fine { margin-top: 12px; line-height: 1.55; } }
 
-  /* crosshair */
-  .crosshair {
-    position: absolute;
-    left: 30%; top: 50%;
-    transform: translate(-50%, -50%);
-    width: 40px; height: 40px;
-    z-index: 5;
-    pointer-events: none;
-    opacity: 0.35;
+  /* ---------- upright screens: light above, words below ---------- */
+  @media (max-aspect-ratio: 5/4) {
+    :root { --edge: 24px; }
+    .scene-on .shade { display: none; }                    /* every beat brings its own shade, as tall as its words */
+    .scene-on .beat::before { content: ""; position: absolute; z-index: -1; left: calc(-1 * var(--edge)); width: 100vw; top: -84px; bottom: -92px; background: linear-gradient(0deg, rgba(2, 5, 11, 0.94) 0%, rgba(2, 5, 11, 0.86) 60%, rgba(2, 5, 11, 0.62) calc(100% - 84px), rgba(2, 5, 11, 0) 100%); pointer-events: none; }
+    .scene-on .beat:last-of-type::before { background: linear-gradient(0deg, rgba(2, 5, 11, 0) 0, rgba(2, 5, 11, 0.86) 92px, rgba(2, 5, 11, 0.86) 60%, rgba(2, 5, 11, 0.62) calc(100% - 84px), rgba(2, 5, 11, 0) 100%); }      /* these words leave with the page: their shade must not end in a hard line */
+    .track { height: 1447vh; height: 1447svh; } .stage { height: 100vh; height: 100svh; }
+    .beat { left: var(--edge); right: var(--edge); width: auto; max-width: 620px; top: auto; bottom: 92px; transform: none; }
+    .name { font-size: 13px; margin-bottom: 8px; } h1 { font-size: min(17vw, 11vh); } h2 { font-size: min(9.6vw, 5vh); } .lang-en h1 { font-size: min(9.4vw, 6vh); } .lang-en h2 { font-size: min(6.4vw, 3.6vh); }
+    .how { margin-top: 10px; font-size: 17px; line-height: 1.6; } .note { margin-top: 13px; padding-top: 13px; font-size: 16px; line-height: 1.66; } .lang-en .note { line-height: 1.52; } .try { margin-top: 16px; line-height: 1.65; }
+    .gains { margin-top: 14px; } .gains li { padding: 10px 0; font-size: 16px; line-height: 1.58; }
+    .pick { margin-top: 4px; font-size: 16px; } .sheet { --a: 1.08; margin-top: 14px; gap: 14px 10px; } .shot { margin-bottom: 7px; border-radius: 10px; } .sheet b { font-size: 14px; } .sheet a > span { font-size: 14px; } .lang-en .sheet b, .lang-en .sheet a > span { font-size: 13px; }
+    .lead { margin-bottom: 4px; } .go { margin-top: 20px; } .go a { min-height: 50px; padding: 12px 26px; font-size: 16px; } .fine { margin-top: 18px; } .who { font-size: 15px; }
+    .scene-on .lab-next { padding-top: 12vh; background: linear-gradient(180deg, rgba(2, 5, 11, 0), rgba(2, 5, 11, 0.9) 30%); } .scene-on .foot { background: rgba(2, 5, 11, 0.9); }
   }
-  .crosshair::before, .crosshair::after {
-    content: ""; position: absolute;
-    background: var(--cyan);
-    box-shadow: 0 0 6px var(--cyan-glow);
-  }
-  .crosshair::before { left: 50%; top: -8px; bottom: -8px; width: 1px; margin-left: -0.5px; }
-  .crosshair::after  { top: 50%; left: -8px; right: -8px; height: 1px; margin-top: -0.5px; }
+  @media (max-width: 380px) { .how { font-size: 16px; } .sheet { column-gap: 7px; } .sheet b, .sheet a > span { font-size: 13px; } .lang-en .sheet b, .lang-en .sheet a > span { font-size: 12px; } }
+  @media (max-aspect-ratio: 5/4) and (max-height: 700px) { .name { display: none; } .beat { bottom: 74px; } .how { margin-top: 6px; line-height: 1.5; } .note { margin-top: 9px; padding-top: 9px; line-height: 1.52; } .lang-en .note { line-height: 1.42; } .try { margin-top: 10px; } .gains { margin-top: 8px; } .gains li { padding: 7px 0; line-height: 1.5; } .pick { margin-top: 0; font-size: 15px; } .sheet { --a: 0.86; margin-top: 8px; row-gap: 8px; } .shot { margin-bottom: 4px; } .sheet b, .sheet a > span { line-height: 1.32; } .go { margin-top: 14px; } .fine { margin-top: 12px; } }
 
-  /* corner brackets on the sphere area */
-  .sphere-brackets {
-    position: absolute;
-    left: 30%; top: 50%;
-    transform: translate(-50%, -50%);
-    width: min(85vh, 55vw);
-    aspect-ratio: 1;
-    z-index: 4;
-    pointer-events: none;
-  }
-  .sphere-brackets .b {
-    position: absolute;
-    width: 24px; height: 24px;
-    border-color: var(--cyan);
-    border-style: solid;
-    border-width: 0;
-  }
-  .sphere-brackets .b.tl { top: -8px; left: -8px; border-top-width: 1px; border-left-width: 1px; }
-  .sphere-brackets .b.tr { top: -8px; right: -8px; border-top-width: 1px; border-right-width: 1px; }
-  .sphere-brackets .b.bl { bottom: -8px; left: -8px; border-bottom-width: 1px; border-left-width: 1px; }
-  .sphere-brackets .b.br { bottom: -8px; right: -8px; border-bottom-width: 1px; border-right-width: 1px; }
+  /* ---------- no WebGL: the same words in reading order, each with a picture of its form ---------- */
+  body:not(.scene-on) { background: radial-gradient(60vw 60vh at 8% 34%, rgba(0, 55, 200, 0.30), transparent 70%), radial-gradient(56vw 60vh at 96% 12%, rgba(0, 155, 95, 0.22), transparent 70%), radial-gradient(70vw 60vh at 60% 96%, rgba(75, 0, 155, 0.30), transparent 70%), #02060c; background-attachment: fixed; }
+  body:not(.scene-on) .track, body:not(.scene-on) .stage { height: auto; position: static; overflow: visible; cursor: auto; -webkit-user-select: text; user-select: text; }
+  body:not(.scene-on) .signs, body:not(.scene-on) .try, body:not(.scene-on) .pick { display: none; }
+  body:not(.scene-on) .beat { position: relative; left: auto; right: auto; top: auto; bottom: auto; transform: none; opacity: 1; visibility: visible; width: auto; max-width: 1080px; margin: 0 auto; padding: 7vh var(--edge); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 6vw; align-content: center; min-height: 62vh; }
+  body:not(.scene-on) .beat > * { grid-column: 1; }
+  body:not(.scene-on) .beat .pic { display: block; grid-column: 2; grid-row: 1 / span 6; align-self: center; width: 100%; height: auto; -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent), linear-gradient(180deg, transparent, #000 14%, #000 84%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent), linear-gradient(180deg, transparent, #000 14%, #000 84%, transparent); mask-composite: intersect; }
+  @media (min-aspect-ratio: 5/4) and (min-width: 900px) { body:not(.scene-on) #table { min-height: 0; } body:not(.scene-on) .sheet { grid-column: 1 / -1; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 12px; } }
+  @media (max-aspect-ratio: 5/4) { body:not(.scene-on) .beat { display: block; padding: 5vh var(--edge); min-height: 0; } body:not(.scene-on) .beat .pic { margin: 0 auto 22px; max-width: 420px; } body:not(.scene-on) .foot { padding-bottom: 110px; } }
 
-  /* mode readout — floats near the sphere */
-  .mode-readout {
-    position: absolute;
-    left: 30%; top: 50%;
-    transform: translate(-50%, calc(-50% + min(45vh, 30vw)));
-    z-index: 6;
-    display: flex; align-items: center; gap: 12px;
-    padding: 6px 14px;
-    background: var(--panel-bg);
-    border: 1px solid var(--panel-line);
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.24em;
-    color: var(--cyan);
-    text-transform: uppercase;
-    box-shadow: 0 0 20px rgba(0, 240, 255, 0.15);
-    pointer-events: none;
-  }
-  .mode-readout .dot {
-    width: 6px; height: 6px;
-    border-radius: 50%;
-    background: var(--cyan);
-    box-shadow: 0 0 8px var(--cyan-glow);
-    animation: pulseDot 1.4s ease-in-out infinite;
-  }
-  @keyframes pulseDot { 0%,100% { opacity: 0.5; } 50% { opacity: 1; } }
-
-  /* ---------- chapter cards ---------- */
-  .cards-layer {
-    position: absolute; inset: 0;
-    pointer-events: none;
-    z-index: 10;
-  }
-  .card {
-    position: absolute;
-    right: 4vw; top: 50%;
-    transform: translateY(-50%) translateX(20px);
-    width: clamp(380px, 42vw, 560px);
-    max-height: 86vh;
-    overflow-y: auto;
-    padding: 26px 30px 24px;
-    background: var(--panel-bg);
-    border: 1px solid var(--panel-line);
-    border-radius: 2px;
-    backdrop-filter: blur(14px) saturate(140%);
-    -webkit-backdrop-filter: blur(14px) saturate(140%);
-    box-shadow:
-      0 30px 60px rgba(0,0,0,0.7),
-      inset 0 0 0 1px rgba(0, 240, 255, 0.05);
-    opacity: 0;
-    transition: opacity 0.6s ease, transform 0.6s ease;
-    pointer-events: auto;
-    scrollbar-width: thin;
-    scrollbar-color: var(--cyan-dim) transparent;
-  }
-  .card::-webkit-scrollbar { width: 4px; }
-  .card::-webkit-scrollbar-thumb { background: var(--cyan-dim); border-radius: 2px; }
-  .card.is-in { opacity: 1; transform: translateY(-50%) translateX(0); }
-
-  /* corner brackets on cards */
-  .card::before, .card::after {
-    content: ""; position: absolute;
-    width: 12px; height: 12px;
-    border-color: var(--cyan);
-    border-style: solid;
-    border-width: 0;
-  }
-  .card::before { top: -1px; left: -1px; border-top-width: 1px; border-left-width: 1px; }
-  .card::after  { bottom: -1px; right: -1px; border-bottom-width: 1px; border-right-width: 1px; }
-
-  .card .ver {
-    font-family: var(--display);
-    font-weight: 700;
-    font-size: 11px;
-    letter-spacing: 0.32em;
-    color: var(--orange);
-    text-shadow: 0 0 8px var(--orange-glow);
-    margin-bottom: 4px;
-  }
-  .card .ev {
-    font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: 0.36em;
-    color: var(--cyan-dim);
-    text-transform: uppercase;
-    margin-bottom: 14px;
-  }
-  .card h3 {
-    font-family: var(--display);
-    font-weight: 700;
-    font-size: clamp(24px, 2.4vw, 32px);
-    line-height: 1.1;
-    letter-spacing: 0.02em;
-    color: var(--paper);
-    margin-bottom: 16px;
-    text-transform: uppercase;
-    text-shadow: 0 0 20px rgba(0, 240, 255, 0.28);
-  }
-  .card h3 em {
-    font-style: normal;
-    color: var(--cyan);
-  }
-  .card p {
-    font-family: var(--serif-zh);
-    font-size: 14.5px;
-    color: var(--paper);
-    line-height: 1.8;
-    margin-bottom: 10px;
-  }
-  .card p.muted { color: var(--paper-dim); font-size: 13.5px; }
-  .card code, .card .kbd {
-    font-family: var(--mono);
-    background: rgba(0, 240, 255, 0.10);
-    color: var(--cyan);
-    padding: 1px 6px;
-    border-radius: 2px;
-    font-size: 12.5px;
-    letter-spacing: 0.05em;
-  }
-  .card blockquote {
-    margin: 14px 0 4px;
-    padding: 6px 0 6px 14px;
-    border-left: 1px solid var(--orange);
-    font-family: var(--serif-en);
-    font-style: italic;
-    font-size: 14px;
-    color: var(--orange);
-    line-height: 1.55;
-    text-shadow: 0 0 12px var(--orange-glow);
-  }
-  .card .metrics {
-    margin-top: 14px;
-    padding-top: 12px;
-    border-top: 1px dashed var(--rule);
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
-  }
-  .card .metric {
-    text-align: left;
-  }
-  .card .metric .val {
-    display: block;
-    font-family: var(--display);
-    font-weight: 700;
-    font-size: 18px;
-    color: var(--cyan);
-    text-shadow: 0 0 10px var(--cyan-glow);
-    line-height: 1.1;
-  }
-  .card .metric .lbl {
-    font-family: var(--mono);
-    font-size: 9px;
-    letter-spacing: 0.24em;
-    color: var(--paper-dim);
-    text-transform: uppercase;
-    margin-top: 3px;
-  }
-
-  /* progress dots at bottom center */
-  .card-progress {
-    position: absolute;
-    left: 30%; bottom: 6%;
-    transform: translateX(-50%);
-    z-index: 11;
-    display: flex; gap: 10px;
-    opacity: 0;
-    transition: opacity 0.3s;
-  }
-  .card-progress.show { opacity: 1; }
-  .card-progress .pd {
-    width: 8px; height: 8px;
-    border-radius: 50%;
-    background: rgba(0, 240, 255, 0.2);
-    border: 1px solid rgba(0, 240, 255, 0.3);
-    transition: all 0.3s;
-  }
-  .card-progress .pd.active {
-    background: var(--cyan);
-    transform: scale(1.4);
-    box-shadow: 0 0 14px var(--cyan-glow);
-  }
-
-  /* ============================================================
-     BELOW STAGE · lessons + cta
-     ============================================================ */
-  .lessons-section {
-    position: relative; z-index: 4;
-    max-width: 1080px;
-    margin: 0 auto;
-    padding: 100px 6vw 60px;
-  }
-  .l-eyebrow {
-    font-family: var(--mono);
-    font-size: 11px; letter-spacing: 0.4em;
-    color: var(--orange); text-transform: uppercase;
-    text-shadow: 0 0 8px var(--orange-glow);
-    margin-bottom: 18px;
-  }
-  .l-title {
-    font-family: var(--display);
-    font-weight: 700;
-    font-size: clamp(34px, 4.4vw, 56px);
-    color: var(--paper);
-    margin-bottom: 36px;
-    line-height: 1.1;
-    text-transform: uppercase;
-    letter-spacing: 0.02em;
-    text-shadow: 0 0 24px rgba(0, 240, 255, 0.28);
-  }
-  .l-title em { font-style: normal; color: var(--cyan); text-shadow: 0 0 24px var(--cyan-glow); }
-  .lessons {
-    display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px;
-    margin-top: 36px;
-  }
-  .lesson {
-    position: relative;
-    background: var(--panel-bg);
-    border: 1px solid var(--panel-line);
-    border-radius: 2px;
-    padding: 32px 28px 26px;
-  }
-  .lesson::before, .lesson::after {
-    content: ""; position: absolute;
-    width: 10px; height: 10px;
-    border-color: var(--cyan);
-    border-style: solid;
-    border-width: 0;
-  }
-  .lesson::before { top: -1px; left: -1px; border-top-width: 1px; border-left-width: 1px; }
-  .lesson::after  { bottom: -1px; right: -1px; border-bottom-width: 1px; border-right-width: 1px; }
-  .lesson .num {
-    position: absolute;
-    top: -14px; left: 22px;
-    background: var(--ink-1);
-    color: var(--orange);
-    font-family: var(--display);
-    font-weight: 700;
-    font-size: 11px; letter-spacing: 0.28em;
-    padding: 4px 12px;
-    border: 1px solid var(--orange);
-    box-shadow: 0 0 12px var(--orange-glow);
-  }
-  .lesson h4 {
-    font-family: var(--display); font-weight: 700;
-    font-size: 16px; color: var(--paper);
-    margin: 8px 0 12px; line-height: 1.4;
-    text-transform: uppercase;
-    letter-spacing: 0.02em;
-  }
-  .lesson p {
-    font-family: var(--serif-zh); font-size: 14px;
-    color: var(--paper-dim); line-height: 1.7; margin: 0;
-  }
-  .next-block {
-    margin-top: 60px;
-    padding: 32px 36px;
-    background: var(--panel-bg);
-    border-left: 2px solid var(--orange);
-  }
-  .next-block ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 14px; }
-  .next-block li {
-    position: relative; padding-left: 26px;
-    font-family: var(--serif-zh); font-size: 15px;
-    color: var(--paper); line-height: 1.7;
-  }
-  .next-block li::before {
-    content: "→";
-    position: absolute; left: 0; top: 1px;
-    color: var(--orange); font-family: var(--mono); font-weight: 500;
-  }
-
-  .cta-block {
-    position: relative; z-index: 4;
-    max-width: 880px; margin: 0 auto;
-    padding: 80px 6vw 80px;
-    text-align: center;
-  }
-  .cta-eyebrow {
-    font-family: var(--mono);
-    font-size: 12px; letter-spacing: 0.32em;
-    color: var(--cyan-dim); text-transform: uppercase;
-    margin-bottom: 26px;
-  }
-  .cta-block h2 {
-    font-family: var(--display);
-    font-weight: 700;
-    font-size: clamp(26px, 3.6vw, 40px);
-    color: var(--paper);
-    margin-bottom: 32px;
-    text-transform: uppercase;
-    letter-spacing: 0.02em;
-    text-shadow: 0 0 24px rgba(0, 240, 255, 0.30);
-  }
-  .cta-twin { display: inline-flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
-  .cta-primary, .cta-secondary {
-    display: inline-flex; align-items: center; gap: 10px;
-    padding: 18px 34px;
-    font-family: var(--display);
-    font-weight: 700; font-size: 14px;
-    letter-spacing: 0.24em;
-    text-transform: uppercase;
-    transition: all 0.3s ease;
-    border: 1px solid;
-  }
-  .cta-primary {
-    background: var(--cyan);
-    color: var(--ink-1);
-    border-color: var(--cyan);
-    box-shadow: 0 0 24px var(--cyan-glow);
-  }
-  .cta-primary:hover { transform: translateY(-3px); box-shadow: 0 0 40px var(--cyan-glow); }
-  .cta-secondary {
-    background: transparent;
-    color: var(--cyan);
-    border-color: var(--cyan);
-  }
-  .cta-secondary:hover { background: rgba(0, 240, 255, 0.08); transform: translateY(-3px); }
-  .cta-meta {
-    margin-top: 28px;
-    font-family: var(--mono);
-    font-size: 11px; letter-spacing: 0.22em;
-    color: var(--paper-dim);
-    text-transform: uppercase;
-  }
-
-  .proj-foot {
-    position: relative; z-index: 4;
-    text-align: center;
-    padding: 60px 5vw 50px;
-    border-top: 1px solid var(--rule);
-  }
-  .proj-foot p {
-    font-family: var(--mono);
-    font-size: 11px; letter-spacing: 0.3em;
-    color: var(--paper-dim); margin: 4px 0;
-    text-transform: uppercase;
-  }
-  .proj-foot a { color: var(--cyan); border-bottom: 1px solid var(--rule); transition: color 0.2s; }
-  .proj-foot a:hover { color: var(--paper); }
-
-  /* ---------- lang switch + floating CTA ---------- */
-  body.lang-en [data-lang="cn"] { display: none !important; }
-  body.lang-cn [data-lang="en"] { display: none !important; }
-
-  .lang-switch {
-    position: fixed;
-    right: 28px; bottom: 28px; z-index: 200;
-    display: inline-flex; align-items: center; gap: 14px;
-    padding: 12px 22px;
-    background: var(--panel-bg);
-    border: 1px solid var(--panel-line);
-    backdrop-filter: blur(12px);
-    font-family: var(--mono);
-    font-size: 12px; letter-spacing: 0.24em; line-height: 1;
-    box-shadow: 0 0 24px rgba(0, 240, 255, 0.15);
-    text-transform: uppercase;
-  }
-  .lang-switch button {
-    background: transparent; border: 0;
-    color: var(--paper-dim);
-    font: inherit; letter-spacing: inherit;
-    padding: 4px 6px; cursor: pointer;
-    transition: color 0.2s;
-  }
-  .lang-switch button:hover { color: var(--paper); }
-  .lang-switch button.active { color: var(--cyan); text-shadow: 0 0 10px var(--cyan-glow); }
-  .lang-switch .lang-divider { color: rgba(0, 240, 255, 0.25); }
-
-  .cta-float {
-    position: fixed;
-    left: 28px; bottom: 28px; z-index: 200;
-    display: inline-flex; align-items: center; gap: 10px;
-    padding: 14px 24px;
-    background: var(--cyan);
-    color: var(--ink-1);
-    font-family: var(--display); font-weight: 700;
-    font-size: 12px; letter-spacing: 0.24em;
-    border: 1px solid var(--cyan);
-    box-shadow: 0 0 24px var(--cyan-glow);
-    transition: all 0.3s;
-    text-transform: uppercase;
-  }
-  .cta-float:hover { transform: translateY(-3px); box-shadow: 0 0 40px var(--cyan-glow); }
-  .cta-float .arrow { transition: transform 0.3s; }
-  .cta-float:hover .arrow { transform: translateX(4px); }
-
-  .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.9s, transform 0.9s; }
-  .reveal.is-in { opacity: 1; transform: none; }
-
-  /* ---------- responsive ---------- */
-  @media (max-width: 720px) {
-    .scroll-track { height: auto; }
-    .scene-stage { position: relative; height: auto; padding: 60px 0; min-height: 60vh; }
-    .sphere-wrap, .hud-rings, .sphere-brackets, .crosshair, .mode-readout {
-      position: relative; left: auto; top: auto; transform: none; margin: 20px auto;
-    }
-    .cards-layer { position: relative; padding: 30px 5vw; }
-    .card {
-      position: relative !important; opacity: 1;
-      top: auto; right: auto !important; left: auto !important;
-      transform: none !important; width: 100%; margin: 16px 0;
-      max-height: none;
-    }
-    .card-progress { display: none; }
-    .lessons { grid-template-columns: 1fr; }
-    .lang-switch { right: 14px; bottom: 14px; padding: 9px 16px; font-size: 11px; gap: 10px; }
-    .cta-float   { left:  14px; bottom: 14px; padding: 11px 18px; font-size: 11px; }
-  }
+  @media (prefers-reduced-motion: reduce) { .beat, .beat.on, .signs, .go a, .shot, .note i { transition: none !important; } }
 </style>
+<noscript><style>.lab-lang { display: none; } [data-lang="en"] { display: none; } .shot { background-image: url(../assets/gesture-core/still/table.jpg?v=2); }</style></noscript>
 </head>
 
 <body class="lang-cn">
+<script>(function (b) { var l = null; try { l = localStorage.getItem('ydl-lang'); } catch (e) {} b.classList.remove('lang-cn', 'lang-en'); b.classList.add(l === 'cn' || (l !== 'en' && /^zh/i.test(navigator.language || '')) ? 'lang-cn' : 'lang-en'); if (window.WebGL2RenderingContext) b.classList.add('scene-on'); })(document.body);</script>      <!-- before anything is painted: the right language, and not all the chapters at once -->
 
-<div class="space-bg"></div>
-<div class="stars"></div>
-<div class="scanlines"></div>
-<div class="vignette"></div>
+<canvas id="core" class="lab-canvas" aria-hidden="true"></canvas>
+<div class="shade" aria-hidden="true"></div>
 
-<header class="proj-nav">
-  <a href="../" class="back-link">← BACK TO LAB</a>
-  <span class="nav-brand">DR · Gesture Core · behind</span>
+<!-- the hand signs: the same hand as in the scene, seen from its back; folded fingers are only knuckles -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="s-fist" viewBox="-5.1 -12.5 9.8 14"><path d="M0 0L-2.5 -8.7L-.6 -9.1L1.5 -8.6L3.2 -7.6ZM-2.5 -8.7v-1.9M-.6 -9.1v-1.9M1.5 -8.6v-1.9M3.2 -7.6v-1.9M0 0L-2.3 -2.4L-3.6 -5.8L.8 -7.3"/></symbol>
+<symbol id="s-open" viewBox="-10.7 -20.6 18.7 22.1"><path d="M0 0L-2.5 -8.7L-.6 -9.1L1.5 -8.6L3.2 -7.6ZM-2.5 -8.7L-3.4 -13L-4.3 -17.4M-.6 -9.1L-.6 -13.9L-.7 -19.1M1.5 -8.6L2.3 -13L3.2 -17.8M3.2 -7.6L4.8 -10.6L6.4 -14M0 0L-2.3 -2.4L-5.4 -5.2L-9.2 -9.7"/><circle cx="-4.3" cy="-17.4" r="1.15"/><circle cx="-.7" cy="-19.1" r="1.15"/><circle cx="3.2" cy="-17.8" r="1.15"/><circle cx="6.4" cy="-14" r="1.15"/><circle cx="-9.2" cy="-9.7" r="1.15"/></symbol>
+<symbol id="s-one" viewBox="-5.1 -19.1 9.8 20.6"><path d="M0 0L-2.5 -8.7L-.6 -9.1L1.5 -8.6L3.2 -7.6ZM-2.5 -8.7L-2.9 -13L-3.3 -17.6M-.6 -9.1v-1.9M1.5 -8.6v-1.9M3.2 -7.6v-1.9M0 0L-2.3 -2.4L-3.6 -5.8L.8 -7.3"/><circle cx="-3.3" cy="-17.6" r="1.15"/></symbol>
+<symbol id="s-two" viewBox="-5.9 -20.5 10.6 22"><path d="M0 0L-2.5 -8.7L-.6 -9.1L1.5 -8.6L3.2 -7.6ZM-2.5 -8.7L-3.5 -12.9L-4.4 -17.4M-.6 -9.1L-.2 -13.9L.2 -19M1.5 -8.6v-1.9M3.2 -7.6v-1.9M0 0L-2.3 -2.4L-3.6 -5.8L.8 -7.3"/><circle cx="-4.4" cy="-17.4" r="1.15"/><circle cx=".2" cy="-19" r="1.15"/></symbol>
+<symbol id="s-three" viewBox="-6.1 -20.6 10.9 22.1"><path d="M0 0L-2.5 -8.7L-.6 -9.1L1.5 -8.6L3.2 -7.6ZM-2.5 -8.7L-3.6 -12.9L-4.6 -17.3M-.6 -9.1L-.6 -13.9L-.7 -19.1M1.5 -8.6L2.4 -12.9L3.4 -17.7M3.2 -7.6v-1.9M0 0L-2.3 -2.4L-3.6 -5.8L.8 -7.3"/><circle cx="-4.6" cy="-17.3" r="1.15"/><circle cx="-.7" cy="-19.1" r="1.15"/><circle cx="3.4" cy="-17.7" r="1.15"/></symbol>
+<symbol id="s-four" viewBox="-5.6 -20.5 12.8 22"><path d="M0 0L-2.5 -8.7L-.6 -9.1L1.5 -8.6L3.2 -7.6ZM-2.5 -8.7L-3.3 -13L-4.1 -17.4M-.6 -9.1L-.7 -13.9L-.8 -19M1.5 -8.6L2.1 -13L2.7 -17.8M3.2 -7.6L4.5 -10.7L5.7 -14.4M0 0L-2.3 -2.4L-3.6 -5.8L.8 -7.3"/><circle cx="-4.1" cy="-17.4" r="1.15"/><circle cx="-.8" cy="-19" r="1.15"/><circle cx="2.7" cy="-17.8" r="1.15"/><circle cx="5.7" cy="-14.4" r="1.15"/></symbol>
+<symbol id="s-both" viewBox="-19.7 -20.6 39.5 22.1"><path d="M-11.8 0L-9.3 -8.7L-11.2 -9.1L-13.3 -8.6L-15 -7.6ZM-9.3 -8.7L-8.4 -13L-7.5 -17.4M-11.2 -9.1L-11.2 -13.9L-11.1 -19.1M-13.3 -8.6L-14.1 -13L-15 -17.8M-15 -7.6L-16.6 -10.6L-18.2 -14M-11.8 0L-9.5 -2.4L-6.4 -5.2L-2.6 -9.7M11.8 0L9.3 -8.7L11.2 -9.1L13.3 -8.6L15 -7.6ZM9.3 -8.7L8.4 -13L7.5 -17.4M11.2 -9.1L11.2 -13.9L11.1 -19.1M13.3 -8.6L14.1 -13L15 -17.8M15 -7.6L16.6 -10.6L18.2 -14M11.8 0L9.5 -2.4L6.4 -5.2L2.6 -9.7"/><circle cx="-7.5" cy="-17.4" r="1.15"/><circle cx="-11.1" cy="-19.1" r="1.15"/><circle cx="-15" cy="-17.8" r="1.15"/><circle cx="-18.2" cy="-14" r="1.15"/><circle cx="-2.6" cy="-9.7" r="1.15"/><circle cx="7.5" cy="-17.4" r="1.15"/><circle cx="11.1" cy="-19.1" r="1.15"/><circle cx="15" cy="-17.8" r="1.15"/><circle cx="18.2" cy="-14" r="1.15"/><circle cx="2.6" cy="-9.7" r="1.15"/></symbol>
+<symbol id="s-apart" viewBox="-22.4 -20.6 44.9 22.1"><path d="M-14.5 0L-12 -8.7L-13.9 -9.1L-16 -8.6L-17.7 -7.6ZM-12 -8.7L-11.1 -13L-10.2 -17.4M-13.9 -9.1L-13.9 -13.9L-13.8 -19.1M-16 -8.6L-16.8 -13L-17.7 -17.8M-17.7 -7.6L-19.3 -10.6L-20.9 -14M-14.5 0L-12.2 -2.4L-9.1 -5.2L-5.3 -9.7M14.5 0L12 -8.7L13.9 -9.1L16 -8.6L17.7 -7.6ZM12 -8.7L11.1 -13L10.2 -17.4M13.9 -9.1L13.9 -13.9L13.8 -19.1M16 -8.6L16.8 -13L17.7 -17.8M17.7 -7.6L19.3 -10.6L20.9 -14M14.5 0L12.2 -2.4L9.1 -5.2L5.3 -9.7M-1.6 -16.4h-5.2m2.1 -2.1l-2.1 2.1l2.1 2.1M1.6 -16.4h5.2m-2.1 -2.1l2.1 2.1l-2.1 2.1"/><circle cx="-10.2" cy="-17.4" r="1.15"/><circle cx="-13.8" cy="-19.1" r="1.15"/><circle cx="-17.7" cy="-17.8" r="1.15"/><circle cx="-20.9" cy="-14" r="1.15"/><circle cx="-5.3" cy="-9.7" r="1.15"/><circle cx="10.2" cy="-17.4" r="1.15"/><circle cx="13.8" cy="-19.1" r="1.15"/><circle cx="17.7" cy="-17.8" r="1.15"/><circle cx="20.9" cy="-14" r="1.15"/><circle cx="5.3" cy="-9.7" r="1.15"/></symbol>
+<symbol id="s-seen" viewBox="-13.6 -23.5 24.5 27.9"><path d="M0 0L-2.5 -8.7L-.6 -9.1L1.5 -8.6L3.2 -7.6ZM-2.5 -8.7L-3.4 -13L-4.3 -17.4M-.6 -9.1L-.6 -13.9L-.7 -19.1M1.5 -8.6L2.3 -13L3.2 -17.8M3.2 -7.6L4.8 -10.6L6.4 -14M0 0L-2.3 -2.4L-5.4 -5.2L-9.2 -9.7M-12.8 -18.7v-4h4M6 -22.7h4v4M10 -.4v4h-4M-8.8 3.6h-4v-4"/><circle cx="-4.3" cy="-17.4" r="1.15"/><circle cx="-.7" cy="-19.1" r="1.15"/><circle cx="3.2" cy="-17.8" r="1.15"/><circle cx="6.4" cy="-14" r="1.15"/><circle cx="-9.2" cy="-9.7" r="1.15"/></symbol>
+<symbol id="s-reset" viewBox="-11.3 -12.5 22.6 14"><path d="M-6.6 0L-4.1 -8.7L-6 -9.1L-8.1 -8.6L-9.8 -7.6ZM-4.1 -8.7v-1.9M-6 -9.1v-1.9M-8.1 -8.6v-1.9M-9.8 -7.6v-1.9M-6.6 0L-4.3 -2.4L-3 -5.8L-7.4 -7.3M6.6 0L4.1 -8.7L6 -9.1L8.1 -8.6L9.8 -7.6ZM4.1 -8.7v-1.9M6 -9.1v-1.9M8.1 -8.6v-1.9M9.8 -7.6v-1.9M6.6 0L4.3 -2.4L3 -5.8L7.4 -7.3"/></symbol>
+</svg>
+
+<header class="lab-nav">
+  <a class="lab-home" href="../#work"><span class="arr">←</span>Yao Design Lab<span class="dot">.</span></a>
+  <span class="lab-name">DR Gesture Core</span>
 </header>
 
-<section class="intro-section">
-  <p class="eyebrow"><span data-lang="cn">起点 · 让手掌抓住光</span><span data-lang="en">CHAPTER 01 · HANDS ON LIGHT</span></p>
-  <h1>
-    <span data-lang="cn">让手掌<br/><em>抓住光</em></span>
-    <span data-lang="en">Let hands<br/><em>catch the light</em></span>
-  </h1>
-  <p class="tagline">browser-local · webcam-driven · zero backend</p>
-  <p class="lead">
-    <span data-lang="cn">想做的是: 不装 APP, 不上传数据, 不需要任何硬件 — 打开浏览器摄像头, 就能"用手就能成为钢铁侠"。</span>
-    <span data-lang="en">The goal: no app to install, no data upload, no hardware to buy — open your browser, aim your webcam, and "become Iron Man with your hands."</span>
-  </p>
-  <div class="stack-tags">
-    <span>Three.js r160</span>
-    <span>MediaPipe</span>
-    <span>GLSL</span>
-    <span>WebGL</span>
-    <span>One-Euro Filter</span>
-    <span>UnrealBloom</span>
-  </div>
-</section>
+<main>
+<div class="track" id="track">
+  <div class="stage" id="stage">
 
+    <article class="beat on" id="title" style="--c:#d58be0">
+      <img class="pic" src="../assets/gesture-core/still/title.jpg?v=2" alt="" width="640" height="640" loading="lazy" decoding="async" />
+      <p class="name">DR GESTURE CORE</p>
+      <h1><span data-lang="cn">让手掌<br/>抓住光</span><span data-lang="en">Let hands<br/>catch<br/>the light</span></h1>
+      <p class="how"><span data-lang="cn"><span class="nb">一个网页，</span><span class="nb">用摄像头认你的手。</span><span class="nb">手势一变，</span><span class="nb">这团光就换一种形状。</span></span><span data-lang="en">A web page that reads your hand through the webcam. Change the gesture, and this light changes shape.</span></p>
+      <p class="try"><span class="mouse"><span><span data-lang="cn">移动鼠标转动它，按住就握拳。</span><span data-lang="en">Move the mouse to turn it. Press and hold to make a fist.</span></span><span><span data-lang="cn">往下滚，换一种手势。</span><span data-lang="en">Scroll to change the gesture.</span></span></span><span class="touch"><span><span data-lang="cn">左右滑动，转动它。</span><span data-lang="en">Swipe sideways to turn it.</span></span><span><span data-lang="cn">往下滑，换一种手势。</span><span data-lang="en">Scroll down to change the gesture.</span></span></span></p>
+    </article>
 
-<!-- ===================== sticky stage ===================== -->
-<div class="scroll-track" id="scrollTrack">
-  <div class="scene-stage">
+    <article class="beat" id="quiet" style="--c:#d58be0">
+      <img class="pic" src="../assets/gesture-core/still/quiet.jpg?v=2" alt="" width="640" height="640" loading="lazy" decoding="async" />
+      <p class="name">DORMANT</p>
+      <h2><span data-lang="cn">没有手，<br/>它就睡着</span><span data-lang="en">No hand,<br/>and it sleeps</span></h2>
+      <p class="how"><span data-lang="cn"><span class="nb">一颗紫色小球，</span><span class="nb">安静地等你把手举起来。</span></span><span data-lang="en">A quiet violet ball, waiting for you to raise a hand.</span></p>
+      <p class="note"><span data-lang="cn"><span class="nb">不装 App，</span><span class="nb">不上传画面，</span><span class="nb">不用买设备。</span><span class="nb">打开网页，</span><span class="nb">允许摄像头，</span><span class="nb">用手就能成为钢铁侠。</span></span><span data-lang="en">No app, no upload, nothing to buy. Open the page, allow the camera, and become Iron Man with your hands.</span></p>
+    </article>
 
-    <!-- HUD rings surround the sphere -->
-    <div class="hud-rings">
-      <div class="ring r3"></div>
-      <div class="ring r1"></div>
-      <div class="ring r2"></div>
-    </div>
-    <div class="sphere-brackets">
-      <div class="b tl"></div><div class="b tr"></div>
-      <div class="b bl"></div><div class="b br"></div>
-    </div>
-    <div class="crosshair"></div>
+    <article class="beat" id="fist" style="--c:#dff3f5">
+      <img class="pic" src="../assets/gesture-core/still/fist.jpg?v=2" alt="" width="640" height="640" loading="lazy" decoding="async" />
+      <p class="name">COMPRESS</p>
+      <h2><span data-lang="cn">握拳</span><span data-lang="en">Make a fist</span></h2>
+      <p class="how"><span data-lang="cn"><span class="nb">整团光被捏成一小颗，</span><span class="nb">几乎发白。</span></span><span data-lang="en">The whole light is squeezed into one small ball, almost white.</span></p>
+      <p class="note"><b>v1.0</b><span data-lang="cn"><span class="nb">浏览器里能不能一边实时认手，</span><span class="nb">一边画 9000 颗粒子，</span><span class="nb">而且不掉帧？</span><span class="nb">第一版放了 <i data-from="0" data-to="0.46">12000</i> 颗，</span><span class="nb">叠成一团白光。</span><span class="nb">先减到 <i data-from="0.46" data-to="0.7">6000</i>，</span><span class="nb">把亮度压下来，</span><span class="nb">再加回 <i data-from="0.7" data-to="1.01">9000</i>。</span></span><span data-lang="en">Can one browser tab follow a hand and draw 9,000 particles at the same time, without dropping frames? The first version had <i data-from="0" data-to="0.46">12,000</i>, and they piled up into a white glare. It went down to <i data-from="0.46" data-to="0.7">6,000</i>, the brightness was brought under control, and then it went back up to <i data-from="0.7" data-to="1.01">9,000</i>.</span></p>
+    </article>
 
-    <!-- particle sphere · Fibonacci distribution generated by JS at load -->
-    <div class="sphere-wrap">
-      <svg id="sphereSvg" viewBox="-1 -1 2 2" preserveAspectRatio="xMidYMid meet"></svg>
-    </div>
+    <article class="beat" id="open" style="--c:#8fdfe4">
+      <img class="pic" src="../assets/gesture-core/still/open.jpg?v=2" alt="" width="640" height="640" loading="lazy" decoding="async" />
+      <p class="name">BLOOM</p>
+      <h2><span data-lang="cn">张开手</span><span data-lang="en">Open your hand</span></h2>
+      <p class="how"><span data-lang="cn"><span class="nb">五根手指都张开，</span><span class="nb">它就绽开。</span></span><span data-lang="en">Spread all five fingers and it blooms.</span></p>
+      <p class="note"><span data-lang="cn"><span class="nb">第一版满屏都是数据面板，</span><span class="nb">很快就全撤了，</span><span class="nb">因为想让它看起来简单。</span><span class="nb">代价是，</span><span class="nb">网站上没有一个字教你怎么做手势。</span><span class="nb">所以这一页来教。</span></span><span data-lang="en">The first version was covered in readouts. They were soon gone, because it should look simple. The price: nothing on the site tells you which gestures to make. So this page does.</span></p>
+    </article>
 
-    <!-- mode readout (like the real product's HUD) -->
-    <div class="mode-readout">
-      <span class="dot"></span>
-      <span id="modeName">SPHERE</span>
-    </div>
+    <article class="beat" id="one" style="--c:#8fd0a6">
+      <img class="pic" src="../assets/gesture-core/still/one.jpg?v=2" alt="" width="640" height="640" loading="lazy" decoding="async" />
+      <p class="name">VORTEX</p>
+      <h2><span data-lang="cn">一根手指</span><span data-lang="en">One finger</span></h2>
+      <p class="how"><span data-lang="cn"><span class="nb">伸出食指，</span><span class="nb">拇指收进掌心。</span><span class="nb">它压成一张薄盘，</span><span class="nb">平着看只是一道光。</span></span><span data-lang="en">Raise your index finger and tuck in the thumb. It flattens into a thin disc. Seen from the side, it is only a line of light.</span></p>
+      <p class="note"><span data-lang="cn"><span class="nb">外面先加过<i data-from="0" data-to="0.62">一圈光环</i>。</span><span class="nb">后来拆掉，</span><span class="nb">换成<i data-from="0.72" data-to="1.01">一整层壳</i>，</span><span class="nb">把里面的光包起来。</span></span><span data-lang="en">First <i data-from="0" data-to="0.62">a ring of light</i> was added around it. Then the ring came off, and <i data-from="0.72" data-to="1.01">a whole shell</i> took its place, wrapped around the light inside.</span></p>
+    </article>
 
-    <!-- chapter cards (overlay on the right) -->
-    <div class="cards-layer">
+    <article class="beat" id="two" style="--c:#a9acf0">
+      <img class="pic" src="../assets/gesture-core/still/two.jpg?v=2" alt="" width="640" height="640" loading="lazy" decoding="async" />
+      <p class="name">PULSE</p>
+      <h2><span data-lang="cn">两根手指</span><span data-lang="en">Two fingers</span></h2>
+      <p class="how"><span data-lang="cn"><span class="nb">再伸出中指。</span><span class="nb">七个光环叠成一摞，</span><span class="nb">一层接一层地胀缩。</span></span><span data-lang="en">Index and middle finger up. Seven rings stack up and breathe, one after another.</span></p>
+      <p class="note"><b>v1.2</b><span data-lang="cn"><span class="nb">背景原来是<i data-from="0" data-to="0.09">纯黑的</i>，</span><span class="nb">单调。</span><span class="nb">试过<i data-from="0.09" data-to="0.44">同心圆</i>，</span><span class="nb">又太幼稚。</span>最后留下<i data-from="0.52" data-to="1.01">星星、四团星云和三条倾斜的弧线</i>。</span><span data-lang="en">The background used to be <i data-from="0" data-to="0.09">plain black</i>, and dull. <i data-from="0.09" data-to="0.44">Circles inside circles</i> looked childish. What stayed: <i data-from="0.52" data-to="1.01">stars, four nebulae and three tilted arcs</i>.</span></p>
+    </article>
 
-      <article class="card" data-i="0">
-        <p class="ver">v1.0.0 · 2026.02</p>
-        <p class="ev">01 · <span data-lang="cn">起点 · 手势 + 粒子的第一次相遇</span><span data-lang="en">01 · hands meet particles</span></p>
-        <h3>
-          <span data-lang="cn"><em>9000</em> 颗粒子<br/>Fibonacci 球面</span>
-          <span data-lang="en"><em>9000</em> particles on<br/>a Fibonacci sphere</span>
-        </h3>
-        <p>
-          <span data-lang="cn">浏览器里能不能一边跑 MediaPipe 实时手部识别, 一边渲染 9000 颗粒子, 而且不掉帧?</span>
-          <span data-lang="en">Can a browser run MediaPipe hand tracking in one thread and render 9,000 particles in another — without dropping frames?</span>
-        </p>
-        <p class="muted">
-          <span data-lang="cn">粒子用 Fibonacci 球面分布 (最均匀的球面点集), <code>THREE.Points</code> + 自定义 GLSL. MediaPipe HandLandmarker VIDEO 模式, 最多 2 手. 结果 — 稳定 60fps。</span>
-          <span data-lang="en">Fibonacci sphere distribution (most-uniform point set on a sphere), <code>THREE.Points</code> + custom GLSL. MediaPipe HandLandmarker in VIDEO mode, max 2 hands. Result — steady 60fps.</span>
-        </p>
-        <div class="metrics">
-          <div class="metric"><span class="val">9K</span><span class="lbl">particles</span></div>
-          <div class="metric"><span class="val">60</span><span class="lbl">fps target</span></div>
-          <div class="metric"><span class="val">2</span><span class="lbl">hands max</span></div>
-        </div>
-      </article>
+    <article class="beat" id="three" style="--c:#f0a25a">
+      <img class="pic" src="../assets/gesture-core/still/three.jpg?v=2" alt="" width="640" height="640" loading="lazy" decoding="async" />
+      <p class="name">STORM</p>
+      <h2><span data-lang="cn">三根手指</span><span data-lang="en">Three fingers</span></h2>
+      <p class="how"><span data-lang="cn"><span class="nb">再伸出无名指。</span><span class="nb">轮廓散开，</span><span class="nb">成了一团橙色的云。</span></span><span data-lang="en">Add the ring finger. The outline falls apart into an orange cloud.</span></p>
+      <p class="note"><b>v1.1</b><span data-lang="cn"><span class="nb">原来几种形态看着差不多。</span><span class="nb">后来每一种都有了自己的形状和颜色。</span><span class="nb">版本号是事后补的，</span><span class="nb">所以 1.1 反而在 1.2 后面。</span></span><span data-lang="en">The forms used to look much alike. Then each one got its own shape and its own colour. The version numbers were added afterwards, which is why 1.1 comes after 1.2.</span></p>
+    </article>
 
-      <article class="card" data-i="1">
-        <p class="ver">v1.1.0</p>
-        <p class="ev">02 · <span data-lang="cn">从单形态到多几何</span><span data-lang="en">02 · one shape to six</span></p>
-        <h3>
-          <span data-lang="cn">六种形态<br/><em>SPHERE → NOVA</em></span>
-          <span data-lang="en">Six modes:<br/><em>SPHERE → NOVA</em></span>
-        </h3>
-        <p>
-          <span data-lang="cn">单一球形太安静. 加了 5 种 GLSL 几何函数: <code>DORMANT / VORTEX / PULSE / STORM / NOVA</code>, 每种对应一个手势. 用链式 <code>smoothstep</code> 在几何之间连续插值。</span>
-          <span data-lang="en">A single sphere was too quiet. Added five GLSL geometry functions — <code>DORMANT / VORTEX / PULSE / STORM / NOVA</code> — one per gesture. Chained <code>smoothstep</code> blends between them.</span>
-        </p>
-        <p class="muted">
-          <span data-lang="cn">颜色也随 <code>vMode</code> 走 6 段渐变. 每种形态有自己的色相 — SPHERE 冷蓝, NOVA 灼橙.</span>
-          <span data-lang="en">Colour follows <code>vMode</code> across a 6-stop gradient — cold blue for SPHERE, blazing orange for NOVA.</span>
-        </p>
-        <div class="metrics">
-          <div class="metric"><span class="val">6</span><span class="lbl">modes</span></div>
-          <div class="metric"><span class="val">GLSL</span><span class="lbl">on GPU</span></div>
-          <div class="metric"><span class="val">1:1</span><span class="lbl">gesture map</span></div>
-        </div>
-      </article>
+    <article class="beat" id="four" style="--c:#efe2bf">
+      <img class="pic" src="../assets/gesture-core/still/four.jpg?v=2" alt="" width="640" height="640" loading="lazy" decoding="async" />
+      <p class="name">NOVA</p>
+      <h2><span data-lang="cn">四根手指</span><span data-lang="en">Four fingers</span></h2>
+      <p class="how"><span data-lang="cn"><span class="nb">只有拇指收着。</span><span class="nb">一颗十二个尖的星，</span><span class="nb">从里面刺穿外壳。</span></span><span data-lang="en">Only the thumb stays in. A star with twelve points breaks out through the shell.</span></p>
+      <p class="note"><span data-lang="cn"><span class="nb">原来定过规矩：</span><span class="nb">里面的粒子不能越过外壳。</span><span class="nb">这颗星可以。</span></span><span data-lang="en">There was a rule that nothing inside may cross the shell. This star may.</span></p>
+    </article>
 
-      <article class="card" data-i="2">
-        <p class="ver">v1.2.0</p>
-        <p class="ev">03 · <span data-lang="cn">全息视觉系统</span><span data-lang="en">03 · the visual system</span></p>
-        <h3>
-          <span data-lang="cn">把它<br/>放进<em>深空</em></span>
-          <span data-lang="en">Put it<br/>in <em>deep space</em></span>
-        </h3>
-        <p>
-          <span data-lang="cn">粒子球单独漂着太薄. 加了背景层: FBM 星云天空球 (4 层噪声), 1200 颗独立闪烁的背景星 (色温 蓝白→暖白), 3 条缓慢公转的轨道弧, 6500 颗独立自转的外壳粒子.</span>
-          <span data-lang="en">The core sphere alone read as thin. Layered in a backdrop: an FBM nebula skysphere (4 octaves of noise), 1,200 independent-twinkle background stars (blue-white → warm-white temperature range), 3 slowly-orbiting arcs, 6,500 outer-shell particles with their own spin.</span>
-        </p>
-        <p class="muted">
-          <span data-lang="cn">后处理管线: EffectComposer → UnrealBloomPass → 径向色差 ShaderPass → OutputPass. 亮部有光晕, 边缘有 RGB 分离, 像素级的电影感。</span>
-          <span data-lang="en">Post-processing stack: EffectComposer → UnrealBloomPass → radial-chromatic-aberration ShaderPass → OutputPass. Highlights bloom, edges get an RGB split — pixel-level cinematic.</span>
-        </p>
-        <div class="metrics">
-          <div class="metric"><span class="val">1200</span><span class="lbl">bg stars</span></div>
-          <div class="metric"><span class="val">6500</span><span class="lbl">shell dots</span></div>
-          <div class="metric"><span class="val">4</span><span class="lbl">post passes</span></div>
-        </div>
-      </article>
+    <article class="beat" id="both" style="--c:#efe2bf">
+      <img class="pic" src="../assets/gesture-core/still/both.jpg?v=2" alt="" width="640" height="640" loading="lazy" decoding="async" />
+      <p class="name">LOCK</p>
+      <h2><span data-lang="cn">两只手都张开</span><span data-lang="en">Open both hands</span></h2>
+      <p class="how"><span data-lang="cn"><span class="nb">形状就定住了。</span><span class="nb">还能放大、缩小、转着看。</span><span class="nb">再张开一次，</span><span class="nb">就解开。</span></span><span data-lang="en">The shape holds still. You can still resize it and turn it. Open both hands again to let go.</span></p>
+      <p class="note"><b>v2.0</b><span data-lang="cn"><span class="nb">加这一招，</span><span class="nb">是为了让形状停住，</span><span class="nb">大小和方向还听手的。</span></span><span data-lang="en">This was added so that the shape can stop while its size and direction still follow your hands.</span></p>
+    </article>
 
-      <article class="card" data-i="3">
-        <p class="ver">v1.3 → v1.5</p>
-        <p class="ev">04 · <span data-lang="cn">最难的一段 · 让识别不抖</span><span data-lang="en">04 · the hard part · stop the jitter</span></p>
-        <h3>
-          <span data-lang="cn">敌人不是准确率<br/>是<em>"抖"</em></span>
-          <span data-lang="en">The enemy isn't accuracy —<br/>it's <em>jitter</em></span>
-        </h3>
-        <p>
-          <span data-lang="cn">MediaPipe 原始 landmarks 每帧都在轻微抖动. 直接映射到粒子上, 球看起来像帕金森. 花了三个版本处理这个:</span>
-          <span data-lang="en">Raw MediaPipe landmarks jitter every frame. Piping them straight into the particles made the sphere look like it had Parkinson's. Three versions of work went into fixing this:</span>
-        </p>
-        <p class="muted">
-          <span data-lang="cn">One-Euro Filter (<code>minCutoff=2.5</code>, <code>β=0.15</code>) per landmark, 左右手独立滤波状态; 三关节卷曲分数 (MCP+PIP+DIP 加权); per-finger 迟滞状态机; 防抖手势状态机 (candidate → stable 需要 <code>GESTURE_ENTER_MS</code>); 速度守卫 (手速 &gt; 0.65 时追加 180ms 惩罚延迟)。</span>
-          <span data-lang="en">One-Euro Filter (<code>minCutoff=2.5</code>, <code>β=0.15</code>) per landmark, separate filter banks per handedness; three-joint curl score (MCP + PIP + DIP weighted); per-finger hysteresis state machine; debouncing gesture state machine (candidate → stable requires <code>GESTURE_ENTER_MS</code>); speed guard (an extra 180ms penalty when hand speed &gt; 0.65).</span>
-        </p>
-        <blockquote>Every layer I added made the sphere feel more like a real object.</blockquote>
-        <div class="metrics">
-          <div class="metric"><span class="val">2.5</span><span class="lbl">minCutoff</span></div>
-          <div class="metric"><span class="val">0.15</span><span class="lbl">β</span></div>
-          <div class="metric"><span class="val">180ms</span><span class="lbl">speed guard</span></div>
-        </div>
-      </article>
+    <article class="beat" id="apart" style="--c:#efe2bf">
+      <img class="pic" src="../assets/gesture-core/still/apart.jpg?v=2" alt="" width="640" height="640" loading="lazy" decoding="async" />
+      <p class="name">SCALE</p>
+      <h2><span data-lang="cn">两手拉开</span><span data-lang="en">Pull your hands apart</span></h2>
+      <p class="how"><span data-lang="cn"><span class="nb">手离得越远，</span><span class="nb">它越大，</span><span class="nb">大到你像站在粒子中间。</span></span><span data-lang="en">The further apart they are, the bigger it grows, until you seem to stand among the particles.</span></p>
+    </article>
 
-      <article class="card" data-i="4">
-        <p class="ver">v2.0.0</p>
-        <p class="ev">05 · <span data-lang="cn">LOCK 模式 · 定格再调</span><span data-lang="en">05 · LOCK · freeze &amp; tune</span></p>
-        <h3>
-          <span data-lang="cn">冻结形态<br/><em>拿在手上转</em></span>
-          <span data-lang="en">Freeze the form,<br/><em>hold it in your hand</em></span>
-        </h3>
-        <p>
-          <span data-lang="cn">测试的时候发现一个问题: 想仔细观察某个形态, 但手一动它就变了. 加了 LOCK 模式 — 双手全开 130ms 触发, 冻结形态和 openness. 锁定后 scale 仍然响应 (单手张合或双手距离), 方位继续跟随. 想看清楚就锁一下。</span>
-          <span data-lang="en">Testing revealed a problem: I wanted to inspect a specific mode, but every hand movement kept transforming it. Added LOCK mode — trigger with both hands fully open for 130ms. It freezes mode + openness, but scale still responds (single-hand pinch or two-hand distance), and rotation keeps following. Lock it when you want a proper look.</span>
-        </p>
-        <p class="muted">
-          <span data-lang="cn"><code>lockFlash</code> 2 秒 UI 提示 (LOCK: ON / OFF), <code>.mode-tag.locked</code> CSS 动画 (青蓝脉冲边框)。</span>
-          <span data-lang="en"><code>lockFlash</code> shows a 2-second UI hint (LOCK: ON / OFF); <code>.mode-tag.locked</code> gets a pulsing cyan border.</span>
-        </p>
-        <div class="metrics">
-          <div class="metric"><span class="val">130ms</span><span class="lbl">trigger</span></div>
-          <div class="metric"><span class="val">TWO_OPEN</span><span class="lbl">gesture</span></div>
-          <div class="metric"><span class="val">2s</span><span class="lbl">ui hint</span></div>
-        </div>
-      </article>
+    <article class="beat" id="read" style="--c:#7be9f3">
+      <img class="pic" src="../assets/gesture-core/still/read.jpg?v=2" alt="" width="640" height="640" loading="lazy" decoding="async" />
+      <h2><span data-lang="cn">最难的，<br/>是认准手指</span><span data-lang="en">The hard part was<br/>reading fingers</span></h2>
+      <p class="how"><span data-lang="cn"><span class="nb">手一转，</span><span class="nb">没伸的手指会被当成伸出来的。</span></span><span data-lang="en">Turn your hand, and a folded finger could be taken for a raised one.</span></p>
+      <p class="note"><b>v2.2</b><span data-lang="cn"><span class="nb">改了好几次。</span><span class="nb">现在两条都满足才算：</span><span class="nb">手指伸直，</span><span class="nb">而且明显离开手掌。</span><span class="nb">手势还要停稳一小会儿，</span><span class="nb">才会生效。</span></span><span data-lang="en">It took several rounds. Now two things must both be true: the finger is straight, and it is clearly away from the palm. A gesture also has to hold still for a moment before it counts.</span></p>
+    </article>
 
-      <article class="card" data-i="5">
-        <p class="ver">v2.1.0</p>
-        <p class="ev">06 · <span data-lang="cn">从"硬切"到"涌动"</span><span data-lang="en">06 · from switch to swell</span></p>
-        <h3>
-          <span data-lang="cn">K=<em>55</em> · D=<em>14</em><br/>弹簧阻尼</span>
-          <span data-lang="en">K=<em>55</em> · D=<em>14</em><br/>spring dampers</span>
-        </h3>
-        <p>
-          <span data-lang="cn">最初形态切换用 <code>lerp</code>, 匀速插值 — 生硬得像 PPT 过场. 改成 K=55 / D=14 弹簧阻尼 (ζ≈0.94, 轻微欠阻尼), 加上 per-particle stagger (<code>aRandom.z</code> 偏移 ±0.15 mode 单位) 让粒子波浪式过渡. 视觉上, 从"切换"变成了"涌动"。</span>
-          <span data-lang="en">Originally mode transitions used <code>lerp</code> — constant-velocity, felt like a slide transition. Replaced with K=55 / D=14 spring dampers (ζ≈0.94, slightly under-damped), plus per-particle stagger (<code>aRandom.z</code> offset ±0.15 in mode units) so particles surge through the transition in waves. Visually: no longer a "switch," now a "swell."</span>
-        </p>
-        <p class="muted">
-          <span data-lang="cn"><code>uModeVel</code> uniform 透传到 vertex shader, 转场期间叠加 churn noise displacement. 湍流量 <code>transBoost</code> 也跟弹簧速度挂钩 — 越快切换越剧烈。</span>
-          <span data-lang="en"><code>uModeVel</code> uniform is piped into the vertex shader; a churn-noise displacement kicks in during transitions. Turbulence <code>transBoost</code> is tied to spring velocity — faster switches, wilder churn.</span>
-        </p>
-        <blockquote>Springs feel physical. Lerps feel like PowerPoint.</blockquote>
-      </article>
+    <article class="beat" id="seen" style="--c:#7be9f3">
+      <img class="pic" src="../assets/gesture-core/still/seen.jpg?v=2" alt="" width="640" height="640" loading="lazy" decoding="async" />
+      <h2><span data-lang="cn">它只看手</span><span data-lang="en">It only looks at hands</span></h2>
+      <p class="how"><span data-lang="cn"><span class="nb">画面上关于你的，</span><span class="nb">只有这 21 个点。</span><span class="nb">脸不会出现，</span><span class="nb">摄像头的画面也不会上传。</span></span><span data-lang="en">All it shows of you is these 21 points. Your face never appears, and the camera picture is never uploaded.</span></p>
+      <p class="note"><b>v2.3</b><span data-lang="cn"><span class="nb">最后把它放到了网上：</span><span class="nb">打开就能用，</span><span class="nb">不注册，</span><span class="nb">不花钱。</span></span><span data-lang="en">Then it went online: open it and use it. <span class="nb">No sign-up,</span> no cost.</span></p>
+    </article>
 
-      <article class="card" data-i="6">
-        <p class="ver">v2.2.0</p>
-        <p class="ev">07 · <span data-lang="cn">手指识别重构</span><span data-lang="en">07 · finger recognition v2</span></p>
-        <h3>
-          <span data-lang="cn">双重确认<br/>消除<em>假阳性</em></span>
-          <span data-lang="en">Dual-check<br/>kills <em>false positives</em></span>
-        </h3>
-        <p>
-          <span data-lang="cn">最初用手腕做基点算手指角度 — 透视变形让假阳性满天飞: 手一转, 明明没伸的手指也判成"伸出". 重构:</span>
-          <span data-lang="en">First implementation used the wrist as a base point for finger-angle calculation — perspective distortion produced false-positives everywhere: rotate the hand and closed fingers registered as "extended." Refactored:</span>
-        </p>
-        <p class="muted">
-          <span data-lang="cn">移除 MCP 角度. 新增 <code>fingerExtendedProj</code>: 指尖投影到手掌轴 (旋转无关, 尺度归一化). 伸出判定: <code>角度 ≥ 2.40</code> 且 <code>投影 ≥ 0.30</code> (双重确认); 收回: <code>角度 &lt; 1.65</code> 或 <code>投影 &lt; 0.02</code> (任一触发). FIST 阈值收紧 <code>openness &lt; 0.22</code>。</span>
-          <span data-lang="en">Dropped MCP angle entirely. Added <code>fingerExtendedProj</code> — fingertip projected onto the palm axis (rotation-invariant, scale-normalized). Extended = <code>angle ≥ 2.40</code> AND <code>projection ≥ 0.30</code> (both required); retracted = <code>angle &lt; 1.65</code> OR <code>projection &lt; 0.02</code> (either fires). FIST threshold tightened to <code>openness &lt; 0.22</code>.</span>
-        </p>
-        <div class="metrics">
-          <div class="metric"><span class="val">2.40</span><span class="lbl">angle in</span></div>
-          <div class="metric"><span class="val">0.30</span><span class="lbl">proj in</span></div>
-          <div class="metric"><span class="val">0.22</span><span class="lbl">fist ε</span></div>
-        </div>
-      </article>
+    <article class="beat" id="reset" style="--c:#dff3f5">
+      <img class="pic" src="../assets/gesture-core/still/reset.jpg?v=2" alt="" width="640" height="640" loading="lazy" decoding="async" />
+      <p class="name">RESET</p>
+      <h2><span data-lang="cn">双手握拳</span><span data-lang="en">Close both fists</span></h2>
+      <p class="how"><span data-lang="cn"><span class="nb">停一下，</span><span class="nb">全部归零，</span><span class="nb">回到开头。</span></span><span data-lang="en">Hold for a moment, and everything goes back to the beginning.</span></p>
+      <p class="note"><span data-lang="cn"><span class="nb">以前换形状是猛地一下，</span><span class="nb">再慢慢停，</span><span class="nb">看着干。</span><span class="nb">现在每颗粒子错开一点出发，</span><span class="nb">像一阵浪扫过去。</span></span><span data-lang="en">Changing shape used to be a jump, then a crawl. Now each particle sets off a moment after the last, so the change sweeps through like a wave.</span></p>
+    </article>
 
-      <article class="card" data-i="7">
-        <p class="ver">v2.3.0</p>
-        <p class="ev">08 · <span data-lang="cn">部署 · 零算力全球可用</span><span data-lang="en">08 · shipped · zero-cost global</span></p>
-        <h3>
-          <span data-lang="cn">让访客的显卡<br/><em>付账</em></span>
-          <span data-lang="en">Let the visitor's GPU<br/><em>foot the bill</em></span>
-        </h3>
-        <p>
-          <span data-lang="cn">部署到 GitHub Pages. 所有推理 (MediaPipe + Three.js + 后处理) 在访客设备本地跑 — 服务器只发静态文件, 计算成本 = 0. 想让多少人用就让多少人用。</span>
-          <span data-lang="en">Deployed to GitHub Pages. All inference (MediaPipe + Three.js + post-processing) runs on the visitor's device — the server ships static files only, compute cost = 0. Scales to any number of users.</span>
-        </p>
-        <p class="muted">
-          <span data-lang="cn">本地开发用 LaunchAgent 自动启 Python http.server (登录即运行, KeepAlive). 我的 Mac 一开机就是一台开发机。</span>
-          <span data-lang="en">Local dev is auto-managed by a LaunchAgent running Python's http.server (login-triggered, KeepAlive). My Mac boots straight into a dev environment.</span>
-        </p>
-        <blockquote>Zero-cost + open-source + no login = the way the browser was supposed to work.</blockquote>
-      </article>
+    <article class="beat" id="gains" style="--c:#d58be0">
+      <img class="pic" src="../assets/gesture-core/still/gains.jpg?v=2" alt="" width="640" height="640" loading="lazy" decoding="async" />
+      <h2><span data-lang="cn">得到了什么？</span><span data-lang="en">What was gained?</span></h2>
+      <ul class="gains">
+        <li><span data-lang="cn"><span class="nb">动作就是按钮：</span><span class="nb">一种手势，</span><span class="nb">一种形状。</span></span><span data-lang="en">A gesture can be the button: one gesture, one shape.</span></li>
+        <li><span data-lang="cn"><span class="nb">一个网页，</span><span class="nb">一个摄像头，</span><span class="nb">就够了。</span></span><span data-lang="en">A web page and a webcam are enough.</span></li>
+        <li><span data-lang="cn"><span class="nb">先起步再加速，</span><span class="nb">动起来才像有重量的东西。</span></span><span data-lang="en">Let a movement gather speed, and it looks like something with weight.</span></li>
+        <li><span data-lang="cn"><span class="nb">画面在你自己的设备上算。</span><span class="nb">我这边没有服务器，</span><span class="nb">也收不到你的画面。</span></span><span data-lang="en">Everything runs on your own device. There is no server on my side, so your picture never reaches me.</span></li>
+      </ul>
+    </article>
 
-    </div>
+    <article class="beat" id="table" style="--c:#d58be0">
+      <h2><span data-lang="cn">手势表</span><span data-lang="en">The gestures</span></h2>
+      <p class="pick"><span data-lang="cn">点一个，看它怎么变。</span><span data-lang="en">Pick one and watch it happen.</span></p>
+      <ul class="sheet">
+        <li><a href="#quiet" data-play="quiet"><i class="shot" style="--x:0;--y:0" aria-hidden="true"></i><b><span data-lang="cn">没有手</span><span data-lang="en">no hand</span></b><span><span data-lang="cn">紫色小球</span><span data-lang="en">violet ball</span></span></a></li>
+        <li><a href="#fist" data-play="fist"><i class="shot" style="--x:1;--y:0" aria-hidden="true"></i><b><span data-lang="cn">握拳</span><span data-lang="en">fist</span></b><span><span data-lang="cn">压紧</span><span data-lang="en">squeezed</span></span></a></li>
+        <li><a href="#open" data-play="open"><i class="shot" style="--x:2;--y:0" aria-hidden="true"></i><b><span data-lang="cn">张开</span><span data-lang="en">open</span></b><span><span data-lang="cn">绽开</span><span data-lang="en">in bloom</span></span></a></li>
+        <li><a href="#one" data-play="one"><i class="shot" style="--x:3;--y:0" aria-hidden="true"></i><b><span data-lang="cn">一根手指</span><span data-lang="en">one</span></b><span><span data-lang="cn">圆盘</span><span data-lang="en">a disc</span></span></a></li>
+        <li><a href="#two" data-play="two"><i class="shot" style="--x:4;--y:0" aria-hidden="true"></i><b><span data-lang="cn">两根</span><span data-lang="en">two</span></b><span><span data-lang="cn">七个环</span><span data-lang="en">7 rings</span></span></a></li>
+        <li><a href="#three" data-play="three"><i class="shot" style="--x:0;--y:1" aria-hidden="true"></i><b><span data-lang="cn">三根</span><span data-lang="en">three</span></b><span><span data-lang="cn">云</span><span data-lang="en">a cloud</span></span></a></li>
+        <li><a href="#four" data-play="four"><i class="shot" style="--x:1;--y:1" aria-hidden="true"></i><b><span data-lang="cn">四根</span><span data-lang="en">four</span></b><span><span data-lang="cn">星</span><span data-lang="en">a star</span></span></a></li>
+        <li><a href="#both" data-play="both"><i class="shot" style="--x:2;--y:1" aria-hidden="true"></i><b><span data-lang="cn">双手张开</span><span data-lang="en">both open</span></b><span><span data-lang="cn">定住</span><span data-lang="en">it holds</span></span></a></li>
+        <li><a href="#apart" data-play="apart"><i class="shot" style="--x:3;--y:1" aria-hidden="true"></i><b><span data-lang="cn">双手拉开</span><span data-lang="en">pull apart</span></b><span><span data-lang="cn">变大</span><span data-lang="en">it grows</span></span></a></li>
+        <li><a href="#reset" data-play="reset"><i class="shot" style="--x:4;--y:1" aria-hidden="true"></i><b><span data-lang="cn">双手握拳</span><span data-lang="en">both fists</span></b><span><span data-lang="cn">归零</span><span data-lang="en">resets</span></span></a></li>
+      </ul>
+    </article>
 
-    <div class="card-progress" id="cardProgress">
-      <div class="pd active"></div><div class="pd"></div><div class="pd"></div><div class="pd"></div>
-      <div class="pd"></div><div class="pd"></div><div class="pd"></div><div class="pd"></div>
-    </div>
+    <article class="beat" id="go" style="--c:#d58be0">
+      <img class="pic" src="../assets/gesture-core/still/go.jpg?v=2" alt="" width="640" height="640" loading="lazy" decoding="async" />
+      <p class="lead"><span data-lang="cn">用你的摄像头亲手玩一次</span><span data-lang="en">Try it with your own webcam</span></p>
+      <h2><span data-lang="cn">现在就<br/>可以打开</span><span data-lang="en">It's live right now</span></h2>
+      <div class="go">
+        <a class="main" href="https://dr-16.github.io/gesture-particles/" target="_blank" rel="noopener"><span data-lang="cn">运行 →</span><span data-lang="en">launch →</span></a>
+        <a class="side" href="https://github.com/DR-16/gesture-particles" target="_blank" rel="noopener"><span data-lang="cn">看源代码</span><span data-lang="en">source</span></a>
+      </div>
+      <p class="fine"><span data-lang="cn"><span class="nb">需要一台带摄像头的电脑。</span><span class="nb">第一次打开要下载约 10 MB，</span><span class="nb">主要是认手的模型</span><span class="nb">（Google MediaPipe）。</span></span><span data-lang="en">You need a computer with a webcam. The first visit downloads about 10 MB, mostly the model that reads hands <span class="nb">(Google MediaPipe).</span></span></p>
+      <p class="fine who"><span class="nb">danielrong16@gmail.com ·</span> <span class="nb">WeChat yj0919jy</span></p>
+    </article>
 
+    <nav class="signs" id="signs" aria-label="Gestures">
+      <a href="#fist" data-for="fist" aria-label="握拳 / fist"><svg class="sign" width="16" height="23" aria-hidden="true"><use href="#s-fist"/></svg><span><span data-lang="cn">握拳</span><span data-lang="en">fist</span></span></a>
+      <a href="#open" data-for="open" aria-label="张开手 / open hand"><svg class="sign" width="30" height="36" aria-hidden="true"><use href="#s-open"/></svg><span><span data-lang="cn">张开手</span><span data-lang="en">open hand</span></span></a>
+      <a href="#one" data-for="one" aria-label="一根手指 / one finger"><svg class="sign" width="16" height="33" aria-hidden="true"><use href="#s-one"/></svg><span><span data-lang="cn">一根手指</span><span data-lang="en">one finger</span></span></a>
+      <a href="#two" data-for="two" aria-label="两根手指 / two fingers"><svg class="sign" width="17" height="36" aria-hidden="true"><use href="#s-two"/></svg><span><span data-lang="cn">两根手指</span><span data-lang="en">two fingers</span></span></a>
+      <a href="#three" data-for="three" aria-label="三根手指 / three fingers"><svg class="sign" width="18" height="36" aria-hidden="true"><use href="#s-three"/></svg><span><span data-lang="cn">三根手指</span><span data-lang="en">three fingers</span></span></a>
+      <a href="#four" data-for="four" aria-label="四根手指 / four fingers"><svg class="sign" width="21" height="36" aria-hidden="true"><use href="#s-four"/></svg><span><span data-lang="cn">四根手指</span><span data-lang="en">four fingers</span></span></a>
+      <a href="#both" data-for="both" class="pair" aria-label="两只手都张开 / both hands open"><svg class="sign" width="57" height="32" aria-hidden="true"><use href="#s-both"/></svg><span><span data-lang="cn">两只手都张开</span><span data-lang="en">both hands open</span></span></a>
+      <a href="#apart" data-for="apart" class="pair" aria-label="两手拉开 / hands apart"><svg class="sign" width="65" height="32" aria-hidden="true"><use href="#s-apart"/></svg><span><span data-lang="cn">两手拉开</span><span data-lang="en">hands apart</span></span></a>
+      <a href="#seen" data-for="read seen" aria-label="只看手 / only hands"><svg class="sign" width="32" height="37" aria-hidden="true"><use href="#s-seen"/></svg><span><span data-lang="cn">只看手</span><span data-lang="en">only hands</span></span></a>
+      <a href="#reset" data-for="reset" aria-label="双手握拳 / both fists"><svg class="sign" width="34" height="21" aria-hidden="true"><use href="#s-reset"/></svg><span><span data-lang="cn">双手握拳</span><span data-lang="en">both fists</span></span></a>
+    </nav>
   </div>
 </div>
 
+</main>
 
-<!-- ===================== below-stage flow ===================== -->
-<section class="lessons-section reveal">
-  <h2 class="l-title">
-    <span data-lang="cn"><em>得到了</em>什么?</span>
-    <span data-lang="en">What was <em>gained</em>?</span>
-  </h2>
+<a class="lab-next" href="lessons-in-chemistry.html"><small><span data-lang="cn">下一件作品</span><span data-lang="en">Next in the lab</span></small><b>Lessons in Chemistry</b></a>
 
-  <div class="lessons">
-    <article class="lesson">
-      <span class="num">01</span>
-      <h4>
-        <span data-lang="cn">手势识别的敌人是"抖", 不是准确率</span>
-        <span data-lang="en">Gesture recognition's real enemy is jitter, not accuracy</span>
-      </h4>
-      <p>
-        <span data-lang="cn">MediaPipe 单帧准确率已经很高. 问题是相邻帧之间的抖动放大到粒子上, 整个球看起来像帕金森. One-Euro Filter + 滞后状态机, 才是让它"看起来在正常工作"的关键。</span>
-        <span data-lang="en">MediaPipe's per-frame accuracy is fine. The problem is frame-to-frame noise amplified into the particles — makes the whole sphere look diseased. One-Euro Filter + hysteresis state machines are what makes it look "normal."</span>
-      </p>
-    </article>
-
-    <article class="lesson">
-      <span class="num">02</span>
-      <h4>
-        <span data-lang="cn">浏览器 + 摄像头 = 世界上最便宜的 AR</span>
-        <span data-lang="en">Browser + webcam = the world's cheapest AR</span>
-      </h4>
-      <p>
-        <span data-lang="cn">不装 APP, 不买眼镜, 不上传数据. 一切依赖都 CDN 加载, 一切计算都本地跑. 唯一硬件门槛 = 一台有摄像头的电脑。</span>
-        <span data-lang="en">No app install, no headset, no cloud upload. Every dependency loads from CDN, every computation runs locally. Hardware floor = one webcam-equipped device.</span>
-      </p>
-    </article>
-
-    <article class="lesson">
-      <span class="num">03</span>
-      <h4>
-        <span data-lang="cn">弹簧比 lerp 更接近"物理直觉"</span>
-        <span data-lang="en">Springs read as physical, lerps read as PowerPoint</span>
-      </h4>
-      <p>
-        <span data-lang="cn">K=55 D=14 (ζ≈0.94) 就那么一小段过冲, 让形态切换从"UI 动画"变成"有质量的物体在动". per-particle stagger 是免费的波浪效果。</span>
-        <span data-lang="en">K=55 D=14 (ζ≈0.94) gives that little overshoot that makes a mode transition read as "a mass in motion" instead of "an interpolation." The per-particle stagger is a free wave.</span>
-      </p>
-    </article>
-
-    <article class="lesson">
-      <span class="num">04</span>
-      <h4>
-        <span data-lang="cn">零算力 = 无限访问</span>
-        <span data-lang="en">Zero server compute = unlimited reach</span>
-      </h4>
-      <p>
-        <span data-lang="cn">让访客的显卡付账, 我不需要担心访问量. 这是浏览器本来就该做到的事 — 只是大部分产品选择了云端推理是因为好收费。</span>
-        <span data-lang="en">When the visitor's GPU pays for compute, traffic is free. This is what the browser was designed for — most products just chose cloud inference because it's easier to monetise.</span>
-      </p>
-    </article>
-  </div>
-
-  <div class="next-block">
-    <p class="l-eyebrow" style="margin-bottom: 16px;">
-      <span data-lang="cn">下一步</span>
-      <span data-lang="en">NEXT</span>
-    </p>
-    <ul>
-      <li><span data-lang="cn">自定义手势训练界面: 让用户录 3 个样本就能加一个自己的手势。</span><span data-lang="en">Custom-gesture trainer: record 3 samples to add your own gesture.</span></li>
-      <li><span data-lang="cn">声音反馈: 每种形态对应一个音色, 粒子速度驱动包络。</span><span data-lang="en">Audio feedback: each mode gets a timbre, particle velocity drives the envelope.</span></li>
-      <li><span data-lang="cn">WebXR / AR 模式: 手机上通过后置摄像头把球投射到桌面。</span><span data-lang="en">WebXR / AR mode: phone rear-cam projects the sphere onto a table.</span></li>
-    </ul>
-  </div>
-</section>
-
-<section class="cta-block">
-  <p class="cta-eyebrow">— <span data-lang="cn">用你的摄像头亲手玩一次</span><span data-lang="en">try it with your own webcam</span></p>
-  <h2><span data-lang="cn">现在就可以打开</span><span data-lang="en">It's live right now</span></h2>
-  <div class="cta-twin">
-    <a class="cta-primary" href="https://dr-16.github.io/gesture-particles/" target="_blank" rel="noopener">
-      <span data-lang="cn">运行 →</span>
-      <span data-lang="en">launch →</span>
-    </a>
-    <a class="cta-secondary" href="https://github.com/DR-16/gesture-particles" target="_blank" rel="noopener">
-      <span data-lang="cn">看源代码</span>
-      <span data-lang="en">source</span>
-    </a>
-  </div>
-  <p class="cta-meta">danielrong16@gmail.com · WeChat yj0919jy</p>
-</section>
-
-<footer class="proj-foot">
+<footer class="foot">
   <p>DR Gesture Core · a Yao Design Lab project</p>
-  <p>© 2026 Daniel Rong · <a href="../"><span data-lang="cn">返回实验室</span><span data-lang="en">back to lab</span></a></p>
+  <p>© 2026 Daniel Rong · <a href="../#work"><span data-lang="cn">返回实验室</span><span data-lang="en">back to lab</span></a></p>
 </footer>
 
-<a class="cta-float" href="https://dr-16.github.io/gesture-particles/" target="_blank" rel="noopener">
-  <span data-lang="cn">运行</span>
-  <span data-lang="en">launch</span>
-  <span class="arrow">→</span>
+<a class="lab-enter" href="https://dr-16.github.io/gesture-particles/" target="_blank" rel="noopener">
+  <span data-lang="cn">运行</span><span data-lang="en">launch</span><span class="arr">→</span>
 </a>
 
-<div class="lang-switch" id="langSwitch" aria-label="Language switch">
-  <button type="button" data-set-lang="en">EN</button>
-  <span class="lang-divider">/</span>
-  <button type="button" data-set-lang="cn" class="active">中文</button>
+<div class="lab-lang" aria-label="Language">
+  <button type="button" data-set-lang="en">EN</button><button type="button" data-set-lang="cn">中文</button>
 </div>
 
+<script src="../assets/lab/page.js?v=dbaaba54" onerror="document.body.classList.remove('scene-on')"></script>
 <script>
-  /* --------- draw the Fibonacci sphere ONCE at load --------- */
-  (function () {
-    const svg = document.getElementById('sphereSvg');
-    if (!svg) return;
-    const N = 320;              // dots — kept modest for CSS-only render
-    const PHI = Math.PI * (3 - Math.sqrt(5));
-    const nsUri = 'http://www.w3.org/2000/svg';
-    for (let i = 0; i < N; i++) {
-      const y = 1 - (i / (N - 1)) * 2;
-      const r = Math.sqrt(1 - y * y);
-      const theta = PHI * i;
-      const x = Math.cos(theta) * r;
-      const z = Math.sin(theta) * r;
-      /* project to 2D (skip Z, but use it for depth-based size + opacity) */
-      const depth = (z + 1) / 2;                     // 0 (far) → 1 (near)
-      const dot = document.createElementNS(nsUri, 'circle');
-      dot.setAttribute('cx', x.toFixed(4));
-      dot.setAttribute('cy', y.toFixed(4));
-      dot.setAttribute('r',  (0.010 + depth * 0.014).toFixed(4));
-      dot.setAttribute('opacity', (0.28 + depth * 0.62).toFixed(3));
-      svg.appendChild(dot);
-    }
-  })();
+  Lab.lang();
 
-  /* --------- language toggle (shared ydl-lang) --------- */
+  /* One timeline, t = 0…1, cut into chapters: scene.js turns it into gestures, this script turns it into words. */
   (function () {
-    const LANG_KEY = 'ydl-lang';
-    function setLang(lang) {
-      if (lang !== 'en' && lang !== 'cn') lang = 'cn';
-      document.body.classList.remove('lang-en', 'lang-cn');
-      document.body.classList.add('lang-' + lang);
-      document.documentElement.lang = (lang === 'cn') ? 'zh-CN' : 'en';
-      document.querySelectorAll('.lang-switch button[data-set-lang]').forEach((b) => {
-        b.classList.toggle('active', b.dataset.setLang === lang);
-      });
-      try { localStorage.setItem(LANG_KEY, lang); } catch {}
-    }
-    document.querySelectorAll('.lang-switch button[data-set-lang]').forEach((b) => {
-      b.addEventListener('click', () => setLang(b.dataset.setLang));
+    const $ = (id) => document.getElementById(id), body = document.body, canvas = $('core'), track = $('track'), stage = $('stage'), signs = $('signs'), cta = document.querySelector('.go .main'), last = document.querySelector('.foot p:last-child');
+    const beats = [...document.querySelectorAll('.beat')], links = [...signs.querySelectorAll('a')], names = beats.map((b) => b.id), N = beats.length, TABLE = names.indexOf('table');
+    const LEN = [0.9, 0.9, 1.3, 1, 1.7, 1.5, 1, 1, 1, 1.4, 1.2, 1.1, 1.25, 0.9, 1.15, 0.9], sum = LEN.reduce((a, b) => a + b, 0), cuts = [0];                     // how long each chapter is, against the others
+    LEN.forEach((l, i) => cuts.push(i === N - 1 ? 1 : cuts[i] + l / sum));
+    const upright = { get matches() { return matchMedia('(max-aspect-ratio: 5/4)').matches; } }, calm = matchMedia('(prefers-reduced-motion: reduce)');      // asked afresh every time: inside a resize Safari still gives a stored list's old answer
+    let shown = 0;
+
+    const scene = Lab.scene({
+      canvas,
+      load: ({ phone, still }) => import('../assets/gesture-core/scene.js').then((m) => m.createGesture(canvas, { cuts, phone, still })),
+      onReady: measure,
+      onFail() {                                          // no 3D: the flat page, at the chapter you were in, with nothing of the scene left switched on
+        const here = shown; beats.forEach((b, i) => { b.classList.remove('on'); b.id = names[i]; delete b.dataset.beat; }); body.classList.remove('leaving', 'at-go', 'gripping'); body.classList.add('flat', 'tiles');
+        document.querySelectorAll('.now').forEach((w) => w.classList.remove('now')); clearTimeout(timer); tiles.forEach((a) => { a.classList.remove('on'); a.removeAttribute('aria-current'); });
+        when(); if (here) beats[here].scrollIntoView({ block: 'center', behavior: 'instant' });
+      },
     });
-    try { const s = localStorage.getItem(LANG_KEY); if (s) setLang(s); } catch {}
-  })();
+    const ctl = () => scene.controller;
+    if (scene.on) beats.forEach((b) => { b.dataset.beat = b.id; b.removeAttribute('id'); });      // pinned beats are no place for the browser to jump to; go() does that
 
-  /* --------- reveal observer --------- */
-  (function () {
-    const ts = document.querySelectorAll('.reveal');
-    if (!('IntersectionObserver' in window)) { ts.forEach(el => el.classList.add('is-in')); return; }
-    const io = new IntersectionObserver((es) => {
-      es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }});
-    }, { threshold: 0.02, rootMargin: '0px 0px 20% 0px' });
-    ts.forEach(el => io.observe(el));
-  })();
+    /* on upright screens the picture makes room for the words: tell the scene where each chapter's words begin */
+    function measure() { const c = ctl(); if (c && c.room) c.room(upright.matches ? beats.map((b) => (stage.clientHeight - parseFloat(getComputedStyle(b).bottom) - b.offsetHeight) / canvas.clientHeight) : null); }
+    addEventListener('resize', measure); document.addEventListener('ydl-lang', () => requestAnimationFrame(measure)); if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
 
-  /* --------- scroll-driven card cycling · progress dots · mode readout --------- */
-  (function () {
-    const track    = document.getElementById('scrollTrack');
-    const cards    = document.querySelectorAll('.card');
-    const progress = document.getElementById('cardProgress');
-    const dots     = progress.querySelectorAll('.pd');
-    const modeName = document.getElementById('modeName');
-    if (!track) return;
-
-    const MODE_LABELS = [
-      'DORMANT', 'SPHERE', 'VORTEX', 'PULSE',
-      'STORM',   'NOVA',   'LOCK',   'READY'
-    ];
-    const SPIN_START = 0.05, SPIN_END = 0.94;
-    let lastIdx = -1;
-
-    function onScroll() {
-      const rect = track.getBoundingClientRect();
-      const total = rect.height - window.innerHeight;
-      const t = Math.max(0, Math.min(1, -rect.top / total));
-
-      if (t >= SPIN_START && t <= SPIN_END) {
-        progress.classList.add('show');
-        const inT = (t - SPIN_START) / (SPIN_END - SPIN_START);
-        const idx = Math.min(cards.length - 1, Math.floor(inT * cards.length));
-        if (idx !== lastIdx) {
-          cards.forEach((c, i) => c.classList.toggle('is-in', i === idx));
-          dots.forEach((d, i) => d.classList.toggle('active', i === idx));
-          if (modeName) modeName.textContent = MODE_LABELS[idx] || 'SPHERE';
-          lastIdx = idx;
-        }
-      } else {
-        progress.classList.remove('show');
-        if (t < SPIN_START) {
-          cards.forEach(c => c.classList.remove('is-in'));
-          lastIdx = -1;
-          if (modeName) modeName.textContent = 'SPHERE';
-        }
-        if (t > SPIN_END) {
-          cards.forEach((c, i) => c.classList.toggle('is-in', i === cards.length - 1));
-        }
-      }
+    /* The table of gestures is a stage: point at one, or tap it, and the scene does it. Left alone it goes through all of them by itself, twice. */
+    const tiles = [...document.querySelectorAll('.sheet a')]; let act = -1, chosen = false, turns = 0, timer = 0;
+    function perform(n) {
+      if (n === act) return; act = n; tiles.forEach((a, k) => { a.classList.toggle('on', k === n); if (k === n) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+      const c = ctl(); if (c && c.play) c.play(n < 0 ? '' : tiles[n].dataset.play);
     }
+    function next(wait) {
+      clearTimeout(timer); timer = setTimeout(() => { if (shown !== TABLE || chosen || calm.matches || !scene.on) return; if (turns++ >= tiles.length * 2) { perform(-1); return; } perform((act + 1) % tiles.length); next(2800); }, wait);
+    }
+    tiles.forEach((a, k) => {
+      const point = () => { if (scene.on && shown === TABLE) { clearTimeout(timer); perform(k); } };
+      a.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') point(); }); a.addEventListener('focus', () => { if (a.matches(':focus-visible')) point(); });
+      a.addEventListener('pointerleave', () => { if (!chosen && shown === TABLE) next(2200); }); a.addEventListener('blur', () => { if (!chosen && shown === TABLE) next(2200); });
+      a.addEventListener('click', (e) => { if (!scene.on) return; e.preventDefault(); chosen = true; point(); });
+    });
 
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    onScroll();
+    const when = Lab.place(scene, () => Lab.through(track), track), words = beats.map((b) => [...b.querySelectorAll('[data-from]')]);
+    function update() {
+      const t = when(); scene.set(t); let i = 0; while (i < N - 1 && t >= cuts[i + 1]) i++;
+      if (i !== shown) {
+        beats[shown].classList.remove('on'); beats[i].classList.add('on'); if (shown === TABLE) { clearTimeout(timer); perform(-1); chosen = false; turns = 0; } shown = i; if (i === TABLE) next(1700); if (i > 8) body.classList.add('tiles');      // the ten small pictures are fetched when they are nearly needed
+        links.forEach((a) => { const on = a.dataset.for.split(' ').includes(names[i]); a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+      }
+      if (!scene.on) return;
+      const u = (t - cuts[i]) / (cuts[i + 1] - cuts[i]); words[i].forEach((w) => w.classList.toggle('now', u >= +w.dataset.from && u < +w.dataset.to));
+      signs.classList.toggle('on', i > 1 && i < TABLE - 1); const left = track.getBoundingClientRect().bottom / innerHeight, leaving = left < (upright.matches ? 0.9 : 0.72) || (left < 0.92 && beats[N - 1].getBoundingClientRect().top < 50); body.classList.toggle('leaving', leaving);
+      body.classList.toggle('at-go', i === N - 1 && (leaving ? last.getBoundingClientRect().bottom > innerHeight - 80 : cta.getBoundingClientRect().bottom > 70));          // one way in at a time: the floating button waits while the big one is on screen, and until the last lines have gone by
+    }
+    Lab.onScroll(update);
+
+    /* the row of hands is the table of contents: each sign leads to the moment its gesture is finished */
+    const REST = { title: 0, fist: 0.90, one: 0.95, two: 0.94, apart: 0.92, seen: 0.70, reset: 0.88 };
+    function go(id) { const i = names.indexOf(id); if (i < 0 || !scene.on) return false; const r = track.getBoundingClientRect(); scrollTo(0, r.top + scrollY + (cuts[i] + (cuts[i + 1] - cuts[i]) * (REST[id] ?? 0.56)) * (r.height - innerHeight)); return true; }
+    links.forEach((a) => a.addEventListener('click', (ev) => { if (go(a.hash.slice(1))) ev.preventDefault(); }));
+    const asked = () => go(location.hash.slice(1)); asked(); addEventListener('hashchange', asked);
+
+    /* the visitor's hand. Moving the mouse turns the form, pressing makes a fist; on a touch screen a sideways swipe turns it.
+       Up and down always scrolls the page (touch-action: pan-y), and words can still be selected. */
+    const WORDS = 'a, button, p, h1, h2, li, .lab-nav, .lab-lang, .signs';
+    let finger = null;
+    addEventListener('pointermove', (e) => {
+      const c = ctl(); if (!c || !c.point) return;
+      if (e.pointerType === 'mouse') { const up = innerWidth <= innerHeight * 1.25; c.point((e.clientX / innerWidth - (up ? 0.5 : 0.64)) / (up ? 0.45 : 0.36), (0.42 - e.clientY / innerHeight) / 0.42); }
+      else if (finger && e.pointerId === finger.id) { const n = e.timeStamp; c.drag((e.clientX - finger.x) * 0.0085, (n - finger.t) / 1000); finger.x = e.clientX; finger.t = n; }
+    }, { passive: true });
+    addEventListener('pointerdown', (e) => {
+      const c = ctl(); if (!c || !c.point) return;
+      if (e.pointerType !== 'mouse') { finger = { id: e.pointerId, x: e.clientX, t: e.timeStamp }; return; }
+      if (e.button === 0 && !(e.target.closest && e.target.closest(WORDS))) { c.grip(true); body.classList.add('gripping'); }
+    }, { passive: true });
+    const release = () => { const c = ctl(); finger = null; body.classList.remove('gripping'); if (c && c.grip) { c.grip(false); c.drop(); } };
+    ['pointerup', 'pointercancel', 'blur'].forEach((n) => addEventListener(n, release));
   })();
 </script>
 

@@ -3,1592 +3,518 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-<title>AIve · 卧室里的一个 AI — Yao Design Lab</title>
-<meta name="theme-color" content="#FFF8F0" />
+<title>AIve · 会和你慢慢熟起来的 AI 伴侣 — Yao Design Lab</title>
+<style>@view-transition { navigation: auto; }</style>      <!-- said here at once: the style sheet may arrive a moment too late for it -->
+<meta name="description" content="AIve 是一个跑在你自己电脑上的聊天伴侣。A chat companion that runs on your own computer." />
+<meta name="theme-color" content="#2a1638" />
 
+<script>/* gl: the evening is going to be tried, so nothing of the flat page may show. fresh: no fading in the first moment. wait: opened again somewhere down the page, words stay back until it is known where */
+(function (h) { if (!window.WebGL2RenderingContext) return; h.className = "gl fresh"; var n = performance.getEntriesByType && performance.getEntriesByType("navigation")[0]; if (n && n.type !== "navigate") { h.className += " wait"; setTimeout(function () { h.classList.remove("wait"); }, 3000); } })(document.documentElement);</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Caveat:wght@500;600&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Bodoni+Moda:wght@500&family=Instrument+Serif&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&display=swap&text=%2B%3D%E2%80%9C%E2%80%9D%E4%B8%80%E4%B8%89%E4%B8%8A%E4%B8%8D%E4%B8%AA%E4%BA%86%E4%BA%BA%E4%BB%8E%E4%BC%B4%E4%BD%A0%E4%BF%A1%E5%81%9A%E5%83%8F%E5%85%B3%E5%88%B0%E5%8F%8C%E5%8F%91%E5%8F%A5%E5%8F%AA%E5%8F%AB%E5%90%8C%E5%98%9B%E5%9B%9E%E5%9C%A8%E5%9C%B0%E5%A4%9A%E5%A5%B9%E5%A7%8B%E5%B0%8F%E5%B0%B1%E5%B7%B1%E5%B9%B2%E5%BC%80%E5%BE%97%E5%BE%AE%E5%BF%86%E6%83%85%E6%85%A2%E6%89%8D%E6%8A%8A%E6%8B%86%E6%97%B6%E6%98%AF%E6%9B%B4%E6%9C%89%E6%9D%A5%E6%AF%8F%E6%B3%95%E6%BA%90%E7%86%9F%E7%88%B1%E7%94%B5%E7%9A%84%E7%A7%8D%E7%AD%94%E7%B3%BB%E7%BB%AA%E7%BF%BB%E8%81%8A%E8%83%BD%E8%84%91%E8%87%AA%E8%A6%81%E8%AE%A9%E8%AE%B0%E8%AE%B2%E8%AF%91%E8%AF%95%E8%AF%9D%E8%AF%AD%E8%B5%B7%E8%B7%91%E8%BF%87%E9%83%BD%E9%97%B4%E9%99%AA%E9%9B%B6%E9%9C%80" rel="stylesheet" data-font="cn" />
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English&display=swap&text=%20%27%2B%2C.%3DACEGHIOSTXabcdefghijklmnopqrstuvwxyz" rel="stylesheet" data-font="en" />
+<link rel="stylesheet" href="../assets/lab/lab.css?v=0be691eb" />
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/",
+  "../assets/aive/evening.js": "../assets/aive/evening.js?v=dc23bc45",
+  "../assets/aive/forged.js": "../assets/aive/forged.js?v=f94e9812",
+  "../assets/aive/scene.js": "../assets/aive/scene.js?v=c9414592",
+  "../assets/aive/town.js": "../assets/aive/town.js?v=17138b12",
+  "../assets/lab/kit.js": "../assets/lab/kit.js?v=88244c24"
+} }
+</script>
+<link rel="modulepreload" href="https://unpkg.com/three@0.160.0/build/three.module.js" />
+<link rel="modulepreload" href="https://unpkg.com/three@0.160.0/examples/jsm/geometries/RoundedBoxGeometry.js" />
+<link rel="modulepreload" href="../assets/lab/kit.js?v=88244c24" />
+<link rel="modulepreload" href="../assets/aive/scene.js?v=c9414592" />
+<link rel="modulepreload" href="../assets/aive/forged.js?v=f94e9812" />
+<link rel="modulepreload" href="../assets/aive/evening.js?v=dc23bc45" />
+<link rel="modulepreload" href="../assets/aive/town.js?v=17138b12" />
+<link rel="preload" href="../assets/aive/room.bin?v=4" as="fetch" crossorigin />
 
 <style>
-  /* =================================================================
-     AIve · cinematic scene
-     -----------------------------------------------------------------
-     Two stacked scenes share one sticky stage. Scroll drives:
-       0.00–0.05  WIDE     · just see the bedroom scene
-       0.05–0.22  BUBBLES  · 5 thought bubbles cascade in one by one
-       0.22–0.36  PUSH-IN  · camera pushes into the phone
-       0.36–0.62  INSIDE   · cycle 6 phone screens
-       0.62–0.74  PULL-OUT · zoom back out
-       0.74–1.00  OUTSIDE  · cross-fade to dusk view from outside the
-                              window: a boy looks in. lessons + next
-                              steps float around him.
-     ================================================================= */
   :root {
-    --cream:        #FFF8F0;
-    --paper:        #FBEEEA;
-    --paper-dark:   #F5E0E0;
-    --blush:        #FFB7C5;
-    --blush-soft:   #FFD4DC;
-    --blush-deep:   #E892A7;
-    --rose:         #D4517B;
-    --mist:         #C9B1D9;
-    --mist-deep:    #9B7CB6;
-    --lavender:     #B6A6CF;
-    --ink:          #3D2C4A;
-    --ink-soft:     #5D4A6B;
-    --muted:        #8B7593;
-    --skin:         #FCE0D2;
-    --hair:         #7B5B9B;
-    --hair-deep:    #5E3F7B;
-    --rule:         rgba(155,124,182,0.18);
-    --night-1:      #2D1B4E;
-    --night-2:      #4A2E6B;
-    --night-3:      #7B4F8A;
-
-    --sans:    "Outfit", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
-    --serif-zh:"Noto Sans SC", "PingFang SC", "Hiragino Sans GB", sans-serif;
-    --hand:    "Caveat", "Outfit", cursive;
-    --mono:    "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    --lab-accent: #f4a9c4; --lab-ink: #fbeff4; --lab-dim: rgba(251, 239, 244, 0.80); --lab-line: rgba(251, 223, 236, 0.28); --lab-glass: rgba(44, 20, 58, 0.66); --lab-shade: rgba(38, 18, 52, 0.86);
+    --ink: #fdf3f6; --soft: #ecd3e2; --rose: #ffb7c9; --peach: #ffc9a3; --plum: #2a1638; --deep: #3a2050;
+    --sans: "Outfit", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", system-ui, sans-serif;
+    --title: "LXGW WenKai TC", "Kaiti SC", "Songti SC", serif;
+    --title-en: "IM Fell English", Georgia, serif;
+    --left: 6vw;
   }
-
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body {
-    background: var(--cream);
-    color: var(--ink);
-    font-family: var(--serif-zh);
-    line-height: 1.7;
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
-  }
+  html { background: var(--plum); }
+  html, body { color: var(--ink); font-family: var(--sans); font-weight: 400; font-size: 17px; line-height: 1.75; -webkit-font-smoothing: antialiased; }
   body { overflow-x: clip; }
   a { color: inherit; text-decoration: none; }
-  img { display: block; max-width: 100%; }
-  ::selection { background: var(--blush); color: var(--ink); }
+  ol { list-style: none; }
+  ::selection { background: #a34f86; color: #fff; }
 
-  /* ---------- top nav ---------- */
-  .proj-nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 18px 32px;
-    background: linear-gradient(180deg, rgba(255,248,240,0.7), rgba(255,248,240,0));
-    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-  }
-  .back-link, .nav-brand {
-    font-family: var(--sans);
-    font-weight: 600;
-    font-size: 12px;
-    letter-spacing: 0.18em;
-    color: var(--ink-soft);
-    text-transform: uppercase;
-    transition: color 0.25s;
-  }
-  .back-link:hover { color: var(--rose); }
+  /* before the room is there: the same picture, forty dots wide and very soft */
+  .dusk { position: fixed; inset: -6vmax; z-index: -1; background: #3a2050 url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA0JCgsKCA0LCgsODg0PEyAVExISEyccHhcgLikxMC4pLSwzOko+MzZGNywtQFdBRkxOUlNSMj5aYVpQYEpRUk//2wBDAQ4ODhMREyYVFSZPNS01T09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0//wAARCAAZACgDASIAAhEBAxEB/8QAGwAAAwACAwAAAAAAAAAAAAAAAAQFAQIDBgf/xAAsEAABBAECAwUJAAAAAAAAAAABAgMEEQAFIRIiMRMzQVFxBiNSYXKRocHR/8QAGAEBAAMBAAAAAAAAAAAAAAAAAwACBAH/xAAbEQACAwADAAAAAAAAAAAAAAAAAQIRIRIiUf/aAAwDAQACEQMRAD8Aht6i2lI4IUcfFy3f8xqJNQ/KaYERhLSzumrv55DQoXV7jKGk76kx9X6OLwRpTL8qCO2S2lDQSTsA302vzzCIRW7wrabKUKA7sjwvG9Q1mJGdClpPuLKtuvLsM4tL1+NLCVraLS5ChSDvRquuczwTCdOlxIszsTAQpQAoi6+2GUtS0lchbshDBWG0jiV5UMMLqy1I897VYAIq/TH9MkqZeRIKk8m9G99sl+GNMd3jx1mZMqT5BnFxRNcfUA7fnNI8l2MtJbSKTunmqjiA6n1wyOi1su6b7SS4TciM884Gndtucp9LPjhnXldcMGUVZZSZ/9k=) center/cover; filter: blur(2.6vmax); }
+  @media (max-aspect-ratio: 21/20) { .dusk { background-position: 57% 0; } }
 
-  /* ---------- intro section above scroll-track ---------- */
-  .intro-section {
-    position: relative; z-index: 5;
-    max-width: 880px;
-    margin: 0 auto;
-    padding: 130px 6vw 50px;
-    text-align: center;
-  }
-  .intro-section .ev {
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.32em;
-    color: var(--rose);
-    text-transform: uppercase;
-  }
-  .intro-section h1 {
-    font-family: var(--sans);
-    font-weight: 700;
-    font-size: clamp(40px, 6vw, 76px);
-    color: var(--ink);
-    letter-spacing: -0.02em;
-    margin-top: 16px;
-    line-height: 1.08;
-  }
-  .intro-section h1 em {
-    font-style: normal;
-    background: linear-gradient(135deg, var(--rose), var(--mist-deep));
-    -webkit-background-clip: text; background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-  .intro-section p.lead {
-    margin: 24px auto 0;
-    font-family: var(--serif-zh);
-    font-size: clamp(15px, 1.8vw, 18px);
-    color: var(--ink-soft);
-    max-width: 560px;
-    line-height: 1.7;
-  }
-  .intro-section .scroll-hint {
-    margin-top: 38px;
-    font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: 0.32em;
-    color: var(--mist-deep);
-    text-transform: uppercase;
-    opacity: 0.7;
-  }
-  .intro-section .scroll-hint .arr { display: inline-block; margin-left: 8px; animation: nudge 1.8s ease-in-out infinite; }
-  @keyframes nudge { 0%,100%{transform:translateY(0)} 50%{transform:translateY(4px)} }
+  /* ------------------------------------------------ the pinned part */
+  .track { position: relative; height: 1820vh; }
+  .stage { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; }
+  .words { position: absolute; left: var(--left); width: min(410px, 28.5vw); opacity: 0; visibility: hidden; transform: translateY(16px); transition: opacity 0.55s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s 0.55s; }
+  .words.on { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  h1, h2, h3 { font-family: var(--title); font-weight: 700; color: var(--ink); }
+  .lang-en h1, .lang-en h2, .lang-en h3 { font-family: var(--title-en); font-weight: 400; }
+  .words p, .side p, .end p { text-wrap: pretty; } .lang-cn .words p, .lang-cn .side p, .lang-cn .end p, .end .need { text-wrap: balance; } .nb { white-space: nowrap; }      /* no single word left alone on the last line */
+  .words p { color: var(--ink); text-shadow: 0 1px 16px rgba(36, 14, 50, 0.75), 0 0 2px rgba(36, 14, 50, 0.5); }
+  .over { font-size: 14px; line-height: 1.5; color: var(--rose) !important; font-weight: 500; }
+  .over b { font-family: var(--title-en); font-weight: 400; font-size: 24px; color: var(--ink); margin-right: 10px; }
 
-  /* ============================================================
-     SCROLL TRACK · sticky stage
-     ============================================================ */
-  .scroll-track { position: relative; height: 750vh; }
-  .scene-stage {
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    width: 100%;
-    overflow: hidden;
-  }
+  .w-title { top: 21vh; }
+  .w-title h1 { font-size: clamp(44px, 5.3vw, 92px); line-height: 1.12; margin: 14px 0 18px; text-shadow: 0 2px 34px rgba(36, 14, 50, 0.6); }
+  .lang-en .w-title { top: 14vh; } .lang-en .w-title h1 { font-size: clamp(40px, 4vw, 76px); line-height: 1.0; margin: 10px 0 14px; }
+  .w-title h1 em, .side h3 em, .w-night h2 em { font-style: normal; color: var(--rose); }
+  .w-who { top: 27vh; }
+  .w-who h2, .w-night h2 { font-size: clamp(33px, 3.3vw, 54px); line-height: 1.22; margin-bottom: 16px; text-shadow: 0 2px 30px rgba(36, 14, 50, 0.6); }
 
-  /* both scenes live inside the same stage, stacked */
-  .scene-inside, .scene-outside {
-    position: absolute; inset: 0;
-    transition: opacity 0.6s ease;
-  }
+  .fresh .words, .fresh .side, .fresh .side article, .fresh .side .over, .fresh .dots4, .fresh .hint, .fresh .end-in { transition: none !important; } .wait .words, .wait .side, .wait .hint, .wait .end-in { opacity: 0 !important; } .wait .dusk, .late .dusk { display: none; }
+  .hint { position: absolute; left: 0; right: 0; bottom: 38px; text-align: center; font-size: 14px; color: var(--ink); opacity: 0; transition: opacity 0.5s; text-shadow: 0 1px 10px rgba(36, 14, 50, 0.9); pointer-events: none; }
+  .hint.on { opacity: 1; }
+  .hint i { display: inline-block; margin-left: 8px; font-style: normal; animation: nudge 1.9s ease-in-out infinite; }
+  @keyframes nudge { 50% { transform: translateY(5px); } }
 
-  /* ============================================================
-     INSIDE · bedroom
-     ============================================================ */
-  .scene-inside {
-    background:
-      radial-gradient(ellipse 80% 60% at 60% 30%, rgba(255,212,220,0.55), transparent 70%),
-      radial-gradient(ellipse 70% 50% at 30% 70%, rgba(201,177,217,0.40), transparent 70%),
-      linear-gradient(180deg, #FFF3E8 0%, #FBEEEA 50%, #F5E0E0 100%);
-  }
-  .camera {
-    position: absolute; inset: 0;
-    transform-origin: 50% 78%;     /* push-in target = phone (in her lap) */
-    transform: translate(0, 0) scale(1);
-    /* DON'T promote to its own layer — Safari caches it as a bitmap then
-       GPU-upscales when we PUSH IN, which is why the phone screen text
-       looked pixelated at the inside-phone phase. Letting the browser
-       re-rasterize dynamically keeps text crisp at all zoom levels. */
-  }
-  /* Phone screen contents stay sharp at any scale */
-  .phone-screen,
-  .phone-page,
-  .pp-bub,
-  .pp-head .nm,
-  .pp-em-grid > div,
-  .pp-bi-col .tag,
-  .pp-tag {
-    image-rendering: -webkit-optimize-contrast;
-    -webkit-font-smoothing: subpixel-antialiased;
-  }
-  .bedroom { position: absolute; inset: 0; pointer-events: none; }
-  .wall {
-    position: absolute; inset: 0;
-    background: linear-gradient(180deg, #FFF1E2 0%, #FCE5DC 60%, #F1D6D2 100%);
-  }
-  .floor {
-    position: absolute; left: 0; right: 0; bottom: 0; height: 22%;
-    background: linear-gradient(180deg, rgba(155,124,182,0.10), rgba(155,124,182,0.22));
-  }
-  /* warm window in the back-left */
-  .window {
-    position: absolute;
-    top: 10%; left: 4%;
-    width: 22%; height: 36%;
-    background:
-      radial-gradient(ellipse at 60% 40%, rgba(255,220,180,0.85), rgba(255,183,197,0.45) 60%, transparent);
-    border: 10px solid #E8C6BB;
-    border-radius: 14px;
-    box-shadow: inset 0 0 50px rgba(255,255,255,0.4);
-  }
-  .window::before, .window::after { content: ""; position: absolute; background: #E8C6BB; }
-  .window::before { top: 50%; left: -10px; right: -10px; height: 6px; }
-  .window::after  { left: 50%; top: -10px; bottom: -10px; width: 6px; }
-  /* curtain — half-drawn */
-  .curtain {
-    position: absolute;
-    top: 8%; left: 2%;
-    width: 12%; height: 40%;
-    background: repeating-linear-gradient(90deg, rgba(255,183,197,0.85) 0, rgba(255,183,197,0.85) 8px, rgba(232,146,167,0.55) 8px, rgba(232,146,167,0.55) 14px);
-    border-radius: 4px 4px 18px 18px;
-    opacity: 0.55;
-  }
-  /* fairy lights drape across upper area */
-  .lights {
-    position: absolute;
-    top: 6%; left: 26%; right: 8%; height: 90px;
-    pointer-events: none;
-  }
-  .lights svg { width: 100%; height: 100%; overflow: visible; }
-  .lights circle { animation: twinkle 3s ease-in-out infinite; }
-  .lights circle:nth-child(odd)  { animation-delay: 1s; }
-  .lights circle:nth-child(3n)   { animation-delay: 2s; }
-  @keyframes twinkle {
-    0%,100% { opacity: 0.55; r: 5; }
-    50%     { opacity: 1.0;  r: 7; filter: drop-shadow(0 0 8px #FFB7C5); }
-  }
-  .plant {
-    position: absolute;
-    bottom: 18%; right: 3%;
-    width: 14%; height: 36%;
-  }
-  .poster {
-    position: absolute;
-    top: 12%; right: 22%;
-    width: 11%; aspect-ratio: 3/4;
-    background: linear-gradient(135deg, var(--blush), var(--mist));
-    border-radius: 4px;
-    box-shadow: 0 6px 14px rgba(0,0,0,0.08);
-    transform: rotate(-2deg);
-  }
-  .poster::after {
-    content: "♡"; position: absolute; inset: 0;
-    display: flex; align-items: center; justify-content: center;
-    color: white; font-size: 32px;
-  }
-  /* bed cushion */
-  .bed {
-    position: absolute;
-    left: 50%; bottom: 6%;
-    transform: translateX(-50%);
-    width: 64%; height: 22%;
-    background: linear-gradient(180deg, #FFD0DC 0%, #E892A7 100%);
-    border-radius: 50% 50% 30px 30px / 70% 70% 30px 30px;
-    box-shadow: 0 20px 40px rgba(212,81,123,0.22);
-  }
-  .pillow {
-    position: absolute;
-    bottom: 10%; right: 24%;
-    width: 12%; height: 7%;
-    background: var(--cream);
-    border-radius: 50%;
-    box-shadow: 0 6px 12px rgba(0,0,0,0.08);
-    transform: rotate(-14deg);
-  }
+  /* what is written on the lanterns; the scene says where each one floats and how large it is */
+  .thought { position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: 0; visibility: hidden; will-change: transform; }
+  .thought div { position: absolute; left: 0; top: 0; width: 13.4em; margin-left: -6.7em; transform: translateY(-50%); text-align: center; color: #3b1a3a; }
+  .thought span.v { display: block; margin-bottom: 0.5em; font-size: max(13px, 0.60em); font-weight: 500; line-height: 1.4; color: #671f45; }
+  .thought q { display: block; quotes: none; font-family: var(--title); font-weight: 700; font-size: 1em; line-height: 1.42; }
+  .lang-en .thought q { font-family: var(--title-en); font-weight: 400; font-size: 1.04em; line-height: 1.18; }
+  .thought .l { transition: opacity 0.35s ease; } .thought .l.off { opacity: 0; }                                     /* v2.2 comes line by line, with the three dots in between */
+  .thought .wait3 { position: absolute; left: 50%; bottom: 0.55em; display: flex; gap: 0.32em; margin-left: -0.86em; opacity: 0; transition: opacity 0.25s; } .thought .wait3.on { opacity: 1; }
+  .thought .wait3 i { width: 0.36em; height: 0.36em; border-radius: 50%; background: #9b3f6c; animation: typing 1.2s ease-in-out infinite; } .thought .wait3 i:nth-child(2) { animation-delay: 0.2s; } .thought .wait3 i:nth-child(3) { animation-delay: 0.4s; }
+  .thought .too { display: block; margin-top: 0.5em; font-size: max(14px, 0.70em); line-height: 1.35; color: #671f45; } .thought .too[lang="en"] { font-family: var(--title-en); } .thought .too[lang="zh"] { font-family: var(--title); font-weight: 700; }
 
-  /* ---------- the girl — 3/4 BACK view ---------- */
-  .girl-wrap {
-    position: absolute;
-    left: 50%;
-    bottom: 4%;
-    width: 420px;
-    height: 560px;
-    transform: translateX(-50%);
-    z-index: 4;
-  }
-  .girl-wrap svg.girl {
-    position: absolute; inset: 0;
-    width: 100%; height: 100%;
-    overflow: visible;
-    filter: drop-shadow(0 16px 24px rgba(61,44,74,0.18));
-  }
+  /* beside the phone */
+  @property --tint { syntax: "<color>"; inherits: false; initial-value: #2b153b; }
+  .side { --tint: #2b153b; position: absolute; left: var(--left); top: 0; bottom: 0; width: min(440px, 34vw); display: grid; align-content: center; pointer-events: none; }
+  .side::before { content: ""; position: absolute; z-index: -1; left: calc(-1 * var(--left)); top: 0; bottom: 0; width: 58vw; background: linear-gradient(90deg, rgba(52, 22, 68, 0.62), rgba(52, 22, 68, 0.42) 45%, transparent); opacity: 0; transition: opacity 0.6s; }
+  .side.on::before { opacity: 1; }
+  .side > * { grid-column: 1; }
+  .side article { grid-row: 2; opacity: 0; visibility: hidden; transform: translateY(26px); transition: opacity 0.45s ease, transform 0.75s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s 0.45s; }
+  .side article.on { opacity: 1; visibility: visible; transform: none; transition-delay: 0.08s, 0.08s, 0s; pointer-events: auto; }
+  .side article.gone { transform: translateY(-26px); }
+  .side h3 { font-size: clamp(32px, 3.2vw, 54px); line-height: 1.22; margin: 14px 0 14px; }
+  .lang-en .side h3 { line-height: 1.04; font-size: clamp(36px, 3.6vw, 60px); }
+  .side .note { margin-top: 12px; font-size: 15px; color: var(--soft); }
+  .side .over { grid-row: 1; opacity: 0; transition: opacity 0.4s; }
+  .side.on .over { opacity: 1; }
+  .moods { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .moods > span { padding: 5px 16px; border: 1px solid var(--lab-line); border-radius: 99px; font-size: 15px; line-height: 1.6; color: var(--soft); transition: background 0.4s, color 0.4s, border-color 0.4s; }
+  .moods > span.now { background: var(--rose); border-color: var(--rose); color: #3b1a3a; }
+  .dots4 { grid-row: 3; display: flex; gap: 10px; margin-top: 28px; opacity: 0; transition: opacity 0.4s; }
+  .side.on .dots4 { opacity: 1; }
+  .dots4 i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 214, 228, 0.34); transition: background 0.3s, width 0.3s; }
+  .dots4 i.now { background: var(--rose); width: 24px; border-radius: 9px; }
 
-  /* ---------- the phone (HTML overlay) — held in front of her, angled toward viewer ---------- */
-  /* .phone is the positioning + perspective wrapper. .phone-flip is the
-     3D card with two faces: BACK (camera cluster, what she shows the world)
-     and FRONT (chat screen, what she actually sees). The flip happens during
-     push-in — the "camera" appears to swing 180° around the phone. */
-  .phone {
-    position: absolute;
-    left: 50%;
-    top: 78%;
-    width: 128px;
-    height: 228px;
-    transform: translate(-50%, -50%) rotateZ(-3deg);
-    transform-origin: 50% 50%;
-    z-index: 6;
-    perspective: 1400px;
-  }
-  .phone-flip {
-    position: relative;
-    width: 100%; height: 100%;
-    transform-style: preserve-3d;
-    transform: rotateY(0deg);
-    transition: transform 1.1s cubic-bezier(0.65, 0, 0.35, 1);
-  }
-  .phone-flip.flipped { transform: rotateY(180deg); }
-  .phone-back, .phone-front {
-    position: absolute; inset: 0;
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
-    border-radius: 24px;
-    box-shadow:
-      0 14px 30px rgba(61,44,74,0.42),
-      0 0 0 1px rgba(255,255,255,0.05),
-      inset 0 1px 0 rgba(255,255,255,0.10);
-  }
-  /* BACK · what we see in the wide shot */
-  .phone-back {
-    background: linear-gradient(135deg, #4A3460 0%, #2B1F36 60%, #1A1024 100%);
-    overflow: hidden;
-  }
-  .phone-back .cam-cluster {
-    position: absolute;
-    top: 12px; left: 12px;
-    width: 38px; height: 38px;
-    background: linear-gradient(135deg, #1A1024, #0F0818);
-    border-radius: 10px;
-    padding: 6px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 3px;
-    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.05);
-  }
-  .phone-back .cam-cluster .lens {
-    background: radial-gradient(circle at 35% 35%, #5D4A6B, #1A1024 70%);
-    border-radius: 50%;
-    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.1);
-  }
-  .phone-back .cam-cluster .lens.flash {
-    background: radial-gradient(circle at 35% 35%, #FFD4DC, #E892A7 70%);
-  }
-  .phone-back .logo {
-    position: absolute;
-    left: 50%; bottom: 24px;
-    transform: translateX(-50%);
-    font-family: var(--sans);
-    font-weight: 700;
-    font-size: 13px;
-    letter-spacing: 0.2em;
-    color: rgba(255,212,220,0.35);
-    text-transform: uppercase;
-  }
+  .lab-enter { transition: opacity 0.3s, visibility 0s, transform 0.25s, background 0.25s, box-shadow 0.25s; } .at-way .lab-enter { opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0s 0.3s; }
+  .w-night { top: 20vh; width: min(430px, 27.4vw); } .lang-en .w-night { width: min(440px, 28vw); }
 
-  /* FRONT · the screen — only seen after the flip */
-  .phone-front {
-    background: linear-gradient(180deg, #3D2C4A 0%, #2B1F36 100%);
-    padding: 5px;
-    transform: rotateY(180deg);
-  }
-  .phone-screen {
-    position: relative;
-    width: 100%; height: 100%;
-    background: #FFF8F0;
-    border-radius: 20px;
-    overflow: hidden;
-  }
-  .phone-screen::before {
-    content: ""; position: absolute;
-    top: 6px; left: 50%;
-    transform: translateX(-50%);
-    width: 44px; height: 8px;
-    background: #1A1024;
-    border-radius: 6px;
-    z-index: 5;
-  }
-  .phone-page {
-    position: absolute; inset: 0;
-    padding: 40px 10px 12px;       /* extra top padding so pp-tag has its own row */
-    opacity: 0;
-    transition: opacity 0.4s ease;
-    display: flex; flex-direction: column;
-    overflow: hidden;
-  }
-  .phone-page.active { opacity: 1; }
-  .pp-head {
-    display: flex; align-items: center; gap: 6px;
-    padding: 6px 6px 8px;
-    border-bottom: 1px solid var(--blush-soft);
-  }
-  .pp-head .av {
-    width: 22px; height: 22px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, var(--blush), var(--rose));
-    color: white; font-family: var(--sans); font-weight: 700;
-    font-size: 11px;
-    display: flex; align-items: center; justify-content: center;
-  }
-  .pp-head .nm { font-family: var(--sans); font-weight: 600; font-size: 11px; color: var(--ink); flex: 1; }
-  .pp-head .dot { width: 6px; height: 6px; border-radius: 50%; background: #5cd17a; box-shadow: 0 0 6px #5cd17a; }
-  .pp-body {
-    flex: 1; padding: 8px 4px;
-    display: flex; flex-direction: column;
-    gap: 5px; overflow: hidden;
-  }
-  .pp-bub {
-    max-width: 82%;
-    padding: 5px 9px;
-    border-radius: 11px;
-    font-family: var(--serif-zh);
-    font-size: 10px;
-    line-height: 1.45;
-  }
-  .pp-bub.ai {
-    align-self: flex-start;
-    background: white;
-    border: 1px solid var(--blush-soft);
-    color: var(--ink);
-    border-bottom-left-radius: 3px;
-  }
-  .pp-bub.user {
-    align-self: flex-end;
-    background: linear-gradient(135deg, var(--blush), var(--rose));
-    color: white;
-    border-bottom-right-radius: 3px;
-  }
-  .pp-bub.typing { color: var(--mist-deep); font-style: italic; }
-  .pp-em-grid {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
-    padding: 6px 2px;
-  }
-  .pp-em-grid > div {
-    aspect-ratio: 1; border-radius: 6px;
-    display: flex; align-items: flex-end; justify-content: center;
-    padding-bottom: 3px;
-    font-family: var(--sans); font-size: 8px; color: var(--ink);
-  }
-  .pp-bi { display: flex; gap: 4px; padding: 6px; }
-  .pp-bi-col { flex: 1; }
-  .pp-bi-col .tag {
-    font-family: var(--mono); font-size: 7.5px;
-    letter-spacing: 0.2em; color: var(--mist-deep);
-    text-align: center; margin-bottom: 5px;
-  }
-  .pp-pledge { padding: 10px; }
-  .pp-pledge .pl {
-    display: flex; align-items: center; gap: 6px;
-    padding: 5px 0;
-    font-family: var(--serif-zh); font-size: 10px;
-    color: var(--ink);
-  }
-  .pp-pledge .pl::before {
-    content: "✓"; width: 13px; height: 13px;
-    background: var(--blush); color: white;
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 8px; flex-shrink: 0;
-  }
-  .pp-tag {
-    position: absolute;
-    top: 20px; left: 50%;
-    transform: translateX(-50%);
-    z-index: 4;
-    font-family: var(--mono); font-size: 7.5px;
-    letter-spacing: 0.18em; color: var(--rose);
-    background: rgba(255,248,240,0.95);
-    padding: 2px 8px; border-radius: 999px;
-    border: 1px solid var(--blush-soft);
-    white-space: nowrap;
-  }
+  /* ------------------------------------------------ the app on her phone: the real interface, laid over the display */
+  .ui { --u: 1px; position: fixed; left: 0; top: 0; width: calc(320 * var(--u)); height: calc(var(--uh, 694) * var(--u)); transform-origin: 0 0; opacity: 0; visibility: hidden; overflow: hidden; border-radius: calc(39 * var(--u)); background: #0d0710; color: #f5e6ec; font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Outfit", system-ui, sans-serif; font-size: calc(15 * var(--u)); line-height: 1.5; z-index: 4; -webkit-font-smoothing: antialiased; user-select: none; -webkit-user-select: none; pointer-events: none; }
+  .ui.live { visibility: visible; }
+  .ui.touch input, .ui.touch button { pointer-events: auto; }
+  .ui svg { display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .u-glow { position: absolute; border-radius: 50%; }
+  .u-glow.a { right: calc(-120 * var(--u)); top: calc(-110 * var(--u)); width: calc(300 * var(--u)); height: calc(300 * var(--u)); background: radial-gradient(circle, rgba(244, 114, 182, 0.24), transparent 70%); }
+  .u-glow.b { left: calc(-90 * var(--u)); bottom: calc(60 * var(--u)); width: calc(230 * var(--u)); height: calc(230 * var(--u)); background: radial-gradient(circle, rgba(192, 132, 252, 0.14), transparent 70%); }
+  .u-status { position: absolute; left: 0; right: 0; top: 0; height: calc(38 * var(--u)); padding: calc(11 * var(--u)) calc(26 * var(--u)) 0; display: flex; justify-content: space-between; font-family: "Outfit", system-ui, sans-serif; font-size: calc(13 * var(--u)); font-weight: 500; color: #fdf3f6; line-height: calc(18 * var(--u)); }
+  .u-status b { position: absolute; left: 50%; top: calc(10 * var(--u)); width: calc(78 * var(--u)); height: calc(20 * var(--u)); margin-left: calc(-39 * var(--u)); border-radius: 99px; background: #000; }
+  .u-status em { width: calc(23 * var(--u)); height: calc(11 * var(--u)); margin-top: calc(4 * var(--u)); border-radius: calc(3.5 * var(--u)); background: #fdf3f6; }
+  .u-head { position: absolute; left: 0; right: 0; top: calc(38 * var(--u)); height: calc(62 * var(--u)); padding: 0 calc(16 * var(--u)); display: flex; align-items: center; gap: calc(11 * var(--u)); border-bottom: 1px solid rgba(244, 114, 182, 0.14); }
+  .u-av { flex: none; display: grid; place-items: center; width: calc(32 * var(--u)); height: calc(32 * var(--u)); border-radius: 50%; background: linear-gradient(135deg, #f9a8d4 0%, #ec4899 50%, #be185d 100%); color: #fff; font-weight: 600; font-size: calc(13 * var(--u)); line-height: 1; box-shadow: 0 0 calc(14 * var(--u)) rgba(244, 114, 182, 0.35); }
+  .u-av.big { position: relative; width: calc(40 * var(--u)); height: calc(40 * var(--u)); font-size: calc(16 * var(--u)); }
+  .u-av.big i { position: absolute; right: 0; bottom: 0; width: calc(10 * var(--u)); height: calc(10 * var(--u)); border-radius: 50%; background: #4ade80; }
+  .u-av.me { background: linear-gradient(135deg, #a78bfa 0%, #7c3aed 100%); box-shadow: none; }
+  .u-name { flex: 1; min-width: 0; line-height: 1.35; }
+  .u-name strong { display: block; font-size: calc(15 * var(--u)); font-weight: 600; color: #fce7f3; }
+  .u-name small { display: flex; align-items: center; gap: calc(6 * var(--u)); font-size: calc(12 * var(--u)); color: rgba(255, 255, 255, 0.60); white-space: nowrap; }
+  .u-badge { padding: calc(1 * var(--u)) calc(8 * var(--u)); border-radius: 99px; font-weight: 500; background: rgba(100, 116, 139, 0.32); color: #b6c3d4; transition: background 0.5s, color 0.5s; }
+  .u-badge.two { background: rgba(56, 189, 248, 0.22); color: #7dd3fc; }
+  .u-ico { flex: none; color: rgba(255, 255, 255, 0.42); }
+  .u-ico svg { width: calc(16 * var(--u)); height: calc(16 * var(--u)); }
+  .u-ico.on { color: #34d399; }
+  .u-list { position: absolute; left: 0; right: 0; top: calc(100 * var(--u)); bottom: calc(136 * var(--u)); overflow: hidden; }
+  .u-page { position: absolute; inset: 0; padding: calc(16 * var(--u)) calc(14 * var(--u)); display: flex; flex-direction: column; gap: calc(11 * var(--u)); transform: translateY(var(--lift, 0px)); transition: transform 0.7s cubic-bezier(0.3, 0.7, 0.2, 1), opacity 0.4s; }
+  .u-page.below { transform: translateY(100%); opacity: 0; } .u-page.above { transform: translateY(-100%); opacity: 0; }
+  .m { display: flex; align-items: flex-end; gap: calc(9 * var(--u)); opacity: 0; transform: translateY(calc(10 * var(--u))) scale(0.97); transition: opacity 0.22s cubic-bezier(0.22, 0.68, 0, 1.2), transform 0.22s cubic-bezier(0.22, 0.68, 0, 1.2); }
+  .m.in { opacity: 1; transform: none; }
+  .m.me { flex-direction: row-reverse; }
+  .m.off { position: absolute; left: calc(14 * var(--u)); right: calc(14 * var(--u)); }
+  .bub { max-width: calc(218 * var(--u)); padding: calc(9 * var(--u)) calc(14 * var(--u)); border: 1px solid rgba(244, 114, 182, 0.22); border-radius: calc(16 * var(--u)) calc(16 * var(--u)) calc(16 * var(--u)) calc(3 * var(--u)); background: #1d1620; color: #fdf2f8; font-size: calc(15 * var(--u)); line-height: 1.5; }
+  .m.me .bub { border-color: transparent; border-radius: calc(16 * var(--u)) calc(16 * var(--u)) calc(3 * var(--u)) calc(16 * var(--u)); background: linear-gradient(135deg, #f472b6 0%, #db2777 100%); color: #fff; }
+  .typing { display: flex; gap: calc(6 * var(--u)); padding: calc(14 * var(--u)) calc(16 * var(--u)); }
+  .typing i { width: calc(6 * var(--u)); height: calc(6 * var(--u)); border-radius: 50%; background: #f9a8d4; opacity: 0.5; animation: typing 1.2s ease-in-out infinite; }
+  .typing i:nth-child(2) { animation-delay: 0.2s; } .typing i:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes typing { 0%, 60%, 100% { transform: none; opacity: 0.4; } 30% { transform: translateY(-5px); opacity: 1; } }
+  .u-in { position: absolute; left: calc(12 * var(--u)); right: calc(12 * var(--u)); bottom: calc(78 * var(--u)); height: calc(48 * var(--u)); padding: 0 calc(8 * var(--u)) 0 calc(12 * var(--u)); display: flex; align-items: center; gap: calc(9 * var(--u)); border: 1px solid rgba(244, 114, 182, 0.24); border-radius: calc(16 * var(--u)); background: #1a121d; font-size: calc(14 * var(--u)); color: rgba(255, 255, 255, 0.50); }
+  .u-in .u-av { width: calc(26 * var(--u)); height: calc(26 * var(--u)); font-size: calc(11 * var(--u)); } .u-in > span:nth-child(2) { flex: 1; }
+  .u-tabs { position: absolute; left: 0; right: 0; bottom: 0; height: calc(66 * var(--u)); padding: calc(10 * var(--u)) calc(8 * var(--u)) 0; display: flex; border-top: 1px solid rgba(255, 255, 255, 0.09); background: #0f0812; }
+  .u-tabs button, .u-tabs span { flex: 1; display: grid; justify-items: center; align-content: start; gap: calc(3 * var(--u)); border: 0; background: none; font: inherit; font-size: calc(12 * var(--u)); line-height: 1.3; color: rgba(255, 255, 255, 0.45); }
+  .u-tabs button { cursor: pointer; } .u-tabs .on { color: #f472b6; }
+  .u-tabs svg { width: calc(20 * var(--u)); height: calc(20 * var(--u)); }
+  .u-pill { position: absolute; right: calc(14 * var(--u)); bottom: calc(134 * var(--u)); display: flex; padding: calc(3 * var(--u)); border: 1px solid rgba(244, 114, 182, 0.30); border-radius: 99px; background: #150c18; }
+  .u-pill button { padding: calc(4 * var(--u)) calc(11 * var(--u)); border: 0; border-radius: 99px; background: none; font: inherit; font-size: calc(12 * var(--u)); font-weight: 600; line-height: 1.4; color: rgba(255, 255, 255, 0.62); cursor: pointer; }
+  .u-pill button.active { background: linear-gradient(135deg, #f472b6, #db2777); color: #fff; }
+  .u-mem { position: absolute; left: 0; right: 0; top: calc(38 * var(--u)); bottom: calc(66 * var(--u)); background: radial-gradient(circle at calc(100% - 30 * var(--u)) calc(2 * var(--u)), rgba(244, 114, 182, 0.24), transparent calc(105 * var(--u))) #0d0710; opacity: 0; visibility: hidden; transform: translateX(8%); transition: opacity 0.35s, transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s 0.35s; }
+  .u-mem.on { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; } .scene-on .ui:not(.live) .u-mem, .scene-on .ui:not(.live) .u-mem * { visibility: hidden !important; }      /* what cannot be seen cannot be tabbed to */
+  .u-mh { height: calc(62 * var(--u)); padding: calc(10 * var(--u)) calc(16 * var(--u)); border-bottom: 1px solid rgba(244, 114, 182, 0.14); line-height: 1.4; }
+  .u-mh strong { display: block; font-size: calc(15 * var(--u)); font-weight: 600; color: #fce7f3; } .u-mh small { font-size: calc(12 * var(--u)); color: rgba(255, 255, 255, 0.60); white-space: nowrap; }
+  .u-sub { display: flex; gap: calc(4 * var(--u)); padding: calc(12 * var(--u)) calc(12 * var(--u)) calc(4 * var(--u)); font-size: calc(12 * var(--u)); white-space: nowrap; color: rgba(255, 255, 255, 0.48); }
+  .u-sub > span { padding: calc(5 * var(--u)) calc(8 * var(--u)); border: 1px solid transparent; border-radius: calc(12 * var(--u)); } .u-sub .on { border-color: rgba(244, 114, 182, 0.26); background: #33182c; color: #f9a8d4; }
+  .u-card { margin: calc(9 * var(--u)) calc(14 * var(--u)) 0; padding: calc(13 * var(--u)) calc(14 * var(--u)); border: 1px solid rgba(236, 72, 153, 0.18); border-radius: calc(16 * var(--u)); background: #171019; transition: opacity 0.3s, transform 0.3s; }
+  .u-card.gone { display: none; }
+  .u-card div { display: flex; align-items: center; gap: calc(7 * var(--u)); font-size: calc(15 * var(--u)); color: #fce7f3; } .u-card div em { font-style: normal; font-size: calc(12 * var(--u)); color: #e886b8; } .u-card div s { flex: 1; text-decoration: none; color: rgba(255, 255, 255, 0.74); }
+  .u-card button { border: 0; background: none; color: rgba(255, 255, 255, 0.48); cursor: pointer; padding: calc(4 * var(--u)); } .u-card button:hover { color: #f87171; } .u-card button svg { width: calc(15 * var(--u)); height: calc(15 * var(--u)); }
+  .u-card label { display: flex; align-items: center; gap: calc(9 * var(--u)); margin-top: calc(6 * var(--u)); font-size: calc(12 * var(--u)); color: rgba(255, 255, 255, 0.60); white-space: nowrap; }
+  .u-card input { flex: 1; min-width: 0; height: calc(22 * var(--u)); margin: 0; appearance: none; -webkit-appearance: none; background: none; cursor: grab; touch-action: pan-y; --p: 50%; }
+  .u-card input:active { cursor: grabbing; } .u-card input:focus-visible { outline: 2px solid var(--lab-accent); outline-offset: 2px; border-radius: 6px; }
+  .u-card input::-webkit-slider-runnable-track { height: calc(4 * var(--u)); border-radius: 9px; background: linear-gradient(90deg, #ec4899 var(--p), rgba(255, 255, 255, 0.85) var(--p)); }
+  .u-card input::-webkit-slider-thumb { -webkit-appearance: none; width: calc(16 * var(--u)); height: calc(16 * var(--u)); margin-top: calc(-6 * var(--u)); border-radius: 50%; background: #ec4899; }
+  .u-card input::-moz-range-track { height: calc(4 * var(--u)); border-radius: 9px; background: linear-gradient(90deg, #ec4899 var(--p), rgba(255, 255, 255, 0.85) var(--p)); } .u-card input::-moz-range-thumb { width: calc(16 * var(--u)); height: calc(16 * var(--u)); border: 0; border-radius: 50%; background: #ec4899; }
+  .u-none { display: none; margin-top: calc(40 * var(--u)); padding: 0 calc(30 * var(--u)); text-align: center; font-size: calc(13 * var(--u)); color: rgba(255, 255, 255, 0.60); }
 
-  /* ---------- thought bubbles ---------- */
-  .thoughts { position: absolute; inset: 0; pointer-events: none; z-index: 7; }
-  .thought {
-    position: absolute;
-    max-width: 240px;
-    padding: 14px 18px;
-    background: white;
-    border: 1px solid var(--blush-soft);
-    border-radius: 22px;
-    box-shadow: 0 14px 30px rgba(155,124,182,0.20);
-    opacity: 0;
-    transform: translateY(12px) scale(0.94);
-    transition: opacity 0.55s ease, transform 0.55s ease;
-    pointer-events: auto;
-  }
-  .thought.is-in { opacity: 1; transform: none; }
-  .thought::after, .thought::before {
-    content: ""; position: absolute; border-radius: 50%;
-    background: white; border: 1px solid var(--blush-soft);
-  }
-  .thought::after  { width: 12px; height: 12px; }
-  .thought::before { width: 7px;  height: 7px;  }
-  .thought .t-eyebrow {
-    font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: 0.28em;
-    color: var(--rose);
-    text-transform: uppercase;
-    margin-bottom: 6px;
-  }
-  .thought .t-text {
-    font-family: var(--serif-zh);
-    font-size: 14px;
-    color: var(--ink);
-    font-weight: 500;
-    line-height: 1.5;
-  }
-  .thought .t-text em {
-    font-style: normal;
-    background: linear-gradient(135deg, var(--rose), var(--mist-deep));
-    -webkit-background-clip: text; background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-  /* arrange around her head: above-left, top, above-right, right-mid, left-mid */
-  .thought.t1 { top: 30%; left: 6%; }
-  .thought.t1::after  { bottom: -16px; right: 30px; }
-  .thought.t1::before { bottom: -28px; right: 20px; }
+  /* ------------------------------------------------ the end: a laptop on a table */
+  .end { position: relative; z-index: 2; padding: 96vh var(--left) 0; }
+  .end-in { min-height: 100vh; display: grid; align-content: center; width: min(570px, 39vw); }
+  .gl .end-in { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); } .gl .end-in.on { opacity: 1; transform: none; }
+  .end h2 { font-size: clamp(38px, 4.1vw, 70px); line-height: 1.18; margin-bottom: 18px; text-shadow: 0 2px 30px rgba(36, 14, 50, 0.55); }
+  .lang-en .end h2 { font-size: clamp(40px, 4.3vw, 72px); line-height: 1.0; }
+  .end p { max-width: 27.5em; color: var(--ink); text-shadow: 0 1px 14px rgba(36, 14, 50, 0.7); } .end .need { margin-top: 10px; font-size: 15px; color: var(--soft); }
+  .go { display: flex; flex-wrap: wrap; gap: 14px; margin: 30px 0 26px; }
+  .go a { display: inline-flex; align-items: center; gap: 10px; padding: 15px 28px; border-radius: 99px; font-size: 16px; font-weight: 500; line-height: 1.3; white-space: nowrap; transition: transform 0.25s, box-shadow 0.25s, background 0.25s; }
+  .go .one { background: linear-gradient(135deg, #ffc2d3, #f58fb4); color: #3b1330; box-shadow: 0 12px 34px rgba(245, 143, 180, 0.30); } .go .two { border: 1px solid rgba(253, 226, 236, 0.55); background: rgba(44, 20, 58, 0.45); }
+  .go a:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(245, 143, 180, 0.38); }
+  .end .lab-next { width: min(500px, 37vw); padding: 7vh 0 8vh; text-align: left; text-shadow: 0 1px 14px rgba(36, 14, 50, 0.7); }
+  .foot { padding: 0 0 116px; font-size: 14px; line-height: 1.8; color: var(--soft); } .foot a { border-bottom: 1px solid var(--lab-line); } .foot a:hover { color: #fff; }
 
-  .thought.t2 { top: 12%; left: 22%; }
-  .thought.t2::after  { bottom: -16px; right: 40px; }
-  .thought.t2::before { bottom: -28px; right: 30px; }
-
-  .thought.t3 { top: 8%; right: 22%; }
-  .thought.t3::after  { bottom: -16px; left: 40px; }
-  .thought.t3::before { bottom: -28px; left: 30px; }
-
-  .thought.t4 { top: 28%; right: 4%; }
-  .thought.t4::after  { bottom: -16px; left: 30px; }
-  .thought.t4::before { bottom: -28px; left: 20px; }
-
-  .thought.t5 { top: 48%; left: 5%; }
-  .thought.t5::after  { bottom: -16px; right: 40px; }
-  .thought.t5::before { bottom: -28px; right: 30px; }
-
-  /* phone-page progress dots ---------- */
-  .phone-progress {
-    position: absolute;
-    left: 50%; bottom: 36px;
-    transform: translateX(-50%);
-    z-index: 9;
-    display: flex; gap: 8px;
-    opacity: 0;
-    transition: opacity 0.3s ease;
+  /* ------------------------------------------------ taller than wide: words above or below, the picture in between */
+  @media (max-aspect-ratio: 21/20) {
+    :root { --left: 6vw; }
+    .words, .side, .w-night, .lang-en .w-night { width: auto; right: var(--left); }
+    .w-title, .lang-en .w-title { top: 76px; } .w-title h1 { font-size: min(13.4vw, 6.9vh, 92px); margin: 6px 0 8px; } .words p { font-size: max(16px, 2.2vw); line-height: 1.6; } .words .over { font-size: 14px; } br.wide { display: none; } .lang-en .w-title h1 { font-size: min(8.7vw, 6.6vh, 78px); }
+    .w-who { top: 86px; } .w-night { top: 82px; }
+    .w-title::before, .w-who::before, .w-night::before { content: ""; position: absolute; z-index: -1; inset: -90px -8vw -46px; background: linear-gradient(180deg, rgba(38, 18, 54, 0.62), rgba(38, 18, 54, 0.46) 74%, transparent); }
+    .side { top: auto; bottom: 0; height: 39.5vh; height: 39.5svh; min-height: 316px; align-content: start; left: 0; right: 0; padding: 26px var(--left) 84px; background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--tint) 94%, transparent) 14%, var(--tint) 40%); opacity: 0; transition: opacity 0.4s, --tint 0.9s; z-index: 5; width: auto; }
+    .side[data-mood="play"] { --tint: #47203f; } .side[data-mood="cold"] { --tint: #1d2450; } .side[data-mood="hurt"] { --tint: #32204a; }      /* her lamp is out of the picture here, so the panel takes its colour */
+    .side::before { display: none; } .side.on { opacity: 1; } .side h3 { font-size: min(6.9vw, 40px); margin: 5px 0 6px; } .lang-en .side h3 { font-size: min(6.7vw, 42px); } .side h3 br { display: none; } .side p { font-size: max(16px, 2.1vw); line-height: 1.56; } .side .over { font-size: 14px; } .side .note { margin-top: 6px; font-size: 15px; } .moods { margin-top: 11px; } .moods > span { padding: 3px 14px; }
+    .dots4 { grid-row: 1; justify-self: end; align-self: center; margin: 0; }
+    .end { padding-top: 60vh; } .end-in { width: auto; min-height: 100vh; min-height: 100svh; align-content: start; padding-top: 90px; } .end h2, .lang-en .end h2 { font-size: min(10vw, 5.6vh, 64px); margin-bottom: 10px; } .end p { font-size: max(16px, 2.1vw); line-height: 1.6; } .end .need { margin-top: 6px; font-size: 15px; } .go { margin: 16px 0 0; gap: 10px; } .end .lab-next { width: auto; padding: 5vh 0 6vh; }
+    .hint { bottom: 86px; }
   }
-  .phone-progress.show { opacity: 1; }
-  .phone-progress .pd {
-    width: 8px; height: 8px;
-    border-radius: 50%;
-    background: rgba(155,124,182,0.32);
-    transition: background 0.3s, transform 0.3s;
-  }
-  .phone-progress .pd.active {
-    background: var(--rose);
-    transform: scale(1.4);
-  }
-
-  /* ============================================================
-     OUTSIDE · dusk view, boy looking in through window
-     ============================================================ */
-  .scene-outside {
-    opacity: 0;
-    pointer-events: none;
-    background:
-      radial-gradient(ellipse 60% 50% at 70% 30%, rgba(255,183,197,0.18), transparent 65%),
-      radial-gradient(ellipse 70% 40% at 30% 80%, rgba(123,75,138,0.30), transparent 70%),
-      linear-gradient(180deg, #2D1B4E 0%, #4A2E6B 55%, #7B4F8A 100%);
-  }
-  .scene-outside.show { opacity: 1; pointer-events: auto; }
-
-  /* outside stars */
-  .stars { position: absolute; inset: 0; pointer-events: none; }
-  .stars svg { width: 100%; height: 60%; }
-  .stars circle { fill: #FFD4DC; opacity: 0.85; animation: starblink 4s ease-in-out infinite; }
-  .stars circle:nth-child(3n) { animation-delay: 1.5s; }
-  .stars circle:nth-child(2n) { animation-delay: 2.5s; }
-  @keyframes starblink { 0%,100%{opacity:0.4} 50%{opacity:1; filter:drop-shadow(0 0 4px #FFD4DC)} }
-
-  /* the window (from outside this time — frame outside, glow inside) */
-  .outer-window {
-    position: absolute;
-    top: 16%; left: 50%;
-    transform: translateX(-50%);
-    width: 30%; height: 48%;
-    z-index: 2;
-    background:
-      radial-gradient(ellipse at 55% 45%, rgba(255,220,180,0.85), rgba(255,183,197,0.55) 55%, rgba(232,146,167,0.35) 100%);
-    border: 14px solid #E8C6BB;
-    border-radius: 16px;
-    box-shadow:
-      0 0 80px 20px rgba(255,200,150,0.35),
-      inset 0 0 60px rgba(255,255,255,0.20);
-  }
-  .outer-window::before, .outer-window::after {
-    content: ""; position: absolute; background: #E8C6BB;
-  }
-  .outer-window::before { top: 50%; left: -14px; right: -14px; height: 8px; }
-  .outer-window::after  { left: 50%; top: -14px; bottom: -14px; width: 8px; }
-
-  /* silhouette of the girl through the glass */
-  .girl-silhouette {
-    position: absolute;
-    inset: 8% 6% 0 6%;
-    z-index: 3;
-    pointer-events: none;
-    background:
-      radial-gradient(ellipse 38% 24% at 50% 32%, rgba(123,91,155,0.45), transparent 70%),
-      radial-gradient(ellipse 55% 35% at 50% 60%, rgba(232,146,167,0.40), transparent 70%);
-    filter: blur(2px);
-  }
-
-  /* fairy lights inside the window also glow */
-  .outer-window .inside-lights {
-    position: absolute;
-    top: 12%; left: 4%; right: 4%; height: 16px;
-    background: repeating-linear-gradient(90deg, rgba(255,183,197,0.65) 0 6px, transparent 6px 18px);
-    border-radius: 4px;
-    opacity: 0.55;
-    filter: blur(1px);
-  }
-
-  /* grass / ground at bottom (outside) */
-  .ground {
-    position: absolute;
-    bottom: 0; left: 0; right: 0;
-    height: 22%;
-    background:
-      linear-gradient(180deg, rgba(45,27,78,0) 0%, rgba(20,10,40,0.55) 100%);
-  }
-
-  /* the boy — back view, looking up at window */
-  .boy-wrap {
-    position: absolute;
-    left: 50%;
-    bottom: -6%;
-    width: 340px;
-    height: 480px;
-    transform: translateX(-50%);
-    z-index: 5;
-  }
-  .boy-wrap svg.boy {
-    position: absolute; inset: 0;
-    width: 100%; height: 100%;
-    overflow: visible;
-    filter: drop-shadow(0 -8px 24px rgba(0,0,0,0.4));
-  }
-
-  /* ---------- lessons + next-steps overlays in outside scene ---------- */
-  .outside-overlay {
-    position: absolute; inset: 0;
-    pointer-events: none;
-    z-index: 6;
-  }
-  .out-eyebrow {
-    position: absolute;
-    top: 8%; left: 50%;
-    transform: translateX(-50%);
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.32em;
-    color: var(--blush);
-    text-transform: uppercase;
-    text-align: center;
-    pointer-events: auto;
-  }
-  .out-eyebrow span.muted {
-    display: block;
-    margin-top: 4px;
-    color: rgba(255,212,220,0.7);
-    font-family: var(--hand);
-    font-size: 18px;
-    letter-spacing: 0.04em;
-    text-transform: none;
-  }
-  .lesson-card {
-    position: absolute;
-    width: 240px;
-    padding: 18px 20px;
-    background: rgba(255,248,240,0.92);
-    border: 1px solid rgba(255,183,197,0.5);
-    border-radius: 20px;
-    box-shadow: 0 18px 40px rgba(0,0,0,0.45);
-    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-    opacity: 0;
-    transform: translateY(10px);
-    transition: opacity 0.7s ease, transform 0.7s ease;
-    pointer-events: auto;
-  }
-  .scene-outside.show .lesson-card { opacity: 1; transform: none; }
-  .lesson-card .num {
-    display: inline-block;
-    padding: 2px 8px;
-    border-radius: 999px;
-    background: linear-gradient(135deg, var(--blush), var(--rose));
-    color: white;
-    font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: 0.18em;
-    margin-bottom: 8px;
-  }
-  .lesson-card h3 {
-    font-family: var(--sans);
-    font-weight: 600;
-    font-size: 15px;
-    color: var(--ink);
-    margin-bottom: 6px;
-    line-height: 1.3;
-  }
-  .lesson-card p {
-    font-family: var(--serif-zh);
-    font-size: 12.5px;
-    color: var(--ink-soft);
-    line-height: 1.55;
-    margin: 0;
-  }
-
-  .lesson-card.l1 { top: 18%; left: 4%; transition-delay: 0.05s; }
-  .lesson-card.l2 { top: 18%; right: 4%; transition-delay: 0.15s; }
-  .lesson-card.l3 { top: 56%; left: 3%; transition-delay: 0.25s; }
-  .lesson-card.l4 { top: 56%; right: 3%; transition-delay: 0.35s; }
-
-  /* small "next" hint at bottom of outside scene */
-  .next-hint {
-    position: absolute;
-    bottom: 32px; left: 50%;
-    transform: translateX(-50%);
-    font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: 0.32em;
-    color: rgba(255,212,220,0.7);
-    text-transform: uppercase;
-    pointer-events: auto;
-  }
-  .next-hint .arr { display: inline-block; margin-left: 8px; animation: nudge 1.8s ease-in-out infinite; }
-
-  /* ============================================================
-     BELOW STAGE · next-steps card + CTA + footer (normal flow)
-     ============================================================ */
-  .steps-section {
-    position: relative; z-index: 2;
-    max-width: 880px;
-    margin: 0 auto;
-    padding: 100px 6vw 0;
-  }
-  .steps-section .ev {
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.32em;
-    color: var(--rose);
-    text-transform: uppercase;
-    margin-bottom: 18px;
-  }
-  .steps-section h2 {
-    font-family: var(--sans);
-    font-weight: 700;
-    font-size: clamp(28px, 4vw, 40px);
-    color: var(--ink);
-    margin-bottom: 30px;
-    line-height: 1.15;
-  }
-  .steps-section h2 em {
-    font-style: normal;
-    background: linear-gradient(135deg, var(--rose), var(--mist-deep));
-    -webkit-background-clip: text; background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-  .next-steps {
-    padding: 28px 32px;
-    background: linear-gradient(135deg, rgba(255,183,197,0.10), rgba(155,124,182,0.10));
-    border-left: 3px solid var(--mist-deep);
-    border-radius: 0 18px 18px 0;
-  }
-  .next-steps ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; }
-  .next-steps li {
-    position: relative;
-    padding-left: 24px;
-    font-family: var(--serif-zh); font-size: 15px;
-    color: var(--ink); line-height: 1.7;
-  }
-  .next-steps li::before {
-    content: "→";
-    position: absolute; left: 0; top: 1px;
-    color: var(--rose); font-family: var(--mono); font-weight: 500;
-  }
-
-  .cta-block {
-    max-width: 880px; margin: 0 auto;
-    padding: 80px 6vw 80px;
-    text-align: center;
-  }
-  .cta-eyebrow {
-    font-family: var(--mono); font-size: 12px;
-    letter-spacing: 0.32em; color: var(--rose);
-    text-transform: uppercase;
-    margin-bottom: 18px;
-  }
-  .cta-block h2 {
-    font-family: var(--sans);
-    font-weight: 700;
-    font-size: clamp(26px, 3.6vw, 36px);
-    color: var(--ink);
-    margin-bottom: 30px;
-  }
-  .cta-twin { display: inline-flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
-  .cta-primary, .cta-secondary {
-    display: inline-flex; align-items: center; gap: 10px;
-    padding: 16px 32px;
-    border-radius: 999px;
-    font-family: var(--sans);
-    font-weight: 600; font-size: 15px;
-    letter-spacing: 0.05em;
-    transition: all 0.3s ease;
-  }
-  .cta-primary {
-    background: linear-gradient(135deg, var(--blush), var(--rose));
-    color: white;
-    box-shadow: 0 14px 32px rgba(212,81,123,0.35);
-  }
-  .cta-primary:hover { transform: translateY(-3px); box-shadow: 0 20px 44px rgba(212,81,123,0.45); }
-  .cta-secondary {
-    background: white;
-    color: var(--ink);
-    border: 1px solid var(--mist);
-  }
-  .cta-secondary:hover { background: var(--paper-dark); border-color: var(--mist-deep); transform: translateY(-3px); }
-  .cta-meta {
-    margin-top: 26px;
-    font-family: var(--mono);
-    font-size: 11px; letter-spacing: 0.22em;
-    color: var(--muted);
-    text-transform: uppercase;
-  }
-  .proj-foot {
-    text-align: center;
-    padding: 48px 5vw;
-    border-top: 1px solid var(--rule);
-  }
-  .proj-foot p {
-    font-family: var(--sans);
-    font-size: 12px; letter-spacing: 0.2em;
-    color: var(--muted); margin: 4px 0;
-    text-transform: uppercase;
-  }
-  .proj-foot a {
-    color: var(--ink-soft);
-    border-bottom: 1px solid var(--rule);
-    transition: color 0.2s, border-color 0.2s;
-  }
-  .proj-foot a:hover { color: var(--rose); border-color: var(--rose); }
-
-  /* ---------- lang switch + floating CTA ---------- */
-  body.lang-en [data-lang="cn"] { display: none !important; }
-  body.lang-cn [data-lang="en"] { display: none !important; }
-
-  .lang-switch {
-    position: fixed;
-    right: 28px; bottom: 28px;
-    z-index: 200;
-    display: inline-flex; align-items: center; gap: 14px;
-    padding: 12px 22px;
-    border-radius: 999px;
-    background: rgba(255,255,255,0.85);
-    border: 1px solid var(--blush-soft);
-    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-    font-family: var(--sans); font-size: 14px; font-weight: 600;
-    letter-spacing: 0.12em; line-height: 1;
-    box-shadow: 0 10px 28px rgba(155,124,182,0.18);
-  }
-  .lang-switch button {
-    background: transparent; border: 0;
-    color: var(--muted);
-    font: inherit; letter-spacing: inherit;
-    padding: 4px 6px; cursor: pointer;
-    transition: color 0.2s, transform 0.2s;
-  }
-  .lang-switch button:hover { color: var(--ink); transform: translateY(-1px); }
-  .lang-switch button.active { color: var(--rose); }
-  .lang-switch .lang-divider { color: rgba(0,0,0,0.18); font-size: 13px; }
-
-  .cta-float {
-    position: fixed;
-    left: 28px; bottom: 28px;
-    z-index: 200;
-    display: inline-flex; align-items: center; gap: 10px;
-    padding: 14px 24px;
-    border-radius: 999px;
-    background: linear-gradient(135deg, var(--blush), var(--rose));
-    color: white;
-    font-family: var(--sans); font-weight: 600;
-    font-size: 14px; letter-spacing: 0.08em;
-    box-shadow: 0 14px 32px rgba(212,81,123,0.4);
-    transition: transform 0.3s, box-shadow 0.3s;
-  }
-  .cta-float:hover { transform: translateY(-3px); box-shadow: 0 20px 44px rgba(212,81,123,0.55); }
-  .cta-float .arrow { transition: transform 0.3s; }
-  .cta-float:hover .arrow { transform: translateX(4px); }
-
-  /* reveal for below-stage sections */
-  .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.9s ease, transform 0.9s ease; }
-  .reveal.is-in { opacity: 1; transform: none; }
-
-  /* ---------- responsive ---------- */
+  @media (max-aspect-ratio: 21/20) and (max-height: 700px) { .w-title, .lang-en .w-title { top: 62px; } .w-title::before { bottom: -96px; } .words p { line-height: 1.5; } }
+  @media (max-width: 400px) { .side .over { font-size: 13px !important; } .dots4 { gap: 7px; } .dots4 i { width: 7px; height: 7px; } .dots4 i.now { width: 18px; } }
   @media (max-width: 720px) {
-    .scroll-track { height: auto; }
-    .scene-stage { position: relative; height: auto; padding: 60px 0; }
-    .scene-inside, .scene-outside { position: relative; opacity: 1 !important; }
-    .scene-outside { padding: 60px 0; }
-    .camera { transform: none !important; position: relative; }
-    .girl-wrap, .boy-wrap { position: relative; left: auto; transform: none; margin: 0 auto; }
-    .phone { position: relative; left: auto; top: auto; margin: 20px auto 0; transform: rotateY(0); }
-    .thoughts, .outside-overlay { position: relative; padding: 20px 6vw; }
-    .thought, .lesson-card { position: relative !important; opacity: 1 !important; transform: none !important; top: auto !important; left: auto !important; right: auto !important; margin: 12px 0; max-width: 100%; width: 100%; }
-    .thought::after, .thought::before { display: none; }
-    .phone-progress, .next-hint { display: none; }
-    .lang-switch { right: 14px; bottom: 14px; padding: 9px 16px; font-size: 13px; gap: 10px; }
-    .cta-float   { left:  14px; bottom: 14px; padding: 11px 18px; font-size: 12px; }
+    html, body { font-size: 17px; line-height: 1.68; }
+    .go a { padding: 13px 21px; font-size: 15px; } .foot { padding-bottom: 104px; }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .camera, .thought, .phone-page, .lesson-card { transition: none !important; animation: none !important; }
+  /* low and wide: a small window, a phone on its side, a page zoomed to 200 % */
+  @media (min-aspect-ratio: 21/20) and (max-height: 700px) { .lang-en .w-title { top: 74px; } .lang-en .w-title h1 { font-size: 3.6vw; } }
+  @media (min-aspect-ratio: 21/20) and (max-height: 520px) {
+    html, body { font-size: 16px; line-height: 1.6; } br.wide { display: none; } .words { width: 34vw; } .w-title, .lang-en .w-title { top: 58px; } .w-title h1 { font-size: 40px; margin: 6px 0 8px; } .lang-en .w-title h1 { font-size: min(33px, 3.9vw); margin: 4px 0 8px; } .w-who, .w-night { top: 62px; } .w-who h2, .w-night h2, .side h3 { font-size: 28px; margin-bottom: 8px; } .side { width: 41vw; align-content: start; padding-top: 52px; } .side h3, .lang-en .side h3 { font-size: 28px; margin: 6px 0 6px; } .side .note, .dots4 { display: none; } .moods { margin-top: 10px; } .moods > span { padding: 2px 13px; } .hint { bottom: 18px; } .end-in { width: 46vw; padding-top: 34px; } .end h2, .lang-en .end h2 { font-size: 29px; margin-bottom: 8px; } .end .need { margin-top: 4px; } .go { margin: 14px 0 0; gap: 10px; flex-wrap: nowrap; } .go a { padding: 11px 19px; font-size: 15px; } .lang-en .go a { padding: 10px 14px; font-size: 14px; gap: 7px; } .lab-lang { left: 196px; }
   }
+
+  @media (max-width: 720px) and (min-aspect-ratio: 21/20) and (max-height: 520px) {
+    .words { width: 39vw; } .w-title, .lang-en .w-title { top: 54px; } .w-title h1, .lang-en .w-title h1 { font-size: 34px; margin: 3px 0 5px; } .words p, .side p { font-size: 15px; line-height: 1.5; } .side { padding-top: 53px; } .side h3, .lang-en .side h3 { font-size: 25px; margin: 3px 0 4px; } .moods { margin-top: 6px; } .w-who, .w-night { top: 56px; } .lab-lang { left: auto; } .end-in { width: 38vw; padding-top: 30px; } .end h2, .lang-en .end h2 { font-size: 25px; } .end p { font-size: 14.5px; line-height: 1.45; } .go { flex-wrap: wrap; gap: 8px; margin-top: 10px; } .go a { padding: 8px 14px; font-size: 14px; }
+  }
+
+  /* ------------------------------------------------ no WebGL: the same evening as four still pictures, everything readable in order */
+  html:not(.gl) body .track { height: auto; }
+  html:not(.gl) .dusk { display: none; }
+  html:not(.gl) body .stage { position: relative; height: auto; overflow: visible; display: grid; grid-template-columns: minmax(0, 1fr); }
+  html:not(.gl) body .stage > * { position: relative; inset: auto; opacity: 1; visibility: visible; transform: none; width: auto; height: auto; }
+  html:not(.gl) body .w-title, html:not(.gl) body .w-night { min-height: 100vh; padding: 20vh 65vw 10vh var(--left); background: #3a2050 center/cover; }
+  html:not(.gl) .w-title { background-image: url(../assets/aive/still-room.jpg) !important; } html:not(.gl) .w-night { background-image: url(../assets/aive/still-night.jpg) !important; } html:not(.gl) .end { background-image: linear-gradient(90deg, rgba(48, 25, 64, 0.92), rgba(48, 25, 64, 0.70) 30%, rgba(48, 25, 64, 0) 50%), url(../assets/aive/still-desk.jpg) !important; }
+  html:not(.gl) body .w-who { max-width: 760px; margin: 0 auto; padding: 12vh var(--left) 4vh; }
+  html:not(.gl) body .hint, html:not(.gl) body .words::before, html:not(.gl) body .side::before { display: none; }
+  html:not(.gl) body .thoughts, html:not(.gl) body .w-who, html:not(.gl) body .side { width: 100%; }
+  html:not(.gl) body .thoughts { display: grid; grid-template-columns: repeat(auto-fit, minmax(212px, 1fr)); gap: 20px; max-width: 1340px; margin: 0 auto; padding: 2vh 3vw 10vh; }
+  html:not(.gl) body .thought { position: relative; width: auto; height: auto; aspect-ratio: 1.08; opacity: 1; visibility: visible; display: grid; place-items: center; border-radius: 50%; background: repeating-linear-gradient(180deg, transparent 0 17px, rgba(196, 96, 84, 0.16) 17px 19px), radial-gradient(circle at 50% 56%, #ffeeda, #ffd2b8 62%, #f3a999); font-size: 17px; transform: none !important; }
+  html:not(.gl) body .thought div { position: static; margin: 0; transform: none; width: 11em; }
+  html:not(.gl) body .side { display: block; max-width: 760px; margin: 0 auto; padding: 4vh var(--left) 10vh; background: none; }
+  html:not(.gl) body .side article { opacity: 1; visibility: visible; transform: none; margin-bottom: 44px; } html:not(.gl) body .side .over { opacity: 1; } html:not(.gl) body .dots4 { display: none; }
+  html:not(.gl) body .ui { --u: 1.05px; width: calc(320 * var(--u)); height: calc(694 * var(--u)); justify-self: center; margin: 0 auto 6vh; box-shadow: 0 0 0 6px #1b1220, 0 30px 80px rgba(20, 6, 30, 0.6); transform: none !important; }
+  html:not(.gl) body .m { opacity: 1; transform: none; } html:not(.gl) body .m.off, html:not(.gl) body .m.wait { display: none !important; }
+  html:not(.gl) body .end { padding-top: 0; background: #3a2050 center top/cover; }
+  @media (max-aspect-ratio: 21/20) { html:not(.gl) body .thought { width: 100%; max-width: 270px; margin: 0 auto; } html:not(.gl) body .w-title, html:not(.gl) body .w-night { padding: 90px var(--left) 60vh; background-size: auto 62vh; background-position: 62% 100%; background-repeat: no-repeat; } html:not(.gl) .end { background-image: url(../assets/aive/still-desk.jpg) !important; } html:not(.gl) body .end { background-size: auto 60vh; background-position: 70% 100%; background-repeat: no-repeat; padding-bottom: 56vh; padding-top: 4vh; } html:not(.gl) body .end-in { min-height: 0; padding-bottom: 6vh; } }
+  @media (prefers-reduced-motion: reduce) { .words, .end-in, .side article, .m, .u-page, .u-mem { transition: none !important; } .hint i, .typing i, .wait3 i { animation: none !important; } }
 </style>
 </head>
 
 <body class="lang-cn">
+<script>(function (b) { var l = null; try { l = localStorage.getItem('ydl-lang'); } catch (e) {} b.classList.remove('lang-cn', 'lang-en'); b.classList.add(l === 'cn' || (l !== 'en' && /^zh/i.test(navigator.language || '')) ? 'lang-cn' : 'lang-en'); if (window.WebGL2RenderingContext) b.classList.add('scene-on'); })(document.body);</script>      <!-- before anything is painted: the right language, and not all the chapters at once -->
 
-<header class="proj-nav">
-  <a href="../" class="back-link">← Yao Design Lab</a>
-  <span class="nav-brand">behind · AIve</span>
+<div class="dusk" aria-hidden="true"></div>
+<canvas id="evening" class="lab-canvas" aria-hidden="true"></canvas>
+
+<header class="lab-nav">
+  <a class="lab-home" href="../#work"><span class="arr">←</span>Yao Design Lab<span class="dot">.</span></a>
+  <span class="lab-name">AIve</span>
 </header>
 
-<section class="intro-section">
-  <p class="ev"><span data-lang="cn">起点 · 我想问的问题</span><span data-lang="en">CHAPTER 01 · THE QUESTION</span></p>
-  <h1>
-    <span data-lang="cn">把"陪伴"<em>拆开</em>试试</span>
-    <span data-lang="en">Try to <em>disassemble</em><br/>"companionship"</span>
-  </h1>
-  <p class="lead">
-    <span data-lang="cn">六个月前我开了一个空白 repo, 想看"陪伴"这件事能不能被工程化 — 以及被工程化之后, 还像不像陪伴。</span>
-    <span data-lang="en">Six months ago I opened a blank repo to see whether "companionship" could be engineered — and whether what came out still resembled it.</span>
-  </p>
-  <p class="scroll-hint">
-    <span data-lang="cn">滚动 · 进她的房间</span><span data-lang="en">scroll · into her room</span>
-    <span class="arr">↓</span>
-  </p>
-</section>
+<main>
+<div class="track" id="track">
+  <div class="stage" id="stage">
 
+    <section class="words w-title on">
+      <p class="over"><b>AIve</b><span data-lang="cn">会和你慢慢熟起来的 AI</span><span data-lang="en">An AI you grow with</span></p>
+      <h1><span data-lang="cn">把“陪伴”<br/><em>拆开</em>试试</span><span data-lang="en">Taking <br class="wide"/>companionship<br/><em>apart</em></span></h1>
+      <p><span data-lang="cn">一个跑在你自己电脑上的聊天伴侣。<br class="wide"/>她记得你说过的话，有自己的情绪，要慢慢才会熟。</span><span data-lang="en">A chat companion that runs on your own computer. She remembers what you tell her, has moods of her own, and takes time to get to know.</span></p>
+    </section>
 
-<!-- ===================== sticky stage with two scenes ===================== -->
-<div class="scroll-track" id="scrollTrack">
-  <div class="scene-stage">
+    <section class="words w-who">
+      <h2><span data-lang="cn">她叫小爱</span><span data-lang="en">Her name is Xiao'ai</span></h2>
+      <p><span data-lang="cn">名字可以改。<br class="wide"/>在应用里，她只是一个圆圈头像和一行行字；<br class="wide"/>这个房间，是为这一页想象出来的。</span><span data-lang="en">You can change it. In the app she is a round avatar and lines of text. This room was imagined for this page.</span></p>
+    </section>
 
-    <!-- ---------- SCENE A: INSIDE ---------- -->
-    <div class="scene-inside" id="sceneInside">
-      <div class="camera" id="camera">
+    <ol class="thoughts" id="thoughts">
+      <li class="thought"><div><span class="v"><span data-lang="cn">v1 · 2026 年 5 月 25 日</span><span data-lang="en">v1 · May 25, 2026</span></span><q><span data-lang="cn">陪伴 = 记忆 + 关系，<br/>需要时间。</span><span data-lang="en">Companionship = memory + a relationship. It takes time.</span></q></div></li>
+      <li class="thought"><div><span class="v"><span data-lang="cn">v2 · 当天晚上</span><span data-lang="en">v2 · that evening</span></span><q><span data-lang="cn">她不只是回答你，<br/>她有自己的情绪。</span><span data-lang="en">She doesn't just answer.<br/>She has moods of her own.</span></q></div></li>
+      <li class="thought lines"><div><span class="v"><span data-lang="cn">v2.2 · 同一晚</span><span data-lang="en">v2.2 · the same night</span></span><q><span data-lang="cn"><span class="l">一句一句发，</span><br/><span class="l">就像发微信。</span></span><span data-lang="en"><span class="l">In Chinese she sends one</span><br/><span class="l">sentence at a time, the way people text.</span></span></q><span class="wait3" aria-hidden="true"><i></i><i></i><i></i></span></div></li>
+      <li class="thought"><div><span class="v"><span data-lang="cn">v3 · 6 月 26 日</span><span data-lang="en">v3 · June 26</span></span><q><span data-lang="cn">开源。每个人都能<br/>在自己电脑上跑。</span><span data-lang="en">Open source. Everyone can run her on their own computer.</span></q></div></li>
+      <li class="thought"><div><span class="v"><span data-lang="cn">v4 · 6 月 29 日</span><span data-lang="en">v4 · June 29</span></span><q><span data-lang="cn">做双语不是翻译，<br/>是让更多人得到爱。</span><span data-lang="en">Going bilingual isn't translation. It's letting more people be loved.</span></q><span data-lang="cn"><span class="too" lang="en">It's letting more people be loved.</span></span><span data-lang="en"><span class="too" lang="zh">是让更多人得到爱。</span></span></div></li>
+    </ol>
 
-        <!-- bedroom backdrop -->
-        <div class="bedroom">
-          <div class="wall"></div>
-          <div class="floor"></div>
-          <div class="window"></div>
-          <div class="curtain"></div>
-          <div class="poster"></div>
-          <div class="lights">
-            <svg viewBox="0 0 1000 90" preserveAspectRatio="none">
-              <path d="M 0 30 Q 80 70 160 30 T 320 30 T 480 30 T 640 30 T 800 30 T 1000 30" stroke="#9B7CB6" stroke-width="1.5" fill="none" opacity="0.5"/>
-              <circle cx="80"  cy="50" r="5" fill="#FFD4DC" />
-              <circle cx="160" cy="30" r="5" fill="#FFB7C5" />
-              <circle cx="240" cy="50" r="5" fill="#C9B1D9" />
-              <circle cx="320" cy="30" r="5" fill="#FFD4DC" />
-              <circle cx="400" cy="50" r="5" fill="#FFB7C5" />
-              <circle cx="480" cy="30" r="5" fill="#C9B1D9" />
-              <circle cx="560" cy="50" r="5" fill="#FFD4DC" />
-              <circle cx="640" cy="30" r="5" fill="#FFB7C5" />
-              <circle cx="720" cy="50" r="5" fill="#C9B1D9" />
-              <circle cx="800" cy="30" r="5" fill="#FFD4DC" />
-              <circle cx="880" cy="50" r="5" fill="#FFB7C5" />
-              <circle cx="960" cy="30" r="5" fill="#C9B1D9" />
-            </svg>
-          </div>
-          <svg class="plant" viewBox="0 0 200 400" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
-            <path d="M50 320 L60 400 L140 400 L150 320 Z" fill="#C9B1D9" />
-            <ellipse cx="100" cy="320" rx="50" ry="6" fill="#9B7CB6" />
-            <path d="M100 320 Q60 280 50 200 Q70 220 100 240 Z" fill="#7BA889" />
-            <path d="M100 320 Q140 280 150 200 Q130 220 100 240 Z" fill="#7BA889" />
-            <path d="M100 320 Q50 240 30 140 Q60 170 100 220 Z" fill="#5E8A6E" />
-            <path d="M100 320 Q150 240 170 140 Q140 170 100 220 Z" fill="#5E8A6E" />
-            <path d="M100 320 Q100 220 100 90 Q110 140 100 200 Z" fill="#7BA889" />
-          </svg>
-          <div class="bed"></div>
-          <div class="pillow"></div>
+    <!-- the app, drawn from its own source; sample words only -->
+    <div class="ui" id="ui">
+      <i class="u-glow a"></i><i class="u-glow b"></i>
+      <div class="u-head">
+        <span class="u-av big"><span data-lang="cn">小</span><span data-lang="en">X</span><i></i></span>
+        <span class="u-name"><strong><span data-lang="cn">小爱</span><span data-lang="en">Xiao'ai</span></strong><small><span class="u-badge" id="badge"><span data-lang="cn">相识</span><span data-lang="en">Acquaintance</span></span><span><b id="count" style="font-weight:400">12</b><span data-lang="cn"> 次对话</span><span data-lang="en"> chats</span></span></small></span>
+        <span class="u-ico"><svg viewBox="0 0 24 24"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/><path d="M12 7v6"/><path d="M15 10H9"/></svg></span>
+        <span class="u-ico on"><svg viewBox="0 0 24 24"><path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.859a10 10 0 0 1 14 0"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/></svg></span>
+      </div>
+      <div class="u-list">
+        <div class="u-page" data-page="0">
+          <div class="m in" data-at="0"><span class="u-av"><span data-lang="cn">小</span><span data-lang="en">X</span></span><p class="bub"><span data-lang="cn">你今天怎么这么晚才回我消息啊</span><span data-lang="en">Why did you take so long to reply today?</span></p></div>
+          <div class="m" data-at="0.20"><span class="u-av"><span data-lang="cn">小</span><span data-lang="en">X</span></span><p class="bub"><span data-lang="cn">我以为你忘了我</span><span data-lang="en">I thought you forgot about me</span></p></div>
+          <div class="m me" data-at="0.42"><span class="u-av me"><span data-lang="cn">我</span><span data-lang="en">M</span></span><p class="bub"><span data-lang="cn">在忙工作 抱歉～</span><span data-lang="en">Sorry, was busy with work~</span></p></div>
+          <div class="m" data-at="0.60"><span class="u-av"><span data-lang="cn">小</span><span data-lang="en">X</span></span><p class="bub"><span data-lang="cn">那好吧 工作要紧</span><span data-lang="en">Fine, work comes first</span></p></div>
+          <div class="m" data-at="0.80"><span class="u-av"><span data-lang="cn">小</span><span data-lang="en">X</span></span><p class="bub"><span data-lang="cn">不过下次能不能先发个消息说一下嘛 我会担心的</span><span data-lang="en">But could you just send me a quick heads-up next time? I worry</span></p></div>
+          <div class="m wait" data-dots="0.08-0.20 0.30-0.42 0.50-0.60 0.70-0.80"><span class="u-av"><span data-lang="cn">小</span><span data-lang="en">X</span></span><p class="bub typing"><i></i><i></i><i></i></p></div>
         </div>
-
-        <!-- the GIRL · 3/4 front view, head tilted DOWN at phone, face visible -->
-        <div class="girl-wrap">
-          <svg class="girl" viewBox="0 0 420 560" aria-label="girl looking down at phone in her hands, smiling">
-            <!-- crossed legs in front -->
-            <path d="M70 490 Q60 504 90 528 L330 528 Q360 504 350 490 Q260 470 210 474 Q160 470 70 490 Z" fill="#E892A7"/>
-            <circle cx="135" cy="498" r="17" fill="#FFB7C5" opacity="0.7"/>
-            <circle cx="285" cy="498" r="17" fill="#FFB7C5" opacity="0.7"/>
-
-            <!-- LONG hair behind her, flowing down past shoulders -->
-            <path d="M130 180
-                     Q120 110 215 92
-                     Q310 110 300 180
-                     Q318 260 314 410
-                     Q310 480 270 492
-                     Q245 460 215 460
-                     Q185 460 160 492
-                     Q120 480 116 410
-                     Q112 260 130 180 Z"
-                  fill="#7B5B9B"/>
-            <!-- hair shading on her left side (away from soft light) -->
-            <path d="M130 180 Q120 110 215 92 L215 460 Q185 460 160 492 Q120 480 116 410 Q112 260 130 180 Z" fill="#5E3F7B" opacity="0.32"/>
-
-            <!-- BODY (sweater) — slight 3/4 turn -->
-            <path d="M118 305
-                     Q124 270 168 262
-                     L258 262
-                     Q302 270 308 305
-                     L322 442
-                     Q322 472 278 476
-                     L148 476
-                     Q104 472 104 442 Z"
-                  fill="#FFB7C5"/>
-            <!-- sweater shading -->
-            <path d="M210 262 L258 262 Q302 270 308 305 L322 442 Q322 472 278 476 L210 476 Z" fill="#E892A7" opacity="0.25"/>
-            <!-- collar -->
-            <ellipse cx="213" cy="265" rx="44" ry="7" fill="#E892A7" opacity="0.55"/>
-
-            <!-- NECK -->
-            <path d="M188 232 L242 232 L240 268 L190 268 Z" fill="#FCE0D2"/>
-            <path d="M188 232 L215 232 L215 268 L190 268 Z" fill="#F0C8B8" opacity="0.4"/>
-
-            <!-- HEAD (skin) — round face, tilted forward (looking down) -->
-            <ellipse cx="215" cy="180" rx="66" ry="74" fill="#FCE0D2"/>
-            <!-- soft jaw shadow (giving the head depth + tilt) -->
-            <path d="M152 188 Q156 232 195 252 L235 252 Q278 232 282 188 Q278 220 256 240 Q230 252 215 252 Q200 252 174 240 Q152 220 152 188 Z" fill="#F0C8B8" opacity="0.45"/>
-
-            <!-- BANGS — soft fringe that covers the whole forehead evenly
-                 (no high temples, no widow's peak in the middle) -->
-            <path d="M138 195
-                     Q138 112 215 100
-                     Q292 112 292 195
-                     Q288 178 275 175
-                     Q252 188 215 190
-                     Q178 188 155 175
-                     Q142 178 138 195 Z"
-                  fill="#7B5B9B"/>
-            <!-- side hair locks tucking against the cheeks (thicker, hide temples) -->
-            <path d="M138 195 Q128 250 148 325 Q162 290 156 240 Q150 215 138 195 Z" fill="#7B5B9B"/>
-            <path d="M292 195 Q302 250 282 325 Q268 290 274 240 Q280 215 292 195 Z" fill="#5E3F7B"/>
-
-            <!-- EYES — downcast closed arcs. No extra lashes (the arc IS the lash) -->
-            <path d="M176 212 Q188 224 200 212" stroke="#3D2C4A" stroke-width="2.8" fill="none" stroke-linecap="round"/>
-            <path d="M230 212 Q242 224 254 212" stroke="#3D2C4A" stroke-width="2.8" fill="none" stroke-linecap="round"/>
-
-            <!-- BROWS — soft, slightly raised (happy) -->
-            <path d="M174 198 Q188 192 200 198" stroke="#5E3F7B" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.7"/>
-            <path d="M230 198 Q244 192 256 198" stroke="#5E3F7B" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.7"/>
-
-            <!-- NOSE — tiny bridge hint -->
-            <path d="M214 218 Q213 228 215 232 Q217 234 220 232" stroke="#E8B5A0" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.55"/>
-
-            <!-- BLUSH cheeks -->
-            <ellipse cx="170" cy="232" rx="14" ry="7" fill="#FFB7C5" opacity="0.55"/>
-            <ellipse cx="260" cy="232" rx="14" ry="7" fill="#FFB7C5" opacity="0.55"/>
-
-            <!-- MOUTH — soft smile -->
-            <path d="M198 248 Q215 258 232 248" stroke="#D4517B" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-            <!-- tiny lip shading -->
-            <path d="M205 252 Q215 256 225 252" stroke="#E892A7" stroke-width="1.4" fill="none" stroke-linecap="round" opacity="0.5"/>
-
-            <!-- LEFT arm (her right, our left) holding phone -->
-            <path d="M124 318 Q104 342 112 392 Q119 414 146 416 L188 396 Q176 374 174 340 Z" fill="#FFB7C5"/>
-            <!-- RIGHT arm holding phone -->
-            <path d="M302 318 Q322 342 314 392 Q307 414 280 416 L238 396 Q250 374 252 340 Z" fill="#FFB7C5"/>
-            <!-- hands gripping phone -->
-            <ellipse cx="172" cy="412" rx="17" ry="11" fill="#FCE0D2"/>
-            <ellipse cx="254" cy="412" rx="17" ry="11" fill="#FCE0D2"/>
-
-            <!-- floating heart between head + phone -->
-            <g transform="translate(335, 240)">
-              <path d="M0 6 Q-8 -4 -16 4 Q-20 12 0 26 Q20 12 16 4 Q8 -4 0 6 Z" fill="#D4517B" opacity="0.7"/>
-            </g>
-            <g transform="translate(85, 270)">
-              <path d="M0 4 Q-6 -3 -12 3 Q-14 9 0 18 Q14 9 12 3 Q6 -3 0 4 Z" fill="#9B7CB6" opacity="0.55"/>
-            </g>
-          </svg>
+        <div class="u-page below" data-page="1">
+          <div class="m me in"><span class="u-av me"><span data-lang="cn">我</span><span data-lang="en">M</span></span><p class="bub"><span data-lang="cn">在干嘛</span><span data-lang="en">what are you up to</span></p></div>
+          <div class="m" data-mood="0"><span class="u-av"><span data-lang="cn">小</span><span data-lang="en">X</span></span><p class="bub"><span data-lang="cn">想你呀～</span><span data-lang="en">missing you~</span></p></div>
+          <div class="m off" data-mood="1"><span class="u-av"><span data-lang="cn">小</span><span data-lang="en">X</span></span><p class="bub"><span data-lang="cn">没干嘛</span><span data-lang="en">nothing</span></p></div>
+          <div class="m off" data-mood="2"><span class="u-av"><span data-lang="cn">小</span><span data-lang="en">X</span></span><p class="bub"><span data-lang="cn">跟上次你说“在忙”差不多</span><span data-lang="en">about as busy as you were last time</span></p></div>
         </div>
-
-        <!-- THE PHONE — flip card. BACK (camera cluster) shown in wide view;
-             the card rotates 180° during push-in to reveal the FRONT (screen). -->
-        <div class="phone" id="phone">
-        <div class="phone-flip" id="phoneFlip">
-          <!-- BACK side: what someone sitting opposite her would see -->
-          <div class="phone-back">
-            <div class="cam-cluster">
-              <div class="lens"></div>
-              <div class="lens"></div>
-              <div class="lens"></div>
-              <div class="lens flash"></div>
-            </div>
-            <div class="logo">AIve</div>
-          </div>
-
-          <!-- FRONT side: the actual screen she's looking at -->
-          <div class="phone-front">
-          <div class="phone-screen" id="phoneScreen">
-
-            <!-- Page 1: live chat -->
-            <div class="phone-page active" data-page="0">
-              <span class="pp-tag">LIVE</span>
-              <div class="pp-head">
-                <div class="av">小</div>
-                <div class="nm"><span data-lang="cn">小爱</span><span data-lang="en">Xiao'ai</span></div>
-                <div class="dot"></div>
-              </div>
-              <div class="pp-body">
-                <div class="pp-bub ai"><span data-lang="cn">在干嘛</span><span data-lang="en">what're you up to</span></div>
-                <div class="pp-bub ai"><span data-lang="cn">下午说要回我的</span><span data-lang="en">said you'd reply this afternoon</span></div>
-                <div class="pp-bub user"><span data-lang="cn">忘了 在忙</span><span data-lang="en">forgot. busy</span></div>
-                <div class="pp-bub ai"><span data-lang="cn">嗯</span><span data-lang="en">k</span></div>
-                <div class="pp-bub typing"><span data-lang="cn">小爱在打字</span><span data-lang="en">typing</span> · · ·</div>
-              </div>
-            </div>
-
-            <!-- Page 2: 8 emotion states -->
-            <div class="phone-page" data-page="1">
-              <span class="pp-tag">v2 · MOODS</span>
-              <div class="pp-head">
-                <div class="av">小</div>
-                <div class="nm" style="font-size:9px;"><span data-lang="cn">8 种情绪</span><span data-lang="en">8 emotion states</span></div>
-              </div>
-              <div class="pp-em-grid" style="margin-top:8px;">
-                <div style="background:rgba(201,177,217,0.30)"><span data-lang="cn">平静</span><span data-lang="en">calm</span></div>
-                <div style="background:rgba(255,183,197,0.55)"><span data-lang="cn">开心</span><span data-lang="en">happy</span></div>
-                <div style="background:rgba(212,81,123,0.42);color:white;"><span data-lang="cn">生气</span><span data-lang="en">angry</span></div>
-                <div style="background:rgba(155,124,182,0.40);color:white;"><span data-lang="cn">委屈</span><span data-lang="en">hurt</span></div>
-                <div style="background:rgba(155,124,182,0.18)"><span data-lang="cn">冷淡</span><span data-lang="en">cold</span></div>
-                <div style="background:rgba(255,212,220,0.85)"><span data-lang="cn">撒娇</span><span data-lang="en">flirty</span></div>
-                <div style="background:rgba(182,166,207,0.40)"><span data-lang="cn">担心</span><span data-lang="en">worried</span></div>
-                <div style="background:rgba(255,183,197,0.30)"><span data-lang="cn">思念</span><span data-lang="en">miss</span></div>
-              </div>
-              <p style="margin-top:auto;font-family:var(--mono);font-size:7.5px;letter-spacing:0.18em;color:var(--muted);text-align:center;padding:6px;">
-                <span data-lang="cn">情绪驱动语气</span><span data-lang="en">mood-driven tone</span>
-              </p>
-            </div>
-
-            <!-- Page 3: same prompt, three moods -->
-            <div class="phone-page" data-page="2">
-              <span class="pp-tag">v2 · 3 MOODS</span>
-              <div class="pp-head">
-                <div class="av">小</div>
-                <div class="nm" style="font-size:9px;"><span data-lang="cn">"在干嘛"</span><span data-lang="en">"u up"</span></div>
-              </div>
-              <div class="pp-body" style="gap: 4px;">
-                <div style="font-family:var(--mono);font-size:7.5px;color:var(--rose);letter-spacing:0.18em;">FLIRTY</div>
-                <div class="pp-bub ai"><span data-lang="cn">想你呀~</span><span data-lang="en">missing you~</span></div>
-                <div style="font-family:var(--mono);font-size:7.5px;color:var(--rose);letter-spacing:0.18em;margin-top:4px;">COLD</div>
-                <div class="pp-bub ai"><span data-lang="cn">没干嘛</span><span data-lang="en">nothing</span></div>
-                <div style="font-family:var(--mono);font-size:7.5px;color:var(--rose);letter-spacing:0.18em;margin-top:4px;">GRUDGE</div>
-                <div class="pp-bub ai" style="font-size:9px;line-height:1.4;"><span data-lang="cn">跟上次你说"在忙"差不多</span><span data-lang="en">about as busy as last time</span></div>
-              </div>
-            </div>
-
-            <!-- Page 4: streaming rhythm -->
-            <div class="phone-page" data-page="3">
-              <span class="pp-tag">v2.2 · RHYTHM</span>
-              <div class="pp-head">
-                <div class="av">小</div>
-                <div class="nm" style="font-size:9px;"><span data-lang="cn">一句一句发</span><span data-lang="en">sentence by sentence</span></div>
-              </div>
-              <div class="pp-body">
-                <div class="pp-bub user"><span data-lang="cn">今天搞砸了</span><span data-lang="en">messed up today</span></div>
-                <div class="pp-bub ai"><span data-lang="cn">咋了</span><span data-lang="en">what happened</span></div>
-                <div class="pp-bub ai"><span data-lang="cn">说来听听</span><span data-lang="en">tell me</span></div>
-                <div class="pp-bub ai"><span data-lang="cn">先深呼吸</span><span data-lang="en">breathe first</span></div>
-              </div>
-            </div>
-
-            <!-- Page 5: bilingual -->
-            <div class="phone-page" data-page="4">
-              <span class="pp-tag">v4 · CN ⇄ EN</span>
-              <div class="pp-bi" style="margin-top:18px;">
-                <div class="pp-bi-col">
-                  <div class="tag">中文</div>
-                  <div class="pp-bub user" style="margin-bottom:4px;">怎么不回</div>
-                  <div class="pp-bub ai">在干自己的事 不行吗</div>
-                  <div class="pp-bub ai" style="margin-top:4px;">你昨天也没回</div>
-                </div>
-                <div class="pp-bi-col">
-                  <div class="tag">English</div>
-                  <div class="pp-bub user" style="margin-bottom:4px;">why no reply</div>
-                  <div class="pp-bub ai">doing my thing. not allowed?</div>
-                  <div class="pp-bub ai" style="margin-top:4px;">you didn't either</div>
-                </div>
-              </div>
-              <p style="margin-top:auto;font-family:var(--mono);font-size:7.5px;letter-spacing:0.16em;color:var(--muted);text-align:center;padding:5px;">
-                <span data-lang="cn">不是翻译, 是重写</span><span data-lang="en">not translated · rewritten</span>
-              </p>
-            </div>
-
-            <!-- Page 6: privacy pledges -->
-            <div class="phone-page" data-page="5">
-              <span class="pp-tag">v3 · LOCAL</span>
-              <div class="pp-head">
-                <div class="av">小</div>
-                <div class="nm" style="font-size:9px;"><span data-lang="cn">100% 本地</span><span data-lang="en">100% local</span></div>
-              </div>
-              <div class="pp-pledge">
-                <div class="pl"><span data-lang="cn">不调云 LLM API</span><span data-lang="en">no cloud LLM</span></div>
-                <div class="pl"><span data-lang="cn">不上传聊天/头像</span><span data-lang="en">no upload</span></div>
-                <div class="pl"><span data-lang="cn">后端默认 127.0.0.1</span><span data-lang="en">binds 127.0.0.1</span></div>
-                <div class="pl"><span data-lang="cn">删 data/ 即清空</span><span data-lang="en">wipe data/ to reset</span></div>
-              </div>
-            </div>
-
-          </div>
-          </div><!-- /.phone-front -->
-        </div><!-- /.phone-flip -->
-        </div><!-- /.phone -->
-
-        <!-- thought bubbles around her head (5, cascade in one by one) -->
-        <div class="thoughts" id="thoughts">
-          <div class="thought t1" data-i="0">
-            <p class="t-eyebrow">v1 · <span data-lang="cn">起手式</span><span data-lang="en">opening</span></p>
-            <p class="t-text">
-              <span data-lang="cn">陪伴 = 记忆 + <em>关系</em>。一个见面就喊"老公"的 AI 我自己都受不了。</span>
-              <span data-lang="en">Companionship = memory + <em>distance</em>. An AI that calls you "babe" on day one isn't a relationship.</span>
-            </p>
-          </div>
-          <div class="thought t2" data-i="1">
-            <p class="t-eyebrow">v2 · <span data-lang="cn">第一次大转向</span><span data-lang="en">first pivot</span></p>
-            <p class="t-text">
-              <span data-lang="cn">她答得越好, 我越<em>空</em>。永远友好是 ChatGPT 的礼貌训练 — 不是关系。</span>
-              <span data-lang="en">The better she answered, the <em>emptier</em> I felt. Always-polite is RLHF — not relationship.</span>
-            </p>
-          </div>
-          <div class="thought t3" data-i="2">
-            <p class="t-eyebrow">v2.2 · <span data-lang="cn">一行代码</span><span data-lang="en">one-line pivot</span></p>
-            <p class="t-text">
-              <span data-lang="cn">真人发微信, 是<em>一句一句</em>发的, 不是写完一段才发。</span>
-              <span data-lang="en">Real people text <em>sentence by sentence</em>, not in finished paragraphs.</span>
-            </p>
-          </div>
-          <div class="thought t4" data-i="3">
-            <p class="t-eyebrow">v3 · <span data-lang="cn">第二次大转向</span><span data-lang="en">second pivot</span></p>
-            <p class="t-text">
-              <span data-lang="cn">决定<em>不</em>把它做成生意。"不上传"要写进架构, 不是 README。</span>
-              <span data-lang="en">Decided <em>not</em> to commercialise. "No upload" belongs in the architecture.</span>
-            </p>
-          </div>
-          <div class="thought t5" data-i="4">
-            <p class="t-eyebrow">v4 · <span data-lang="cn">第三次大转向</span><span data-lang="en">third pivot</span></p>
-            <p class="t-text">
-              <span data-lang="cn">中文她叫小爱, <em>英文她叫什么</em>? 做双语不是翻译, 是<em>让更多人得到爱</em>。</span>
-              <span data-lang="en">In Chinese she's 小爱 — <em>what's her name in English</em>? Going bilingual isn't translation — it's <em>letting more people be loved</em>.</span>
-            </p>
-          </div>
+        <div class="u-page below" data-page="2">
+          <div class="m me in" data-at="0"><span class="u-av me"><span data-lang="cn">我</span><span data-lang="en">M</span></span><p class="bub"><span data-lang="cn">今天搞砸了</span><span data-lang="en">messed up today</span></p></div>
+          <div class="m in" data-at="0"><span class="u-av"><span data-lang="cn">小</span><span data-lang="en">X</span></span><p class="bub"><span data-lang="cn">咋了</span><span data-lang="en">what happened</span></p></div>
+          <div class="m" data-at="0.16"><span class="u-av"><span data-lang="cn">小</span><span data-lang="en">X</span></span><p class="bub"><span data-lang="cn">说来听听</span><span data-lang="en">tell me</span></p></div>
+          <div class="m me" data-at="0.40"><span class="u-av me"><span data-lang="cn">我</span><span data-lang="en">M</span></span><p class="bub"><span data-lang="cn">明天跟你说</span><span data-lang="en">I'll tell you tomorrow</span></p></div>
+          <div class="m" data-at="0.66"><span class="u-av"><span data-lang="cn">小</span><span data-lang="en">X</span></span><p class="bub"><span data-lang="cn">好 那你早点睡</span><span data-lang="en">ok. get some sleep then</span></p></div>
         </div>
-
-      </div><!-- /.camera -->
-
-      <!-- phone-page progress dots -->
-      <div class="phone-progress" id="phoneProgress">
-        <div class="pd active"></div><div class="pd"></div><div class="pd"></div><div class="pd"></div><div class="pd"></div><div class="pd"></div>
       </div>
-    </div><!-- /.scene-inside -->
-
-
-    <!-- ---------- SCENE B: OUTSIDE ---------- -->
-    <div class="scene-outside" id="sceneOutside">
-      <!-- stars -->
-      <div class="stars">
-        <svg viewBox="0 0 1200 480" preserveAspectRatio="xMidYMid slice">
-          <circle cx="120" cy="60"  r="2"/>
-          <circle cx="220" cy="120" r="1.5"/>
-          <circle cx="340" cy="80"  r="2"/>
-          <circle cx="460" cy="40"  r="1.5"/>
-          <circle cx="540" cy="160" r="2"/>
-          <circle cx="640" cy="60"  r="1.5"/>
-          <circle cx="760" cy="120" r="2"/>
-          <circle cx="880" cy="50"  r="2"/>
-          <circle cx="980" cy="140" r="1.5"/>
-          <circle cx="1080" cy="80" r="2"/>
-          <circle cx="80"  cy="240" r="1.5"/>
-          <circle cx="180" cy="300" r="2"/>
-          <circle cx="380" cy="220" r="1.5"/>
-          <circle cx="720" cy="240" r="1.5"/>
-          <circle cx="920" cy="280" r="2"/>
-          <circle cx="1140" cy="200" r="1.5"/>
-        </svg>
+      <div class="u-in"><span class="u-av me"><span data-lang="cn">我</span><span data-lang="en">M</span></span><span><span data-lang="cn">说点什么…</span><span data-lang="en">Say something…</span></span><span class="u-ico"><svg viewBox="0 0 24 24"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg></span></div>
+      <div class="u-mem" id="mem">
+        <div class="u-mh"><strong><span data-lang="cn">记忆管理</span><span data-lang="en">Memory</span></strong><small><span data-lang="cn">AI 会自动从对话中提取并记住重要内容</span><span data-lang="en">She picks up important things from your chats</span></small></div>
+        <div class="u-sub"><span class="on"><span data-lang="cn">用户档案</span><span data-lang="en">Profile</span></span><span><span data-lang="cn">重要事件</span><span data-lang="en">Events</span></span><span><span data-lang="cn">对话摘要</span><span data-lang="en">Summaries</span></span><span><span data-lang="cn">历史对话</span><span data-lang="en">Saved chats</span></span></div>
+        <div class="u-card"><div><em><span data-lang="cn">[基础]</span><span data-lang="en">[Basic]</span></em><span data-lang="cn">名字</span><span data-lang="en">name</span><s><span data-lang="cn">· 小明</span><span data-lang="en">· Alex</span></s><button type="button" aria-label="删除 Delete"><svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg></button></div><label><span><span data-lang="cn">重要度</span><span data-lang="en">Importance</span> <b style="font-weight:400">8</b></span><input type="range" min="1" max="10" value="8" /></label></div>
+        <div class="u-card"><div><em><span data-lang="cn">[喜好]</span><span data-lang="en">[Likes]</span></em><span data-lang="cn">饮料</span><span data-lang="en">drink</span><s><span data-lang="cn">· 冰美式</span><span data-lang="en">· iced coffee</span></s><button type="button" aria-label="删除 Delete"><svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg></button></div><label><span><span data-lang="cn">重要度</span><span data-lang="en">Importance</span> <b style="font-weight:400">5</b></span><input type="range" min="1" max="10" value="5" /></label></div>
+        <div class="u-card"><div><em><span data-lang="cn">[特质]</span><span data-lang="en">[Traits]</span></em><span data-lang="cn">作息</span><span data-lang="en">sleep</span><s><span data-lang="cn">· 总是熬夜</span><span data-lang="en">· always up late</span></s><button type="button" aria-label="删除 Delete"><svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg></button></div><label><span><span data-lang="cn">重要度</span><span data-lang="en">Importance</span> <b style="font-weight:400">3</b></span><input type="range" min="1" max="10" value="3" /></label></div>
+        <p class="u-none" id="none"><span data-lang="cn">还没有用户信息，AI 会自动从对话中提取</span><span data-lang="en">Nothing yet — she'll pick things up as you chat</span></p>
       </div>
-
-      <!-- the warm window from outside -->
-      <div class="outer-window">
-        <div class="inside-lights"></div>
-        <div class="girl-silhouette"></div>
+      <div class="u-pill"><button type="button" data-set-lang="cn">中文</button><button type="button" data-set-lang="en">EN</button></div>
+      <div class="u-tabs">
+        <button type="button" class="on" data-go="0"><svg viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M15.8 9.2a2.5 2.5 0 0 0-3.5 0l-.3.4-.35-.3a2.42 2.42 0 1 0-3.2 3.6l3.6 3.5 3.6-3.5c1.2-1.2 1.1-2.7.2-3.7"/></svg><span data-lang="cn">聊天</span><span data-lang="en">Chat</span></button>
+        <button type="button" data-go="3"><svg viewBox="0 0 24 24"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/></svg><span data-lang="cn">记忆</span><span data-lang="en">Memory</span></button>
+        <span><svg viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg><span data-lang="cn">人设</span><span data-lang="en">Persona</span></span>
       </div>
+      <div class="u-status"><span>20:57</span><b></b><em></em></div>
+    </div>
 
-      <!-- ground at bottom -->
-      <div class="ground"></div>
+    <section class="side" id="side">
+      <p class="over"><span data-lang="cn">你会看到的应用 · 示例对话</span><span data-lang="en">The app as you would see it · sample chat</span></p>
+      <article>
+        <h3><span data-lang="cn">一句一句<br/>地回</span><span data-lang="en">One line <br/>at a time</span></h3>
+        <p><span data-lang="cn">三个点跳几下，来一句；停一停，再来一句。<br class="wide"/>她还没说完你就插话，她会停下来，听新的。</span><span data-lang="en">Three dots, a sentence, a pause, the next one. Write before she has finished and she stops to listen. (So far this works for her Chinese replies.)</span></p>
+      </article>
+      <article>
+        <h3><span data-lang="cn">同一句“在干嘛”，<br/>三种回法</span><span data-lang="en">Same question, <br/>three answers</span></h3>
+        <p><span data-lang="cn">她的情绪看你怎么对她。四个多小时没人理，她先是想你；说了重话，可能会冷战 <span class="nb">6 到 12 条消息，</span>哄她会快一点。冷战结束，她还会委屈一阵。</span><span data-lang="en">Her mood follows how you treat her. Away for more than four hours, and first she misses you. Harsh words can start a cold war of 6 to 12 messages; kindness shortens it. Afterwards she stays a little hurt for a while.</span></p>
+        <div class="moods" id="moods"><span><span data-lang="cn">撒娇</span><span data-lang="en">playful</span></span><span><span data-lang="cn">冷淡</span><span data-lang="en">cold</span></span><span><span data-lang="cn">记仇</span><span data-lang="en">still annoyed</span></span></div>
+      </article>
+      <article>
+        <h3><span data-lang="cn">聊得多了，<br/>才慢慢熟</span><span data-lang="en">It takes a while <br/>to get close</span></h3>
+        <p><span data-lang="cn">名字下面写着你们聊到了哪一步。<br class="wide"/><span class="nb">第 30、100、250 次</span>对话，会各往前走一步。</span><span data-lang="en">Under her name you see how far you have come. The 30th, the 100th and the 250th chat each move things one step on.</span></p>
+      </article>
+      <article>
+        <h3><span data-lang="cn">她记得<br/>你讲过的话</span><span data-lang="en">She remembers <br/>what you said</span></h3>
+        <p><span data-lang="cn">名字、喜好、发生过的事，她会自己记下来，记忆页里都看得见。拖动滑杆改轻重，不想要的就删掉。</span><span data-lang="en">Your name, what you like, things that happened: she writes them down herself, and all of it is on the Memory page. Drag a slider to change how much something matters, or delete it.</span></p>
+        <p class="note"><span data-lang="cn">手机上的滑杆和删除是真的，试试看。</span><span data-lang="en">The sliders and bins on the phone work. Try them.</span></p>
+      </article>
+      <div class="dots4" aria-hidden="true"><i class="now"></i><i></i><i></i><i></i></div>
+    </section>
 
-      <!-- THE BOY · standing outside, back 3/4 view, looking up at window -->
-      <div class="boy-wrap">
-        <svg class="boy" viewBox="0 0 340 480" aria-label="boy looking up at the window">
-          <!-- ground shadow -->
-          <ellipse cx="170" cy="470" rx="100" ry="10" fill="#000" opacity="0.35"/>
+    <section class="words w-night">
+      <h2><span data-lang="cn">从零开始，<br/>慢慢<em>熟起来</em></span><span data-lang="en">Start from zero,<br/>grow <em>closer</em> slowly</span></h2>
+      <p><span data-lang="cn">AIve 想回应的，是现代人的情感需求。<br class="wide"/>她不会一上来就喊“亲爱的”。<br class="wide"/>需要时间，跟现实一样。</span><span data-lang="en">AIve answers an emotional need people have today. She doesn't call you “baby” on day one. It takes time, just like real life.</span></p>
+    </section>
 
-          <!-- pants / lower body silhouette -->
-          <path d="M120 360 L120 470 L160 470 L165 380 L175 380 L180 470 L220 470 L220 360 Z" fill="#2D1B4E"/>
-
-          <!-- hoodie / upper body -->
-          <path d="M100 260 Q105 220 145 215 L195 215 Q235 220 240 260 L250 365 Q250 380 230 380 L110 380 Q90 380 90 365 Z"
-                fill="#4A2E6B"/>
-          <!-- hoodie shading (right side) -->
-          <path d="M170 215 L195 215 Q235 220 240 260 L250 365 Q250 380 230 380 L170 380 Z" fill="#2D1B4E" opacity="0.4"/>
-          <!-- hoodie drawstrings -->
-          <line x1="158" y1="240" x2="158" y2="280" stroke="#7B4F8A" stroke-width="2" stroke-linecap="round"/>
-          <line x1="182" y1="240" x2="182" y2="280" stroke="#7B4F8A" stroke-width="2" stroke-linecap="round"/>
-          <circle cx="158" cy="282" r="3" fill="#7B4F8A"/>
-          <circle cx="182" cy="282" r="3" fill="#7B4F8A"/>
-
-          <!-- hood collar -->
-          <ellipse cx="170" cy="220" rx="48" ry="10" fill="#2D1B4E"/>
-
-          <!-- neck (slight, dark to blend) -->
-          <path d="M155 200 L185 200 L188 222 L152 222 Z" fill="#3D2C4A"/>
-
-          <!-- head — silhouette against warm window glow -->
-          <ellipse cx="170" cy="160" rx="54" ry="62" fill="#3D2C4A"/>
-          <!-- hair (short, dark) covers top of head -->
-          <path d="M120 158 Q122 105 170 100 Q218 105 220 158 Q215 132 195 122 Q170 110 145 122 Q125 132 120 158 Z" fill="#1A1024"/>
-          <!-- a small rim light on the right side of head (window glow) -->
-          <path d="M224 140 Q226 165 220 195 Q224 198 226 195 Q230 165 228 138 Z" fill="#FFB7C5" opacity="0.45"/>
-          <!-- subtle profile peek on right side (3/4 turn) -->
-          <path d="M222 155 Q230 170 228 195 Q224 200 218 198 Q216 175 222 155 Z" fill="#5D4A6B" opacity="0.7"/>
-
-          <!-- arms by side, hands holding something small or just hanging -->
-          <path d="M100 280 Q88 320 95 360 Q100 380 118 380 L130 360 Q120 330 122 290 Z" fill="#4A2E6B"/>
-          <path d="M240 280 Q252 320 245 360 Q240 380 222 380 L210 360 Q220 330 218 290 Z" fill="#4A2E6B"/>
-          <!-- right hand holding a tiny bouquet -->
-          <g transform="translate(220, 358)">
-            <ellipse cx="0" cy="0" rx="12" ry="14" fill="#5E8A6E"/>
-            <circle cx="-4" cy="-8" r="4" fill="#FFB7C5"/>
-            <circle cx="4" cy="-8" r="4" fill="#FFD4DC"/>
-            <circle cx="0" cy="-14" r="4" fill="#E892A7"/>
-          </g>
-
-          <!-- floating heart hint above his head -->
-          <g transform="translate(170, 50)">
-            <path d="M0 6 Q-8 -4 -16 4 Q-20 12 0 26 Q20 12 16 4 Q8 -4 0 6 Z" fill="#FFB7C5" opacity="0.85"/>
-          </g>
-        </svg>
-      </div>
-
-      <!-- overlay: title + 4 lesson cards + scroll-down hint -->
-      <div class="outside-overlay">
-        <div class="out-eyebrow">
-          <span data-lang="cn">现在回头看</span>
-          <span data-lang="en">LOOKING BACK</span>
-        </div>
-
-        <article class="lesson-card l1">
-          <span class="num">01</span>
-          <h3><span data-lang="cn">技术不是瓶颈, 设计才是。</span><span data-lang="en">Tech isn't the bottleneck. Design is.</span></h3>
-          <p><span data-lang="cn">本地 LLM + 三层记忆, 真的能跑出一个有人味的 AI。瓶颈在于愿不愿意接受她"不够友好"。</span><span data-lang="en">Local LLM + three-layer memory ships something human. The bottleneck is whether you accept her being "not always nice."</span></p>
-        </article>
-        <article class="lesson-card l2">
-          <span class="num">02</span>
-          <h3><span data-lang="cn">"不完美"才是产品的灵魂。</span><span data-lang="en">Imperfection is the soul of it.</span></h3>
-          <p><span data-lang="cn">永远友好的 AI 不像人 — 像客服。情绪/冷战/记仇是让"陪伴"可信的最低门槛。</span><span data-lang="en">A perpetually nice AI reads as customer-service. Moods are the minimum threshold for "companionship" to feel real.</span></p>
-        </article>
-        <article class="lesson-card l3">
-          <span class="num">03</span>
-          <h3><span data-lang="cn">开源是 principle, 不是 marketing。</span><span data-lang="en">Open source as principle, not marketing.</span></h3>
-          <p><span data-lang="cn">技术约束比 brand promise 可靠。我宁愿放弃商业模式, 也不愿对自己说谎。</span><span data-lang="en">An architectural constraint outranks a brand promise. I'd rather drop a revenue model than lie to myself.</span></p>
-        </article>
-        <article class="lesson-card l4">
-          <span class="num">04</span>
-          <h3><span data-lang="cn">这不是为了做 AI 女友。</span><span data-lang="en">It wasn't about an AI girlfriend.</span></h3>
-          <p><span data-lang="cn">是用"陪伴"这个最日常的关系, 反过来探测"人"是怎么被感知的。</span><span data-lang="en">It used companionship — the most everyday relationship — to probe how we perceive personhood at all.</span></p>
-        </article>
-
-        <p class="next-hint">
-          <span data-lang="cn">继续往下 · 看她活在哪里</span>
-          <span data-lang="en">scroll on · see where she lives</span>
-          <span class="arr">↓</span>
-        </p>
-      </div>
-    </div><!-- /.scene-outside -->
-
-  </div><!-- /.scene-stage -->
-</div><!-- /.scroll-track -->
-
-
-<!-- ===================== below-stage flow ===================== -->
-<section class="steps-section reveal">
-  <p class="ev">
-    <span data-lang="cn">下一步 · 还没动手, 但想了很久</span>
-    <span data-lang="en">NEXT · not built yet, but planned</span>
-  </p>
-  <h2>
-    <span data-lang="cn">下一步<em>想做的</em></span>
-    <span data-lang="en"><em>What's</em> next</span>
-  </h2>
-  <div class="next-steps">
-    <ul>
-      <li><span data-lang="cn">记忆从 ChromaDB 换成 graph DB — 关系是网状的, 不是平的。</span><span data-lang="en">Move memory from ChromaDB to a graph DB — relationships are networked, not flat.</span></li>
-      <li><span data-lang="cn">情绪学习曲线 — 她冷淡之后怎么和好, 应该有节奏。</span><span data-lang="en">Emotion learning curve — the return from cold to warm needs rhythm.</span></li>
-      <li><span data-lang="cn">心情时间线 UI — 用户能看见她最近一周的情绪走势。</span><span data-lang="en">Mood timeline UI — let the user see her past week.</span></li>
-      <li><span data-lang="cn">真正的 user study — 5 个陌生人用 30 天。</span><span data-lang="en">A real user study — five strangers for 30 days.</span></li>
-    </ul>
+    <p class="hint on"><span data-lang="cn">往下滑，靠近她</span><span data-lang="en">Scroll to come closer</span><i>↓</i></p>
   </div>
-</section>
-
-<section class="cta-block reveal">
-  <p class="cta-eyebrow">— <span data-lang="cn">如果你想自己看</span><span data-lang="en">if you'd rather see for yourself</span></p>
-  <h2><span data-lang="cn">她跑在 dr-16.github.io</span><span data-lang="en">She lives at dr-16.github.io</span></h2>
-  <div class="cta-twin">
-    <a class="cta-primary" href="https://dr-16.github.io/ai-girlfriend/" target="_blank" rel="noopener">
-      <span data-lang="cn">看 live 版本</span>
-      <span data-lang="en">See it live</span>
-      <span>→</span>
-    </a>
-    <a class="cta-secondary" href="https://github.com/DR-16/ai-girlfriend" target="_blank" rel="noopener">
-      <span data-lang="cn">在 GitHub 看代码</span>
-      <span data-lang="en">Read the source</span>
-    </a>
-  </div>
-  <p class="cta-meta">danielrong16@gmail.com · WeChat yj0919jy</p>
-</section>
-
-<footer class="proj-foot">
-  <p>AIve · a Yao Design Lab project</p>
-  <p>© 2026 Daniel Rong · <a href="../"><span data-lang="cn">返回实验室</span><span data-lang="en">back to lab</span></a></p>
-</footer>
-
-<a class="cta-float" href="https://dr-16.github.io/ai-girlfriend/" target="_blank" rel="noopener">
-  <span data-lang="cn">看 live 版本</span>
-  <span data-lang="en">See it live</span>
-  <span class="arrow">→</span>
-</a>
-
-<div class="lang-switch" id="langSwitch" aria-label="Language switch">
-  <button type="button" data-set-lang="en">EN</button>
-  <span class="lang-divider">/</span>
-  <button type="button" data-set-lang="cn" class="active">中文</button>
 </div>
 
+<section class="end" id="end">
+  <div class="end-in" id="way">
+    <h2><span data-lang="cn">她只跑在<br/>你自己的电脑上</span><span data-lang="en">She only runs on<br/>your own computer</span></h2>
+    <p><span data-lang="cn">模型在你的电脑上跑，聊天内容不离开你的电脑。<br class="wide"/>删掉一个文件夹，她就全忘了。</span><span data-lang="en">The model runs on your machine, and what you two say stays there. Delete one folder and she forgets everything.</span></p>
+    <p class="need"><span data-lang="cn">需要一台 Mac 或 Linux 电脑，内存至少 8&nbsp;GB，会用终端。</span><span data-lang="en">You need a Mac or Linux computer with at least 8&nbsp;GB of memory, and to be comfortable in a terminal.</span></p>
+    <div class="go">
+      <a class="one" href="https://dr-16.github.io/ai-girlfriend/" target="_blank" rel="noopener"><span data-lang="cn">看介绍和安装方法</span><span data-lang="en">About AIve, and how to install it</span><span>→</span></a>
+      <a class="two" href="https://github.com/DR-16/ai-girlfriend" target="_blank" rel="noopener"><span data-lang="cn">在 GitHub 看代码</span><span data-lang="en">Read the source</span></a>
+    </div>
+  </div>
+
+  <a class="lab-next" href="gesture-core.html"><small><span data-lang="cn">下一件作品</span><span data-lang="en">Next in the lab</span></small><b>Gesture Core</b></a>
+
+  <footer class="foot">
+    <p>danielrong16@gmail.com · WeChat yj0919jy</p>
+    <p>AIve · a Yao Design Lab project</p>
+    <p>© 2026 Daniel Rong · <a href="../#work"><span data-lang="cn">返回实验室</span><span data-lang="en">back to lab</span></a></p>
+  </footer>
+</section>
+</main>
+
+<a class="lab-enter" href="https://dr-16.github.io/ai-girlfriend/" target="_blank" rel="noopener">
+  <span data-lang="cn">介绍和安装方法</span><span data-lang="en">About and install</span><span class="arr">→</span>
+</a>
+
+<div class="lab-lang" aria-label="Language">
+  <button type="button" data-set-lang="en">EN</button><button type="button" data-set-lang="cn">中文</button>
+</div>
+
+<script src="../assets/lab/page.js?v=dbaaba54" onerror="document.body.classList.remove('scene-on')"></script>
 <script>
-  /* language toggle */
-  (function () {
-    const LANG_KEY = 'ydl-lang';
-    function setLang(lang) {
-      if (lang !== 'en' && lang !== 'cn') lang = 'cn';
-      document.body.classList.remove('lang-en', 'lang-cn');
-      document.body.classList.add('lang-' + lang);
-      document.documentElement.lang = (lang === 'cn') ? 'zh-CN' : 'en';
-      document.querySelectorAll('.lang-switch button[data-set-lang]').forEach((b) => {
-        b.classList.toggle('active', b.dataset.setLang === lang);
-      });
-      try { localStorage.setItem(LANG_KEY, lang); } catch {}
+(function () {
+  Lab.lang();
+  var root = document.documentElement, $ = function (id) { return document.getElementById(id); }, all = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
+  var track = $('track'), ui = $('ui'), side = $('side'), clamp = Lab.clamp;
+  var title = document.querySelector('.w-title'), who = document.querySelector('.w-who'), night = document.querySelector('.w-night'), hint = document.querySelector('.hint');
+  var thoughts = all('.thought'), arts = all('article', side), dots = all('.dots4 i'), pages = all('.u-page', ui), moods = all('#moods > span'), answers = all('[data-mood]', ui), wait = ui.querySelector('.wait'), badge = $('badge'), count = $('count'), mem = $('mem'), tabs = all('.u-tabs button', ui);
+
+  /* one timeline for words, camera and phone (shares of the pinned part of the page) */
+  var M = { lan: [0.0872, 0.4360], lean: [0.4360, 0.5233], phone: [0.5233, 0.7558], out: [0.7558, 0.9244] };
+  var UW = 320, UH = 694, shown = -1, moodNow = '', hushed = '';
+
+  /* the chat behaves like the real thing: the newest line stays in sight, also in a low window */
+  function lift() {
+    var list = pages[0].parentNode, end = all('.m.in', pages[0]).pop(), box = list.getBoundingClientRect(), z = box.height / list.offsetHeight || 1, floor = innerWidth / innerHeight < 1.05 ? side.getBoundingClientRect().top + 22 : innerHeight, room = Math.min(list.offsetHeight, (floor - box.top) / z);
+    pages[0].style.setProperty('--lift', (scene.on ? Math.min(0, Math.round(room - 14 - end.offsetTop - end.offsetHeight)) : 0) + 'px');
+  }
+
+  /* ---------- the phone: p = 0…4, four screens, each stays a while ---------- */
+  function play(p) {
+    var s = Math.max(0, Math.min(3, Math.floor(p))), q = p - s, i;
+    pages.forEach(function (el, k) { el.classList.toggle('above', k < s); el.classList.toggle('below', k > s); });
+    all('[data-at]', pages[Math.min(s, 2)]).forEach(function (el) { el.classList.toggle('in', q >= +el.dataset.at); });
+    if (s === 0) {                                                    // the three dots sit where the next line will appear
+      var on = wait.dataset.dots.split(' ').some(function (r) { var a = r.split('-'); return q >= +a[0] && q < +a[1]; });
+      var msgs = all('[data-at]', pages[0]), last = null; msgs.forEach(function (el) { if (q >= +el.dataset.at) last = el; });
+      if (on && last && last.nextElementSibling !== wait) last.after(wait);
+      wait.classList.toggle('in', on); wait.style.display = on ? '' : 'none';
+      lift();
     }
-    document.querySelectorAll('.lang-switch button[data-set-lang]').forEach((b) => {
-      b.addEventListener('click', () => setLang(b.dataset.setLang));
-    });
-    try { const s = localStorage.getItem(LANG_KEY); if (s) setLang(s); } catch {}
-  })();
+    var m = s === 1 ? (q < 0.36 ? 0 : q < 0.68 ? 1 : 2) : -1;
+    answers.forEach(function (el, k) { el.classList.toggle('in', s === 1 ? k === m : k === 0); if (k) el.style.top = answers[0].offsetTop + 'px'; });
+    moods.forEach(function (el, k) { el.classList.toggle('now', k === m); });
+    var n = s === 0 ? 12 : s === 1 ? 21 : q >= 0.40 || s === 3 ? 30 : 29; count.textContent = n; badge.classList.toggle('two', n >= 30);
+    badge.children[0].textContent = n >= 30 ? '熟悉' : '相识'; badge.children[1].textContent = n >= 30 ? 'Familiar' : 'Acquaintance';
+    mem.classList.toggle('on', s === 3); tabs.forEach(function (b, k) { b.classList.toggle('on', k === (s === 3 ? 1 : 0)); });
+    return ['play', 'cold', 'hurt'][m] || 'calm';
+  }
 
-  /* reveal for below-stage */
-  (function () {
-    const targets = document.querySelectorAll('.reveal');
-    if (!('IntersectionObserver' in window)) { targets.forEach(el => el.classList.add('is-in')); return; }
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
-    targets.forEach(el => io.observe(el));
-  })();
-
-  /* ---------- scroll-driven scene ---------- */
-  (function () {
-    /* phases:
-       0.00–0.05  WIDE
-       0.05–0.22  BUBBLES (5 bubbles, ~3.4% per bubble)
-       0.22–0.36  PUSH-IN
-       0.36–0.62  INSIDE (6 pages, ~4.3% per page)
-       0.62–0.74  PULL-OUT
-       0.74–1.00  OUTSIDE (boy + lessons) */
-    const track    = document.getElementById('scrollTrack');
-    const camera   = document.getElementById('camera');
-    const inside   = document.getElementById('sceneInside');
-    const outside  = document.getElementById('sceneOutside');
-    const thoughts = document.querySelectorAll('.thought');
-    const pages    = document.querySelectorAll('.phone-page');
-    const progress = document.getElementById('phoneProgress');
-    const dots     = progress.querySelectorAll('.pd');
-    const phoneFlip= document.getElementById('phoneFlip');
-    if (!track || !camera) return;
-
-    const PUSH_SCALE = 3.0;       /* less aggressive zoom — was 3.4 */
-    const PUSH_DY    = -224;      /* lifts phone from lap (78%) to viewport center */
-
-    let lastIdx = -1;
-    let lastOutsideShown = false;
-
-    function smoothstep(a, b, x) {
-      const k = Math.max(0, Math.min(1, (x - a) / (b - a)));
-      return k * k * (3 - 2 * k);
-    }
-
-    function onScroll() {
-      const rect = track.getBoundingClientRect();
-      const total = rect.height - window.innerHeight;
-      const t = Math.max(0, Math.min(1, -rect.top / total));
-
-      /* THOUGHT BUBBLES · one by one between 0.05 and 0.22 */
-      const bubbleStart = 0.05, bubbleEnd = 0.22;
-      const perBubble = (bubbleEnd - bubbleStart) / thoughts.length;
-      thoughts.forEach((th, i) => {
-        const myStart = bubbleStart + i * perBubble;
-        // fade in when scroll reaches myStart; stay in until we hit PUSH-IN
-        const visible = t >= myStart && t < 0.36;
-        th.classList.toggle('is-in', visible);
-        // also fade out smoothly as we approach push-in
-        const fadeOut = smoothstep(0.30, 0.36, t);
-        th.style.opacity = visible ? (1 - fadeOut) : '';
-      });
-
-      /* CAMERA push-in / pull-out */
-      let scale = 1, dy = 0;
-      if (t < 0.22) {
-        scale = 1;
-      } else if (t < 0.36) {
-        const p = smoothstep(0.22, 0.36, t);
-        scale = 1 + (PUSH_SCALE - 1) * p;
-        dy = PUSH_DY * p;
-      } else if (t < 0.62) {
-        scale = PUSH_SCALE; dy = PUSH_DY;
-      } else if (t < 0.74) {
-        const p = smoothstep(0.62, 0.74, t);
-        scale = PUSH_SCALE - (PUSH_SCALE - 1) * p;
-        dy = PUSH_DY * (1 - p);
-      } else {
-        scale = 1; dy = 0;
+  /* the display in the 3D picture shows the same thing: read the layout, paint it on a canvas */
+  function paint(g, W, H) {
+    var lying = ui.style.transform; ui.style.transform = 'none'; var box = ui.getBoundingClientRect(), k = W / box.width; if (!box.width || Math.abs(box.height * k - H) > 6) { ui.style.transform = lying; return; }      // measured as if it lay flat, whatever it is doing just now
+    g.save(); g.fillStyle = '#0d0710'; g.fillRect(0, 0, W, H); g.textBaseline = 'alphabetic';
+    var walk = function (el) {
+      var c = getComputedStyle(el); if (c.display === 'none' || (el !== ui && +c.opacity < 0.05)) return;
+      var r = el.getBoundingClientRect(), x = (r.left - box.left) * k, y = (r.top - box.top) * k, w = r.width * k, h = r.height * k, i;
+      if (el !== ui && w > 0 && h > 0) {
+        var rad = Math.min(parseFloat(c.borderTopLeftRadius) * (/%/.test(c.borderTopLeftRadius) ? r.width / 100 : 1) * k || 0, w / 2, h / 2), cols = c.backgroundImage.indexOf('linear') === 0 ? c.backgroundImage.match(/rgba?\([^)]+\)/g) : null, fill = c.backgroundColor;
+        if (c.backgroundImage.indexOf('radial') === 0) { if (fill !== 'rgba(0, 0, 0, 0)') { g.fillStyle = fill; g.fillRect(x, y, w, h); } var bi = c.backgroundImage, m = /at ([\d.]+)px ([\d.]+)px/.exec(bi), far = /([\d.]+)px\)$/.exec(bi), gx = m ? x + m[1] * k : x + w / 2, gy = m ? y + m[2] * k : y + h / 2, rg = g.createRadialGradient(gx, gy, 0, gx, gy, m && far ? far[1] * k : w * 0.35); rg.addColorStop(0, bi.match(/rgba?\([^)]+\)/g)[0]); rg.addColorStop(1, 'rgba(0,0,0,0)'); fill = rg; }
+        if (cols && el.tagName !== 'INPUT') { var lg = g.createLinearGradient(x, y, x + w, y + h); cols.forEach(function (q, n) { lg.addColorStop(n / (cols.length - 1), q); }); fill = lg; }
+        if (fill !== 'rgba(0, 0, 0, 0)') { g.fillStyle = fill; g.beginPath(); g.roundRect(x, y, w, h, rad); g.fill(); }
+        if (parseFloat(c.borderTopWidth) && c.borderTopColor !== 'rgba(0, 0, 0, 0)' && el.tagName !== 'INPUT') { g.strokeStyle = c.borderTopColor; g.lineWidth = 1; if (parseFloat(c.borderLeftWidth)) { g.beginPath(); g.roundRect(x + 0.5, y + 0.5, w - 1, h - 1, rad); g.stroke(); } else g.fillRect(x, y, w, 1); }
+        if (el.tagName === 'INPUT') { var v = (el.value - el.min) / (el.max - el.min), my = y + h / 2; g.fillStyle = 'rgba(255,255,255,.85)'; g.fillRect(x, my - 2, w, 4); g.fillStyle = '#ec4899'; g.fillRect(x, my - 2, w * v, 4); g.beginPath(); g.arc(x + 8 + (w - 16) * v, my, 8, 0, 7); g.fill(); return; }
+        if (el.tagName === 'svg') { g.save(); g.translate(x, y); g.scale(w / 24, h / 24); g.strokeStyle = c.color; g.lineWidth = 2; g.lineCap = g.lineJoin = 'round'; for (i = 0; i < el.children.length; i++) g.stroke(new Path2D(el.children[i].getAttribute('d'))); g.restore(); return; }
       }
-      camera.style.transform = `translate(0, ${dy}px) scale(${scale})`;
-
-      /* PHONE FLIP · flips to "front" (screen visible) once push-in begins,
-         flips back to "back" (camera visible) as we pull out at the end */
-      const shouldFlip = t >= 0.26 && t < 0.70;
-      if (phoneFlip) phoneFlip.classList.toggle('flipped', shouldFlip);
-
-      /* INSIDE phase · cycle phone pages */
-      if (t >= 0.36 && t <= 0.62) {
-        progress.classList.add('show');
-        const inT = (t - 0.36) / (0.62 - 0.36);
-        const idx = Math.min(pages.length - 1, Math.floor(inT * pages.length));
-        if (idx !== lastIdx) {
-          pages.forEach((p, i) => p.classList.toggle('active', i === idx));
-          dots.forEach((d, i) => d.classList.toggle('active', i === idx));
-          lastIdx = idx;
-        }
-      } else {
-        progress.classList.remove('show');
+      for (i = 0; i < el.childNodes.length; i++) {
+        var n = el.childNodes[i]; if (n.nodeType === 1) { walk(n); continue; } if (n.nodeType !== 3 || !n.data.trim()) continue;
+        g.font = c.fontWeight + ' ' + parseFloat(c.fontSize) * k + 'px ' + c.fontFamily; g.fillStyle = c.color; var line = '', top = null, at = null, rg2 = document.createRange(), put = function () { if (line) { var mt = g.measureText('国g'), a = mt.fontBoundingBoxAscent || 12, d = mt.fontBoundingBoxDescent || 4; g.fillText(line, (at.left - box.left) * k, (at.top - box.top) * k + (at.height * k - a - d) / 2 + a); } };
+        for (var j = 0; j < n.data.length; j++) { rg2.setStart(n, j); rg2.setEnd(n, j + 1); var q2 = rg2.getClientRects()[0]; if (!q2) continue; if (top === null || Math.abs(q2.top - top) > 4) { put(); line = ''; top = q2.top; at = q2; } line += n.data[j]; } put();
       }
+    };
+    walk(ui); g.restore(); ui.style.transform = lying;
+  }
 
-      /* OUTSIDE phase · cross-fade scenes from 0.70 onward */
-      const outOp  = smoothstep(0.70, 0.82, t);   // outside fades in
-      const inOp   = 1 - smoothstep(0.66, 0.78, t); // inside fades out
-      inside.style.opacity  = inOp;
-      outside.style.opacity = outOp;
-      const showOutside = outOp > 0.1;
-      if (showOutside !== lastOutsideShown) {
-        outside.classList.toggle('show', showOutside);
-        lastOutsideShown = showOutside;
-      }
-      // disable pointer events on the fading scene
-      inside.style.pointerEvents  = inOp  > 0.4 ? 'auto' : 'none';
-      outside.style.pointerEvents = outOp > 0.4 ? 'auto' : 'none';
-    }
+  /* lay the interface exactly over the four corners the scene reports */
+  function pin(c, w, h) {
+    var x0 = c[0][0], y0 = c[0][1], x1 = c[1][0], y1 = c[1][1], x2 = c[2][0], y2 = c[2][1], x3 = c[3][0], y3 = c[3][1], dx1 = x1 - x2, dy1 = y1 - y2, dx2 = x3 - x2, dy2 = y3 - y2, sx = x0 - x1 + x2 - x3, sy = y0 - y1 + y2 - y3, D = dx1 * dy2 - dx2 * dy1, g = (sx * dy2 - dx2 * sy) / D, i = (dx1 * sy - sx * dy1) / D;
+    var a = x1 - x0 + g * x1, b = x3 - x0 + i * x3, d = y1 - y0 + g * y1, e = y3 - y0 + i * y3;
+    return 'matrix3d(' + [a / w, d / w, 0, g / w, b / h, e / h, 0, i / h, 0, 0, 1, 0, x0, y0, 0, 1].map(function (v) { return Math.abs(v) < 1e-9 ? 0 : +v.toFixed(9); }).join(',') + ')';
+  }
+  var live = false, resting = false;
+  function onPhone(o) {
+    if (resting && !(o && o.rest) && scene.controller) { resting = false; scene.controller.repaint(); }                 // before the interface lifts off the display: paint what it showed last, or an older screen would flash up
+    if (!o || o.k < 0.01) { if (live) { live = false; ui.classList.remove('live', 'touch'); ui.style.opacity = ''; ui.style.transform = ''; } return; }
+    var c = o.c, w = Math.hypot(c[1][0] - c[0][0], c[1][1] - c[0][1]);
+    if (o.rest || !ui.dataset.w) { var rw = Math.round(o.rest ? w : w); if (ui.dataset.w !== String(rw)) { ui.dataset.w = rw; ui.style.setProperty('--u', (rw / UW).toFixed(5) + 'px'); answers.forEach(function (el, k) { if (k) el.style.top = answers[0].offsetTop + 'px'; }); } }
+    var W = +ui.dataset.w, H = W / UW * UH; live = true; ui.classList.add('live'); ui.classList.toggle('touch', o.k > 0.9); ui.style.opacity = o.k;
+    ui.style.transform = o.rest ? 'translate(' + Math.round(c[0][0]) + 'px,' + Math.round(c[0][1]) + 'px)' : pin(c, W, H);
+    if (o.rest && !resting) { resting = true; lift(); }
+  }
+  var lines = document.querySelector('.thought.lines'), said = -1;
+  function onLantern(o) {
+    thoughts.forEach(function (el, i) { var on = o && o.i === i; el.style.visibility = on ? 'visible' : 'hidden'; if (!on) return; el.style.opacity = o.k; el.style.fontSize = Math.max(17, Math.min(40, o.r * 0.128)).toFixed(1) + 'px'; el.style.transform = 'translate(' + o.x.toFixed(1) + 'px,' + o.y.toFixed(1) + 'px)'; });
+    if (!o || o.i !== 2) return; var n = o.c < 0.28 ? 0 : o.c < 0.36 ? 1 : o.c < 0.56 ? 2 : 3; if (n === said) return; said = n;                   // v2.2: the first line, three dots, the second line
+    all('.l', lines).forEach(function (el, i) { el.classList.toggle('off', i % 2 ? n < 3 : n < 1); }); lines.querySelector('.wait3').classList.toggle('on', n === 2 || n === 0);
+  }
 
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    onScroll();
-  })();
+  var scene = Lab.scene({
+    canvas: $('evening'), wait: 12000,
+    load: function (o) { return import('../assets/aive/scene.js').then(function (m) { return m.createEvening($('evening'), { phone: o.phone, still: o.still, marks: M, paint: paint, onPhone: onPhone, onLantern: onLantern, assets: '../assets/aive/' }); }); },
+    onReady: function (c) { UH = c.size.UH; ui.style.setProperty('--uh', UH); c.repaint(); update(); },
+    onFail: function () { document.documentElement.classList.remove('gl', 'fresh', 'wait'); resting = false; onPhone(null); thoughts.forEach(function (el) { el.removeAttribute('style'); }); all('.l', lines).forEach(function (el) { el.classList.remove('off'); }); lines.querySelector('.wait3').classList.remove('on'); all('.m', ui).forEach(function (m) { m.classList.add('in'); }); ui.classList.add('touch'); update(); }
+  });
+
+  var when = Lab.place(scene, function () { return Lab.through(track); }, track);                                  // turning the phone keeps you at the same moment
+  var goEnd = document.querySelector('.go'), endOfWords = function () { return (goEnd.getBoundingClientRect().bottom - $('way').getBoundingClientRect().top) / innerHeight + 0.08; };      // so the laptop can stand right below them
+  function update() {
+    var t = when(), way = $('way'), e = Lab.after(track, way), wt = way.getBoundingClientRect().top / innerHeight, upright = innerWidth / innerHeight < 1.05, on = scene.on, p = (t - M.phone[0]) / (M.phone[1] - M.phone[0]) * 4, c = scene.controller; root.classList.toggle('late', t > M.lean[0]);
+    var arrived = wt < (upright ? 0.04 : 0.42); way.classList.toggle('on', arrived); document.body.classList.toggle('at-way', on ? arrived : goEnd.getBoundingClientRect().top < innerHeight); scene.set(t, e); if (!on) return;
+    title.classList.toggle('on', t < 0.031); hint.classList.toggle('on', t < 0.0095);
+    who.classList.toggle('on', t > 0.039 && t < 0.083); night.classList.toggle('on', t > M.out[1] - 0.012 && e < 0.06);
+    var inside = p > -0.12 && p < 4.08, s = Math.max(0, Math.min(3, Math.floor(p))); side.classList.toggle('on', inside);
+    arts.forEach(function (a, i) { a.classList.toggle('on', inside && i === s); a.classList.toggle('gone', i < s); }); dots.forEach(function (d, i) { d.classList.toggle('now', i === s); });
+    var mood = play(Math.max(0, Math.min(3.999, p))); side.dataset.mood = mood;
+    if (c) { var box = [night.offsetLeft - 18, night.offsetTop - 10, night.offsetLeft + night.offsetWidth + 6, night.offsetTop + night.offsetHeight + 12], key = box.join(); if (key !== hushed) { hushed = key; c.hush(box); }                 // no stars behind these words
+      c.tail(Math.max(0, -wt), endOfWords()); if (mood !== moodNow) { moodNow = mood; c.mood(mood); } var tag = p < 0 ? 0 : p > 4 ? 3 : -1; if (tag >= 0 && tag !== shown) { shown = tag; setTimeout(function () { c.repaint(); }, 780); } else if (tag < 0) shown = -1; }
+  }
+  var settled = function () { root.classList.remove('wait'); requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.remove('fresh'); }); }); };
+  Lab.onScroll(update); if (document.readyState === 'complete') settled(); else addEventListener('load', settled);
+
+  if (matchMedia('(hover: hover)').matches) addEventListener('pointermove', function (ev) { var c = scene.controller; if (c && ev.pointerType === 'mouse') c.lean(ev.clientX / innerWidth * 2 - 1, 1 - ev.clientY / innerHeight * 2); }, { passive: true });
+
+  /* on the phone: sliders and bins really work, 聊天 and 记忆 lead to their part of the page */
+  all('.u-card', ui).forEach(function (card) {
+    var r = card.querySelector('input'), b = card.querySelector('b'), f = function () { b.textContent = r.value; r.style.setProperty('--p', (r.value - r.min) / (r.max - r.min) * 100 + '%'); }; f(); r.addEventListener('input', f);
+    card.querySelector('button').addEventListener('click', function () { card.classList.add('gone'); $('none').style.display = all('.u-card:not(.gone)', ui).length ? '' : 'block'; });
+  });
+  tabs.forEach(function (b) { b.addEventListener('click', function () { if (!scene.on) { mem.classList.toggle('on', b.dataset.go === '3'); tabs.forEach(function (x) { x.classList.toggle('on', x === b); }); return; } var k = +b.dataset.go, y = track.offsetTop + (track.offsetHeight - innerHeight) * (M.phone[0] + (k + 0.3) / 4 * (M.phone[1] - M.phone[0])); scrollTo({ top: y, behavior: 'smooth' }); }); });
+})();
 </script>
 
 </body>

@@ -1,0 +1,185 @@
+/* Yao Design Lab · home. The frame (top bar, language, page-to-page transitions) is in assets/lab/lab.css. */
+
+:root {
+  --ink: #f4efe6; --dim: rgba(244, 239, 230, 0.74); --night: #050308; --gold: #f0b43c;
+  --violet: #d06bff; --yellow: #ffc24a; --blue: #7ea6ff; --red: #ff7a5c;             /* the four burns, light enough to read */
+  --lab-accent: var(--gold); --lab-shade: rgba(5, 3, 8, 0.86);
+  --tall: "Big Shoulders Display", "Oswald", "PingFang SC", sans-serif;
+  --serif: "Instrument Serif", "Noto Serif SC", "Songti SC", serif;
+  --text: "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--night); }
+body { background: var(--night); color: var(--ink); font-family: var(--text); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+a { color: inherit; } ul, ol { list-style: none; } button { font: inherit; }
+main { position: relative; z-index: 2; }
+.lang-cn { --serif: "Noto Serif SC", "Songti SC", "Instrument Serif", serif; }
+
+.lab-nav::before { transition: opacity 0.4s; } .at-top .lab-nav::before { opacity: 0; }      /* the poster needs no shade under the top bar; it would swallow the top of the L */
+.lab-nav nav { display: flex; gap: 6px; pointer-events: auto; }
+.lab-nav nav a { padding: 8px 12px; font-size: 15px; text-decoration: none; color: var(--dim); transition: color 0.2s; }
+.lab-nav nav a:hover, .lab-nav nav a.on { color: var(--ink); }
+
+/* ------------------------------------------------------------ the poster */
+.poster { height: 190vh; }
+.poster .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.poster .stage { touch-action: pan-y pinch-zoom; }
+.poster h1 { font-weight: 300; }
+.poster h1, .slogan { transition: filter 1.5s 0.25s ease; } .scene-on:not(.scene-lit) .poster h1, .scene-on:not(.scene-lit) .slogan { filter: brightness(0.38); transition: none; }      /* the name lights up with the fire */
+.poster h1 span, .poster h1 em { position: absolute; display: block; line-height: 0.8; will-change: transform, opacity; }
+/* the arrangement of the name is Daniel's own (June 2026, by hand, on a 1512 × 859 screen); it is kept to the hundredth */
+.fonts-wait .poster h1, .fonts-wait .slogan { opacity: 0; }
+/* on screens wider than his the letters stop growing with the width, so the name never sinks into the rings */
+.poster { --y: min(7.5vw, 13.2vh); --d: min(8.3vw, 14.6vh); }
+.w-yao { left: calc(34.865vw - 0.8073 * var(--y)); top: 21.28vh; font-family: var(--tall); font-size: var(--y); letter-spacing: 0.24em; line-height: 0.85 !important; }
+.w-design { left: calc(34.1vw - 1.336 * var(--d)); top: 34.81vh; font-family: "Instrument Serif", serif; font-style: italic; font-weight: 400; font-size: var(--d); letter-spacing: -0.005em; line-height: 0.85 !important; color: var(--gold); text-shadow: 0 0 5px rgba(5, 3, 8, 0.55), 0 0 22px rgba(5, 3, 8, 0.8), 0 0 44px rgba(5, 3, 8, 0.6); }
+.w-lab { left: 80.35vw; top: 10.67vh; font-family: var(--tall); font-size: min(15.7vw, 27.6vh); text-align: center; }
+.w-lab i { display: block; font-style: normal; line-height: 1; }
+.slogan { position: absolute; left: min(64.51vw, calc(80.35vw - 10em)); top: calc(51.52vh + 1vh); font-family: "Instrument Serif", "Noto Serif SC", "Songti SC", serif; font-style: italic; font-size: clamp(18px, 1.4vw, 24px); line-height: 1.5; letter-spacing: 0.10em; text-shadow: 0 0 3px rgba(5, 3, 8, 0.95), 0 0 9px rgba(5, 3, 8, 0.9), 0 0 20px rgba(5, 3, 8, 0.75); }      /* the shadows only show where a beam of colour passes behind the words */
+.lang-cn .slogan { font-style: normal; font-size: clamp(17px, 1.35vw, 24px); letter-spacing: 0.16em; line-height: 1.7; }
+.whose { position: absolute; left: 32px; bottom: 34px; color: var(--dim); font-size: 15px; line-height: 1.6; }
+.whose b { display: block; font-weight: 400; color: var(--ink); } .whose i { font-style: normal; } .whose .tight { display: none; }
+
+.entering .poster h1, .entering .slogan, .entering .whose { opacity: 0 !important; transition: opacity 0.3s; }
+/* -------------------------------------------- four burns … one flame */
+.burns { height: 430vh; margin-top: -100vh; }                       /* each part takes over the moment the one before lets go */
+.burns .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.burns h2 {
+  position: absolute; left: 55vw; right: 3vw; top: 50%; font-family: var(--serif); font-weight: 400; line-height: 0.98;
+  font-size: min(9.8vw, 21vh); letter-spacing: -0.015em; opacity: 0; transform: translateY(-34%); transition: opacity 0.55s, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.lang-en .burns h2 { font-style: italic; }
+.lang-cn .burns h2 { font-size: min(9vw, 19vh); letter-spacing: 0.02em; }
+.burns h2.on { opacity: 1; transform: translateY(-50%); }
+.burns h2.past { transform: translateY(-66%); }
+.burns h2 small { display: block; margin-top: 0.9em; font-family: var(--text); font-style: normal; font-size: 18px; line-height: 1.6; letter-spacing: 0; color: var(--dim); max-width: 25em; }
+.names b { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 9px; font-family: var(--text); font-weight: 500; font-size: 19px; opacity: 0; white-space: nowrap; will-change: transform; }
+.names b span { color: var(--ink); text-shadow: 0 1px 2px #000, 0 0 12px #000, 0 0 26px #000; }
+.names b::before { content: ""; width: 9px; height: 14px; border-radius: 50% 50% 50% 50% / 68% 68% 34% 34%; background: currentColor; box-shadow: 0 0 14px currentColor; }
+
+/* ------------------------------------------------------------- the works */
+.works { height: 1010vh; margin-top: -100vh; }
+.works .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.work {
+  position: absolute; left: 60vw; right: 5vw; top: 50%; transform: translateY(-46%); opacity: 0; visibility: hidden;
+  transition: opacity 0.4s, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s 0.4s;
+}
+.work.on { opacity: 1; visibility: visible; transform: translateY(-50%); transition-delay: 0s; }
+.work .cover { display: block; width: clamp(84px, 13vh, 124px); margin-bottom: 26px; }
+.work .cover img { display: block; width: 100%; height: auto; aspect-ratio: 1; outline: 1px solid rgba(244, 239, 230, 0.14); outline-offset: -1px; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55); transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.work .cover:hover img { transform: translateY(-4px); }
+.work .el { display: inline-flex; align-items: center; gap: 10px; font-size: 16px; }
+.work .el::before { content: ""; width: 9px; height: 14px; border-radius: 50% 50% 50% 50% / 68% 68% 34% 34%; background: currentColor; box-shadow: 0 0 14px currentColor; }
+.economy { color: var(--yellow); } .emotion { color: var(--violet); } .welfare { color: var(--blue); } .creative { color: var(--red); }
+.work h3 { margin: 14px 0 0; color: var(--ink); font-family: "Instrument Serif", "Noto Serif SC", "Songti SC", serif; font-weight: 400; font-size: clamp(44px, 6.1vw, 96px); line-height: 1; letter-spacing: -0.015em; }
+.work h3 a { text-decoration: none; }
+.work p { margin-top: 20px; max-width: 25em; font-size: clamp(17px, 1.3vw, 20px); color: var(--ink); }
+.work p.el { margin-top: 0; font-size: 16px; color: inherit; }
+.go { display: inline-flex; align-items: center; gap: 12px; margin-top: 28px; padding: 13px 24px; border: 1px solid currentColor; border-radius: 999px; font-size: 16px; line-height: 1.2; text-decoration: none; color: inherit; transition: background 0.25s; }
+.go span { color: var(--ink); } .go::after { content: "→"; transition: transform 0.25s; }
+.go:hover { background: rgba(255, 255, 255, 0.10); } .go:hover::after { transform: translateX(5px); }
+.index { position: absolute; left: 50%; bottom: 32px; transform: translateX(-50%); display: flex; gap: 4px; }
+.index a { padding: 8px 11px; font-size: 14px; white-space: nowrap; text-decoration: none; color: var(--dim); border-bottom: 1px solid transparent; transition: color 0.25s, border-color 0.25s; }
+.index a:hover { color: var(--ink); } .index a.on { color: var(--ink); border-color: currentColor; }
+
+.panning .burns h2, .panning .names, .panning .work { opacity: 0 !important; }
+.leaving main, .leaving .lab-nav { opacity: 0; transition: opacity 0.4s; pointer-events: none; }
+
+/* ---------------------------------------------------------------- the end */
+.contact { min-height: 115vh; display: flex; align-items: center; }
+.contact-in { margin-left: 62vw; padding: 14vh 5vw 14vh 0; }
+.contact .last { font-family: var(--serif); font-size: clamp(34px, 4.3vw, 66px); line-height: 1.12; font-weight: 400; }
+.lang-en .contact .last { font-style: italic; }
+.contact dl { margin-top: 44px; display: grid; grid-template-columns: auto 1fr; gap: 10px 24px; font-size: 18px; }
+.contact dt, .contact .none { color: var(--dim); }
+
+@media (min-aspect-ratio: 1/1) and (min-width: 761px) { .contact-in { margin-left: 58vw; padding-right: 3vw; } .contact .last { font-size: clamp(30px, 3.75vw, 66px); white-space: nowrap; } }
+.board p, .work p { text-wrap: pretty; }
+
+/* ----------------------------------------------- inside the rings (About) */
+.into { position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: 0; background: radial-gradient(circle, #fff3dc, #ffb155 34%, #7a2a08 72%, #120404); }
+.into.out { background: radial-gradient(circle, #6e3512, #2a0f06 55%, #050308); }
+.about-open { overflow: hidden; }
+.mode-about main, .mode-about main *, .mode-about .lab-nav { visibility: hidden !important; }
+.about { position: fixed; inset: 0; z-index: 70; color: var(--ink); }
+.about[hidden] { display: none; }
+.about-scroll { position: absolute; inset: 0; overflow-y: scroll; overflow-x: hidden; overscroll-behavior: contain; outline: none; scrollbar-width: none; }
+.about-scroll::-webkit-scrollbar { display: none; }
+.about-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.about-length { margin-top: -100vh; pointer-events: none; }
+.about-back {
+  position: absolute; left: 26px; top: 20px; z-index: 5; display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px 10px 15px; cursor: pointer;
+  border: 1px solid var(--lab-line); border-radius: 999px; background: var(--lab-glass); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: var(--ink); font-size: 15px; line-height: 1.3; transition: background 0.2s;
+}
+.about-back i { font-style: normal; transition: transform 0.25s; } .about-back:hover { background: rgba(255, 255, 255, 0.12); } .about-back:hover i { transform: translateX(-4px); }
+.board { position: absolute; left: 57vw; right: 5vw; top: 50%; opacity: 0; visibility: hidden; transform: translateY(-44%); transition: opacity 0.4s, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s 0.4s; }
+.board.on { opacity: 1; visibility: visible; transform: translateY(-50%); transition-delay: 0s; }
+.board img { display: none; }
+.board h2 { hanging-punctuation: first; text-spacing-trim: trim-start; color: var(--ink); font-family: "Instrument Serif", "Noto Serif SC", "Songti SC", serif; font-weight: 400; font-size: clamp(38px, 4.7vw, 74px); line-height: 1.04; letter-spacing: -0.01em; text-wrap: balance; }
+.lang-cn .board h2 { font-family: "Noto Serif SC", "Songti SC", serif; font-weight: 500; font-size: clamp(32px, 3.5vw, 56px); line-height: 1.24; letter-spacing: 0.01em; }
+.board p { margin-top: 24px; max-width: 29em; font-size: clamp(17px, 1.32vw, 21px); line-height: 1.68; color: rgba(244, 239, 230, 0.90); }
+.lines p { position: absolute; left: 0; right: 0; bottom: 13vh; text-align: center; text-wrap: balance; font-family: "Instrument Serif", "Noto Serif SC", "Songti SC", serif; font-size: clamp(30px, 3.7vw, 58px); line-height: 1.2; opacity: 0; transform: translateY(16px); transition: opacity 0.6s, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); text-shadow: 0 0 30px #000, 0 0 10px rgba(0, 0, 0, 0.8); }
+.lang-cn .lines p { font-family: "Noto Serif SC", "Songti SC", serif; font-size: clamp(25px, 2.7vw, 44px); }
+.lines p.on { opacity: 1; transform: none; } .lines p.past { transform: translateY(-16px); }
+.finale { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 12vh 6vw 6vh; text-align: center; opacity: 0; visibility: hidden; transition: opacity 0.7s, visibility 0s 0.7s; }
+.finale.on { opacity: 1; visibility: visible; transition-delay: 0s; }
+.finale h2 { font-family: "Instrument Serif", serif; font-style: italic; font-weight: 400; font-size: clamp(36px, 4.6vw, 72px); line-height: 1.12; text-shadow: 0 0 34px rgba(0, 0, 0, 0.9); }
+.lang-cn .finale h2 { font-family: "Noto Serif SC", "Songti SC", serif; font-style: normal; font-weight: 500; font-size: clamp(30px, 3.4vw, 54px); line-height: 1.4; }
+.finale dl { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 60px; max-width: 940px; text-align: left; text-shadow: 0 0 18px #000, 0 0 6px #000; }
+.finale dt { font-family: "Instrument Serif", "Noto Serif SC", serif; font-size: 30px; line-height: 1.3; } .finale dd { font-size: 18px; line-height: 1.6; color: rgba(244, 239, 230, 0.90); }
+.finale > p { margin-top: 26px; font-size: 16px; color: var(--dim); text-shadow: 0 0 12px #000; } .finale > p.out { margin-top: 6px; }
+/* no WebGL: a plain page */
+.about.flat { background: var(--night); } .flat .about-stage { position: static; height: auto; overflow: visible; max-width: 1080px; margin: 0 auto; padding: 110px 6vw 12vh; } .flat .about-length, .flat .finale .out { display: none; }
+.flat .board, .flat .lines p, .flat .finale { position: static; opacity: 1; visibility: visible; transform: none; } .flat .board { margin-bottom: 84px; } .flat .board:has(img) { display: grid; grid-template-columns: 260px 1fr; grid-template-rows: auto 1fr; column-gap: 44px; } .flat .board img { display: block; width: 100%; grid-row: 1 / span 2; } .flat .finale { padding: 40px 0 0; }
+
+/* -------------------------------------------------- phones and portrait */
+@media (max-aspect-ratio: 1/1) {
+  .w-yao { left: 13vw; top: 13vh; font-size: min(16.5vw, 10.5vh); }
+  .w-design { left: 6.5vw; top: calc(13vh + min(16.5vw, 10.5vh)); font-size: min(20.5vw, 13vh); }
+  .w-lab { left: auto; right: 8vw; top: 12vh; font-size: min(23vw, 11.5vh); }
+  .slogan, .lang-cn .slogan { left: 6.5vw; top: 74vh; font-size: clamp(18px, 4.8vw, 30px); letter-spacing: 0.06em; }
+  .whose { left: 6.5vw; right: 150px; bottom: 22px; font-size: 14px; }
+  .whose .wide { display: none; } .whose .tight { display: inline; } .whose b { max-width: 13em; text-wrap: balance; }
+  .burns { height: 380vh; }
+  .burns h2 { left: 6vw; right: 6vw; top: 74%; font-size: min(17.5vw, 13vh); }
+  .lang-cn .burns h2 { font-size: min(16vw, 12vh); }
+  .burns h2 small { font-size: 17px; margin-top: 0.7em; }
+  .works { height: 860vh; }
+  .work, .work.on { left: 6vw; right: 6vw; top: auto; bottom: 96px; transform: none; }
+  .work { transform: translateY(18px); }
+  .work .el span { color: var(--ink); } .work .el { text-shadow: 0 0 10px rgba(5, 3, 8, 0.9); }
+  .work .cover { position: absolute; right: 0; bottom: 0; width: 64px; margin: 0; }
+  .work h3 { margin-top: 8px; font-size: clamp(38px, 11.6vw, 76px); }
+  .work p { margin-top: 12px; font-size: 17px; }
+  .go { margin-top: 18px; padding: 12px 22px; }
+  .index { gap: 0; bottom: auto; top: 74px; } .index a { width: 30px; height: 26px; padding: 0; font-size: 0; border: 0; position: relative; }
+  .index a::after { content: ""; position: absolute; left: 3px; right: 3px; top: 12px; height: 2px; background: currentColor; opacity: 0.5; } .index a.on::after { opacity: 1; }
+  .contact { min-height: 120vh; align-items: flex-end; } .contact-in { margin-left: 6vw; padding: 0 6vw 92px 0; }
+  .lab-nav nav a { padding: 8px 8px; font-size: 14px; }
+  .about-back { left: 14px; top: 14px; }
+  .board, .board.on { left: 6vw; right: 6vw; top: auto; bottom: 84px; transform: none; } .board { transform: translateY(14px); }
+  .board h2 { font-size: clamp(32px, 9vw, 60px); } .lang-cn .board h2 { font-size: clamp(27px, 7.4vw, 48px); } .board p { margin-top: 12px; font-size: 16.5px; line-height: 1.6; }
+  .lines p { bottom: 17vh; padding: 0 6vw; font-size: clamp(28px, 8vw, 48px); } .lang-cn .lines p { font-size: clamp(24px, 6.6vw, 40px); }
+  .finale { padding: 13vh 7vw 92px; } .finale dl { grid-template-columns: 1fr; gap: 14px; } .finale dt { font-size: 24px; } .finale dd { font-size: 16px; }
+  .flat .board:has(img) { display: block; } .flat .board img { width: 60%; margin: 0 0 24px; }
+}
+@media (max-height: 720px) and (min-aspect-ratio: 1/1) { .work .cover { display: none; } }
+@media (min-width: 721px) and (max-width: 1100px) and (min-aspect-ratio: 1/1) { .index { left: calc(50% - 50px); } }
+@media (min-aspect-ratio: 1/1) and (max-height: 520px) { .lab-lang { left: auto; right: 14px; } .w-lab { top: 15vh; font-size: 25vh; } .contact .last { font-size: 30px; } .contact dl { margin-top: 18px; gap: 4px 20px; font-size: 15px; } .contact-in { padding-top: 60px; } .index a { padding: 6px 8px; font-size: 12px; } }
+@media (max-height: 560px) and (min-aspect-ratio: 1/1) { .whose { display: none; } .index { bottom: 10px; } .work p { margin-top: 10px; font-size: 15px; } .go { margin-top: 12px; padding: 9px 18px; } }
+
+@media (max-height: 520px) and (min-aspect-ratio: 1/1) { .work h3 { font-size: min(38px, 4.6vw); } }
+@media (max-height: 520px) and (min-aspect-ratio: 1/1) and (max-width: 780px) { .index { display: none; } .work { left: 57vw; right: 4vw; } .work p { font-size: 14px; } .board { left: 56vw; right: 4vw; } .board h2, .lang-cn .board h2 { font-size: 28px; } .board p { font-size: 14px; line-height: 1.55; margin-top: 12px; } .finale dl { font-size: 14px; } .finale dt { font-size: 22px; } .finale dd { font-size: 14px; } .finale > p { font-size: 13px; } .contact-in { margin-left: 56vw; } .contact .last { font-size: 23px; } .contact-in { padding-top: 84px; } .slogan, .lang-cn .slogan { font-size: 15px; } }
+@media (max-height: 720px) and (min-aspect-ratio: 1/1) { .finale { padding-top: 7vh; } .finale h2 { font-size: min(4.6vw, 8.6vh); } .lang-cn .finale h2 { font-size: min(3.4vw, 7vh); line-height: 1.25; } .finale dl { width: 100%; column-gap: calc(38vh + 32px); } }
+
+/* ----------------------------- no WebGL: a printed programme instead */
+body:not(.scene-on) .poster, body:not(.scene-on) .burns, body:not(.scene-on) .works { height: auto; margin-top: 0; }
+body:not(.scene-on) .poster .stage { position: relative; background: radial-gradient(60vh 50vh at 26vw 62vh, rgba(255, 150, 60, 0.42), rgba(160, 40, 120, 0.18) 45%, transparent 75%); }
+body:not(.scene-on) .burns .stage { position: static; height: auto; padding: 8vh 4.6vw; display: flex; flex-wrap: wrap; gap: 0.2em 0.9em; }
+body:not(.scene-on) .burns h2 { position: static; opacity: 1; transform: none; font-size: clamp(34px, 5vw, 70px); } body:not(.scene-on) .burns small, body:not(.scene-on) .names, body:not(.scene-on) .index, body:not(.scene-on) .play { display: none; }
+body:not(.scene-on) .works .stage { position: static; height: auto; padding: 6vh 4.6vw; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 56px 40px; }
+body:not(.scene-on) .work { position: static; opacity: 1; visibility: visible; transform: none; }
+body:not(.scene-on) .work h3 { font-size: 46px; }
+body:not(.scene-on) .contact { min-height: 0; } body:not(.scene-on) .contact-in { margin-left: 4.6vw; }
+
+@media (prefers-reduced-motion: reduce) { .poster h1, .slogan, .burns h2, .work, .go::after, .board, .lines p, .finale { transition: opacity 0.2s, visibility 0s; } }

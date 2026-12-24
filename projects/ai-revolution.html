@@ -1,1351 +1,598 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>The AI Revolution — Yao Design Lab</title>
-<meta name="description" content="An Econ 12 final assignment that grew into an interactive Choose-Your-Own-Adventure website — the AI Revolution's economic impact on Canada, playable in 14 minutes." />
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>The AI Revolution · 一个能玩的小游戏 — Yao Design Lab</title>
+<style>@view-transition { navigation: auto; }</style>      <!-- said here at once: the style sheet may arrive a moment too late for it -->
+<meta name="description" content="A small game you play in the browser: 4 decisions, from 2026 to 2035, 5 endings. Retold as an exam paper under a desk lamp." />
+<meta name="theme-color" content="#0b0a0c" />
+<link rel="icon" href="../assets/lab/flame.svg" type="image/svg+xml" />
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Instrument+Sans:wght@400;500;600&family=Caveat:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Caveat:wght@600&family=Bodoni+Moda:wght@500&family=Instrument+Serif&display=swap" rel="stylesheet" />
+<!-- FONTS-CN: only the characters this page uses (fontlink.py) -->
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&display=swap&text=%E4%B8%80%E4%B8%89%E4%B8%8A%E4%B8%8D%E4%B8%8E%E4%B8%94%E4%B8%9A%E4%B8%A4%E4%B8%AA%E4%B8%AD%E4%B8%BB%E4%B9%88%E4%B9%8B%E4%B9%9F%E4%B9%A0%E4%BA%86%E4%BA%8B%E4%BA%8C%E4%BA%B2%E4%BA%BA%E4%BA%BF%E4%BB%80%E4%BB%8E%E4%BB%A3%E4%BB%A5%E4%BB%BD%E4%BC%9A%E4%BD%86%E4%BD%99%E4%BD%9C%E4%BD%A0%E5%81%9A%E5%85%83%E5%85%AC%E5%85%B1%E5%85%B6%E5%86%8D%E5%86%99%E5%86%B3%E5%87%BA%E5%88%86%E5%88%92%E5%88%9A%E5%88%9B%E5%88%B0%E5%89%8D%E5%89%A7%E5%89%A9%E5%8A%A0%E5%8A%A8%E5%8A%B3%E5%8D%81%E5%8D%95%E5%8D%A1%E5%8E%BB%E5%8F%82%E5%8F%96%E5%8F%AA%E5%8F%AB%E5%8F%AF%E5%90%84%E5%90%8E%E5%90%97%E5%90%AC%E5%91%8A%E5%92%8C%E5%93%8D%E5%9B%9B%E5%9B%9E%E5%9C%A8%E5%9C%BA%E5%A4%9A%E5%A4%9F%E5%A4%A7%E5%A4%A9%E5%A4%B4%E5%A5%BD%E5%A6%82%E5%AD%90%E5%AD%97%E5%AD%A6%E5%AE%83%E5%AE%8C%E5%AE%9A%E5%AE%9E%E5%B0%B1%E5%B1%80%E5%B2%81%E5%B2%94%E5%B7%A5%E5%B7%AE%E5%B7%B1%E5%B7%B2%E5%B8%82%E5%B9%B4%E5%B9%BB%E5%BC%80%E5%BC%95%E5%BC%A0%E5%BC%A5%E5%BD%B1%E5%BE%88%E5%BE%97%E5%BF%83%E5%BF%AB%E6%80%9D%E6%83%85%E6%84%8F%E6%88%8F%E6%88%90%E6%88%91%E6%88%96%E6%89%8D%E6%89%93%E6%89%B9%E6%8A%A5%E6%8B%BF%E6%8E%A5%E6%8F%90%E6%94%BE%E6%95%B0%E6%95%B4%E6%96%87%E6%96%B0%E6%97%A0%E6%98%AF%E6%9C%80%E6%9C%88%E6%9C%89%E6%9C%AC%E6%9C%BA%E6%9D%A1%E6%9D%A5%E6%9F%A5%E6%A0%B7%E6%AC%A1%E6%AD%A4%E6%AD%A5%E6%AF%8F%E6%AF%95%E6%B4%BB%E6%B5%8E%E6%B8%B8%E7%81%AF%E7%82%B9%E7%89%87%E7%8E%A9%E7%8E%B0%E7%94%9F%E7%94%A8%E7%94%BB%E7%9A%84%E7%9B%AE%E7%9C%8B%E7%9D%80%E7%9F%A5%E7%A7%8D%E7%AB%A0%E7%AC%AC%E7%AE%97%E7%B2%97%E7%B4%AF%E7%BB%8F%E7%BB%93%E7%BB%99%E7%BC%96%E7%BD%91%E8%80%8C%E8%83%BD%E8%87%AA%E8%8B%B1%E8%90%BD%E8%A1%A5%E8%A3%85%E8%A6%81%E8%AE%A1%E8%AE%A9%E8%AE%B2%E8%AF%86%E8%AF%89%E8%B0%81%E8%B5%B0%E8%B6%B3%E8%B7%AF%E8%BE%B9%E8%BF%87%E8%BF%99%E8%BF%9B%E9%80%80%E9%80%89%E9%80%9A%E9%80%A0%E9%81%8D%E9%83%A8%E9%83%BD%E9%87%8C%E9%87%8F%E9%92%9F%E9%93%BE%E9%97%BB%E9%9D%A2%E9%A1%B5%E9%A2%84%E9%A2%98%E9%A3%8E%E9%AB%98" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600&display=swap&text=%E2%9C%82%E3%80%81%E3%80%82%E4%B8%80%E4%B8%87%E4%B8%89%E4%B8%8A%E4%B8%8D%E4%B8%8E%E4%B8%94%E4%B8%96%E4%B8%9A%E4%B8%A4%E4%B8%AA%E4%B8%AD%E4%B8%BB%E4%B9%88%E4%B9%8B%E4%B9%9F%E4%B9%A0%E4%BA%86%E4%BA%8B%E4%BA%8C%E4%BA%92%E4%BA%94%E4%BA%A4%E4%BA%B2%E4%BA%BA%E4%BA%BF%E4%BB%80%E4%BB%8B%E4%BB%8E%E4%BB%A3%E4%BB%A5%E4%BB%BD%E4%BC%9A%E4%BD%86%E4%BD%8D%E4%BD%93%E4%BD%99%E4%BD%9C%E4%BD%A0%E5%81%9A%E5%85%83%E5%85%A8%E5%85%AC%E5%85%B1%E5%85%B6%E5%86%8D%E5%86%99%E5%86%B3%E5%87%BA%E5%88%86%E5%88%92%E5%88%97%E5%88%9A%E5%88%9B%E5%88%B0%E5%89%8D%E5%89%A7%E5%89%A9%E5%89%AA%E5%8A%A0%E5%8A%A8%E5%8A%B3%E5%8A%BF%E5%8D%81%E5%8D%95%E5%8D%96%E5%8D%A1%E5%8D%B7%E5%8E%BB%E5%8F%82%E5%8F%96%E5%8F%A3%E5%8F%AA%E5%8F%AB%E5%8F%AF%E5%90%84%E5%90%88%E5%90%8C%E5%90%8D%E5%90%8E%E5%90%97%E5%90%AC%E5%91%8A%E5%92%8C%E5%93%8D%E5%9B%9B%E5%9B%9E%E5%9C%A8%E5%9C%BA%E5%9D%97%E5%9D%9B%E5%A4%96%E5%A4%9A%E5%A4%9F%E5%A4%A7%E5%A4%A9%E5%A4%B1%E5%A4%B4%E5%A5%BD%E5%A6%82%E5%A7%8B%E5%A7%93%E5%AD%90%E5%AD%97%E5%AD%A6%E5%AE%83%E5%AE%8C%E5%AE%9A%E5%AE%9E%E5%B0%8F%E5%B0%B1%E5%B1%80%E5%B1%95%E5%B2%81%E5%B2%94%E5%B2%97%E5%B7%A5%E5%B7%AE%E5%B7%B1%E5%B7%B2%E5%B8%82%E5%B8%88%E5%B9%B4%E5%B9%BB%E5%BC%80%E5%BC%8F%E5%BC%95%E5%BC%A0%E5%BC%A5%E5%BD%A2%E5%BD%B1%E5%BE%88%E5%BE%97%E5%BF%83%E5%BF%AB%E6%80%8E%E6%80%9D%E6%80%BB%E6%83%85%E6%83%B3%E6%84%8F%E6%88%8F%E6%88%90%E6%88%91%E6%88%96%E6%89%8D%E6%89%93%E6%89%98%E6%89%A3%E6%89%B9%E6%8A%A5%E6%8B%A9%E6%8B%BF%E6%8E%A5%E6%8F%8F%E6%8F%90%E6%91%A9%E6%94%B6%E6%94%BE%E6%95%B0%E6%95%B4%E6%96%87%E6%96%99%E6%96%B0%E6%97%A0%E6%98%AF%E6%9C%80%E6%9C%88%E6%9C%89%E6%9C%9F%E6%9C%AB%E6%9C%AC%E6%9C%BA%E6%9D%A1%E6%9D%A5%E6%9F%A5%E6%A0%A1%E6%A0%B7%E6%A1%88%E6%AC%A1%E6%AD%A4%E6%AD%A5%E6%AF%8F%E6%AF%95%E6%B0%B8%E6%B2%BF%E6%B3%A8%E6%B4%BB%E6%B5%8E%E6%B6%88%E6%B8%B8%E6%BA%90%E6%BD%AE%E7%81%AF%E7%82%B9%E7%89%87%E7%8E%A9%E7%8E%B0%E7%90%83%E7%94%9F%E7%94%A8%E7%94%BB%E7%95%8C%E7%9A%84%E7%9B%AE%E7%9C%8B%E7%9D%80%E7%9F%A5%E7%A0%81%E7%A4%BA%E7%A7%8D%E7%A8%BF%E7%AB%99%E7%AB%A0%E7%AC%AC%E7%AD%94%E7%AE%97%E7%B2%97%E7%B4%AF%E7%BA%BF%E7%BB%8D%E7%BB%8F%E7%BB%93%E7%BB%99%E7%BC%96%E7%BD%91%E8%80%81%E8%80%85%E8%80%8C%E8%83%BD%E8%87%AA%E8%8B%B1%E8%8E%B7%E8%90%BD%E8%96%AA%E8%99%9A%E8%A1%A5%E8%A3%85%E8%A6%81%E8%AE%A1%E8%AE%A9%E8%AE%B2%E8%AE%BA%E8%AE%BE%E8%AF%86%E8%AF%89%E8%AF%BB%E8%B0%81%E8%B5%84%E8%B5%B0%E8%B5%B7%E8%B6%8B%E8%B6%B3%E8%B7%AF%E8%BA%B2%E8%BE%B9%E8%BF%87%E8%BF%98%E8%BF%99%E8%BF%9B%E8%BF%9C%E8%BF%B0%E9%80%80%E9%80%81%E9%80%89%E9%80%9A%E9%80%A0%E9%81%8D%E9%83%A8%E9%83%BD%E9%87%8C%E9%87%8F%E9%92%9F%E9%93%BE%E9%97%AE%E9%97%BB%E9%9D%92%E9%9D%A2%E9%A1%B5%E9%A2%84%E9%A2%98%E9%A3%8E%E9%AA%8C%E9%AB%98%EF%B8%8E%EF%BC%88%EF%BC%89%EF%BC%8C%EF%BC%9A%EF%BC%9B%EF%BC%9F" rel="stylesheet" />
+<!-- /FONTS-CN -->
+<link rel="stylesheet" href="../assets/lab/lab.css?v=0be691eb" />
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/",
+  "../assets/ai-revolution/extras.js": "../assets/ai-revolution/extras.js?v=4862d4e1",
+  "../assets/ai-revolution/hands.js": "../assets/ai-revolution/hands.js?v=dde452b5",
+  "../assets/ai-revolution/ink.js": "../assets/ai-revolution/ink.js?v=59b634a9",
+  "../assets/ai-revolution/light.js": "../assets/ai-revolution/light.js?v=a9ddca3f",
+  "../assets/ai-revolution/papercraft.js": "../assets/ai-revolution/papercraft.js?v=67d9b97e",
+  "../assets/ai-revolution/room.js": "../assets/ai-revolution/room.js?v=33b82ad1",
+  "../assets/ai-revolution/scene.js": "../assets/ai-revolution/scene.js?v=839bdc7e",
+  "../assets/ai-revolution/sheet.js": "../assets/ai-revolution/sheet.js?v=8cfc9568",
+  "../assets/ai-revolution/stage.js": "../assets/ai-revolution/stage.js?v=a2a3accb",
+  "../assets/ai-revolution/strokes.js": "../assets/ai-revolution/strokes.js?v=fa19541e",
+  "../assets/ai-revolution/tabs.js": "../assets/ai-revolution/tabs.js?v=be206ab7",
+  "../assets/ai-revolution/things.js": "../assets/ai-revolution/things.js?v=e18d5aac",
+  "../assets/ai-revolution/words.js": "../assets/ai-revolution/words.js?v=0161c4c7",
+  "../assets/lab/kit.js": "../assets/lab/kit.js?v=88244c24"
+} }
+</script>
+<link rel="modulepreload" href="https://unpkg.com/three@0.160.0/build/three.module.js" />
+<link rel="modulepreload" href="../assets/lab/kit.js?v=88244c24" />
+<link rel="modulepreload" href="../assets/ai-revolution/scene.js?v=839bdc7e" />
+<link rel="modulepreload" href="../assets/ai-revolution/light.js?v=a9ddca3f" />
+<link rel="modulepreload" href="../assets/ai-revolution/sheet.js?v=8cfc9568" />
+<link rel="modulepreload" href="../assets/ai-revolution/things.js?v=e18d5aac" />
+<link rel="modulepreload" href="../assets/ai-revolution/room.js?v=33b82ad1" />
+<link rel="modulepreload" href="../assets/ai-revolution/extras.js?v=4862d4e1" />
+<link rel="modulepreload" href="../assets/ai-revolution/ink.js?v=59b634a9" />
+<link rel="modulepreload" href="../assets/ai-revolution/strokes.js?v=fa19541e" />
+<link rel="modulepreload" href="../assets/ai-revolution/papercraft.js?v=67d9b97e" />
+<link rel="modulepreload" href="../assets/ai-revolution/stage.js?v=a2a3accb" />
+<link rel="modulepreload" href="../assets/ai-revolution/tabs.js?v=be206ab7" />
+<link rel="modulepreload" href="../assets/ai-revolution/words.js?v=0161c4c7" />
+<link rel="modulepreload" href="../assets/ai-revolution/hands.js?v=dde452b5" />
+<link rel="modulepreload" href="https://unpkg.com/three@0.160.0/examples/jsm/geometries/RoundedBoxGeometry.js" />
+<link rel="modulepreload" href="https://unpkg.com/three@0.160.0/examples/jsm/utils/BufferGeometryUtils.js" />
 
 <style>
   :root {
-    /* palette · school notebook meets pastel game */
-    --paper:      #FDF7ED;   /* cream page */
-    --paper-2:    #F6ECDA;   /* aged margin */
-    --ink:        #2D3047;   /* deep navy — from the game */
-    --ink-soft:   #4a4f6b;
-    --red-pen:    #E63946;   /* teacher's mark */
-    --peach:      #FFB88C;
-    --peach-soft: #FFE5B4;
-    --mint:       #B5EAD7;
-    --lavender:   #C7CEEA;
-    --pink:       #FFE5EC;
-    --yellow:     #FFE066;
-    --rule:       rgba(45, 48, 71, 0.14);
-    --rule-2:     rgba(45, 48, 71, 0.28);
-
-    --serif:  "Fraunces", "Noto Serif SC", Georgia, serif;
-    --sans:   "Instrument Sans", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
-    --hand:   "Caveat", "Marker Felt", cursive;
-    --mono:   "JetBrains Mono", ui-monospace, monospace;
-    --game:   "Comic Sans MS", "Marker Felt", "Chalkboard SE", system-ui, sans-serif;
+    --lab-accent: #e8505b; --lab-ink: #f6ecd8; --lab-dim: rgba(246,236,216,0.78); --lab-glass: rgba(14,11,12,0.66);
+    --night: #0b0a0c; --cream: #f3e9d2; --print: #20243a; --soft: #4b4f63; --ink: #1f2c5c; --red: #b3121f; --coral: #e76f51; --line: #a9bccb; --rose: #d99a92;
+    --serif: "Fraunces", "Noto Serif SC", "Songti SC", "STSong", serif;
+    --hand: "Caveat", "LXGW WenKai TC", "Noto Serif SC", "Kaiti SC", "STKaiti", cursive;      /* a web font on purpose: Safari cannot paint its own handwriting fonts on a canvas, and the two have to match */
+    --plain: "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", system-ui, sans-serif;
+    /* the sheet: width, distance between two lines, left edge of the writing, size of the hand */
+    --sw: 880px; --L: 44px; --in: 104px; --out: 52px; --hs: 34px; --ps: 23px; --k: 1;
   }
-
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { overflow-x: clip; }
+  html, body { background: var(--night); color: var(--lab-ink); font-family: var(--plain); line-height: 1.7; -webkit-font-smoothing: antialiased; }
+  body { overflow-x: clip; }
+  a { color: inherit; }
+  .nb { white-space: nowrap; } .ln { display: block; text-wrap: balance; }
+  ::selection { background: rgba(231,111,81,0.42); }
 
-  body {
-    font-family: var(--sans);
-    color: var(--ink);
-    background: var(--paper);
-    min-height: 100vh;
-    -webkit-font-smoothing: antialiased;
-    line-height: 1.55;
-  }
+  /* ------------------------------------------------------ first words, on the dark half of the desk */
+  .opening { position: relative; z-index: 4; padding: 0 6vw; }
+  .opening .eyebrow { font-size: 14px; letter-spacing: 0.06em; color: #f2c79a; }
+  .opening h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(54px, 7.4vw, 164px); line-height: 0.98; letter-spacing: -0.018em; margin: 0.16em 0 0.30em -0.04em; color: #fbf3e2; }
+  .opening .lead { max-width: 21em; font-size: clamp(18px, 1.45vw, 30px); line-height: 1.75; color: #f6ecd8; }
+  .lang-en .opening .lead { max-width: 25em; line-height: 1.6; }
+  .hint { font-size: 14px; color: var(--lab-dim); }
+  .hint i { display: inline-block; margin-left: 8px; font-style: normal; animation: nudge 1.9s ease-in-out infinite; }
+  @keyframes nudge { 50% { transform: translateY(4px); } }
 
-  a { color: inherit; text-decoration: none; }
-  ::selection { background: var(--yellow); color: var(--ink); }
+  /* ------------------------------------------------------ the exam. Every height is a whole number of lines */
+  .sheet { position: relative; width: var(--sw); padding: 0 var(--out) calc(var(--L) * 2) var(--in); color: var(--print); line-height: var(--L); font-family: var(--serif); font-weight: 600; font-size: var(--ps); }
+  .sheet ul, .sheet ol { list-style: none; }
+  .sheet h2, .sheet h3 { font: inherit; }
+  .hand { font-family: var(--hand); font-weight: 600; font-size: var(--hs); line-height: var(--L); color: var(--ink); position: relative; top: var(--sit, 7px); }
+  .lang-en .hand { --sit: 6px; font-size: calc(var(--hs) * 0.94); }
+  .hand { text-wrap: pretty; } .bal { text-wrap: balance; }
+  .pr { position: relative; top: 3px; }
+  [data-red] { color: var(--red); }
 
-  /* ---------- soft paper backdrop (fixed) ---------- */
-  .paper-bg {
-    position: fixed; inset: 0; z-index: 0;
-    pointer-events: none;
-    background:
-      radial-gradient(ellipse 80% 60% at 12% 88%, rgba(197, 226, 219, 0.55) 0%, transparent 55%),
-      radial-gradient(ellipse 60% 60% at 88% 18%, rgba(255, 219, 194, 0.60) 0%, transparent 50%),
-      radial-gradient(ellipse 45% 45% at 62% 62%, rgba(199, 206, 234, 0.42) 0%, transparent 50%),
-      var(--paper);
-  }
-  /* graph-paper grid overlay */
-  .grid-bg {
-    position: fixed; inset: 0; z-index: 1;
-    pointer-events: none;
-    background-image:
-      linear-gradient(rgba(45, 48, 71, 0.045) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(45, 48, 71, 0.045) 1px, transparent 1px);
-    background-size: 28px 28px;
-    mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.85) 30%, transparent 90%);
-    -webkit-mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.85) 30%, transparent 90%);
-  }
+  .s-head { position: relative; height: calc(var(--L) * 6); padding-top: calc(var(--L) * 0.80); }
+  .s-course { font-weight: 500; font-size: 18px; line-height: 26px; color: var(--soft); }
+  .s-title { font-weight: 600 !important; font-size: calc(50px * var(--k)) !important; line-height: 60px !important; letter-spacing: -0.012em; }
+  .s-for { font-weight: 500; font-size: 17px; line-height: 26px; color: var(--soft); }
+  .s-who { position: absolute; left: var(--in); bottom: var(--L); display: flex; gap: 30px; margin-left: calc(var(--in) * -1); font-size: 18px; line-height: var(--L); font-weight: 500; }
+  .s-who span.f { white-space: nowrap; } .s-who .hand { display: inline-block; top: 4px; margin-left: 9px; font-size: 29px; }
+  .s-who small { font-size: 16px; color: var(--soft); margin-left: 8px; }
+  .s-score { position: absolute; right: 0; top: calc(var(--L) * 0.86); width: calc(214px * var(--k)); height: 128px; border: 2px solid var(--print); }
+  .s-score b { position: absolute; left: 12px; top: 3px; font-size: 15px; line-height: 24px; font-weight: 500; color: var(--soft); }
+  .s-score i { position: absolute; right: calc(14px * var(--k)); bottom: 10px; font-style: normal; font-size: calc(24px * var(--k)); line-height: 30px; color: var(--soft); }
+  .s-score .slot { position: absolute; left: calc(22px * var(--k)); bottom: 10px; width: 130px; height: calc(84px * var(--k)); }      /* the pen writes as large as the box allows */
+  .s-why { position: absolute; right: 0; top: calc(var(--L) * 0.86 + 132px); text-align: right; white-space: nowrap; line-height: 40px !important; font-size: 32px !important; top: auto !important; bottom: 1px; }
 
-  /* ---------- nav ---------- */
-  .nav-bar {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 18px 32px;
-    background: rgba(253, 247, 237, 0.72);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--rule);
-  }
-  .back-link {
-    font-family: var(--mono);
-    font-size: 12px; letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--ink);
-    display: inline-flex; align-items: center; gap: 8px;
-    transition: color 0.2s;
-  }
-  .back-link:hover { color: var(--red-pen); }
-  .nav-brand {
-    font-family: var(--mono);
-    font-size: 11px; letter-spacing: 0.28em;
-    color: var(--ink-soft);
-    text-transform: uppercase;
-  }
+  .q { margin-top: var(--L); }
+  .q-h { display: grid; grid-template-columns: 58px 1fr auto; }
+  .q-h h3 { text-wrap: balance; }
+  .q-h b { font-weight: 600; font-size: 25px; margin-left: -4px; }
+  .q-m { display: inline-flex; align-items: flex-end; font-weight: 500; font-size: 20px; color: var(--soft); }
+  .q-m .slot { width: 62px; height: var(--L); }
+  .q-b { padding-left: 54px; }
+  .opts { display: grid; grid-template-columns: 1fr 1fr; font-weight: 500; font-size: clamp(17px, calc(20.5px * var(--k)), 20px); }
+  .opts.col { grid-auto-flow: column; grid-template-rows: repeat(5, var(--L)); }
+  .opts.three { grid-template-columns: auto auto auto; justify-content: space-between; }
+  .opts li { display: flex; align-items: center; gap: 12px; white-space: nowrap; width: fit-content; }
+  .opts li > span { position: relative; top: 3px; }
+  .ring { flex: none; width: 16px; height: 16px; border: 1.6px solid var(--print); border-radius: 50%; position: relative; top: 4px; }
+  .src { font-weight: 500; font-size: 20px; } .src li { display: flex; justify-content: space-between; } .src em { font-style: normal; color: var(--soft); }
+  .src .slot { flex: none; width: 34px; height: var(--L); margin-right: 10px; }
+  .key { border-bottom: 0; }
 
-  /* ---------- shared layout ---------- */
-  .proj-intro {
-    position: relative; z-index: 5;
-    max-width: 1100px; margin: 0 auto;
-    padding: 140px 5vw 90px;
-    text-align: center;
-  }
-  .proj-tag {
-    display: inline-block;
-    font-family: var(--mono);
-    font-size: 11px; letter-spacing: 0.32em;
-    text-transform: uppercase;
-    color: var(--red-pen);
-    padding: 6px 14px;
-    border: 1.5px solid var(--red-pen);
-    border-radius: 999px;
-    margin-bottom: 26px;
-  }
-  .proj-h1 {
-    font-family: var(--serif);
-    font-weight: 800;
-    font-size: clamp(38px, 6.4vw, 78px);
-    line-height: 1.05;
-    letter-spacing: -0.015em;
-    color: var(--ink);
-    margin-bottom: 36px;
-  }
-  .proj-h1 em {
-    font-style: italic;
-    color: var(--red-pen);
-    background: linear-gradient(180deg, transparent 68%, rgba(255, 224, 102, 0.7) 68%);
-    padding: 0 6px;
-  }
-  .proj-lead {
-    max-width: 720px; margin: 0 auto 32px;
-    font-size: 18px; line-height: 1.7;
-    color: var(--ink-soft);
-  }
-  .essential-q {
-    position: relative;
-    max-width: 780px; margin: 44px auto 20px;
-    padding: 32px 40px 32px 42px;
-    background: var(--paper);
-    border: 3px solid var(--ink);
-    border-radius: 4px;
-    box-shadow: 8px 8px 0 var(--peach);
-    text-align: left;
-  }
-  .essential-q::before {
-    content: "ESSENTIAL QUESTION";
-    position: absolute; top: -11px; left: 24px;
-    background: var(--paper);
-    padding: 0 10px;
-    font-family: var(--mono);
-    font-size: 10px; letter-spacing: 0.28em;
-    color: var(--red-pen);
-  }
-  .essential-q p {
-    font-family: var(--serif);
-    font-weight: 400; font-style: italic;
-    font-size: clamp(18px, 2.2vw, 24px);
-    line-height: 1.5;
-    color: var(--ink);
-  }
-  .essential-q .en {
-    display: block;
-    margin-top: 12px;
-    font-size: clamp(14px, 1.6vw, 17px);
-    color: var(--ink-soft);
-    font-style: italic;
-  }
-  .stack-tags {
-    display: flex; flex-wrap: wrap; gap: 8px;
-    justify-content: center;
-    margin-top: 30px;
-  }
-  .stack-tags span {
-    font-family: var(--mono);
-    font-size: 10px; letter-spacing: 0.16em;
-    text-transform: uppercase;
-    padding: 5px 11px;
-    background: var(--paper-2);
-    border: 1px solid var(--rule-2);
-    border-radius: 3px;
-    color: var(--ink-soft);
-  }
+  /* the coupon: same dashed coral edge as the knowledge cards in the game */
+  .strip { position: relative; height: calc(var(--L) * 10); margin: var(--L) calc(18px - var(--out)) 0 calc(20px - var(--in)); }
+  .strip .edge { position: absolute; inset: 10px 0; border: 3.5px solid transparent; border-radius: 26px; }
+  .strip .edge { --ink: #e76f51; }
+  .strip .face { position: absolute; inset: 10px 0; display: grid; grid-template-columns: 21fr 26fr 23fr 30fr; text-align: center; }
+  .strip .face div { display: flex; flex-direction: column; justify-content: center; }
+  .strip .face b { font: 700 46px/58px "Comic Sans MS", "Chalkboard SE", "Comic Neue", cursive; color: var(--coral); }
+  .strip .face span { font-size: 18px; line-height: 28px; font-weight: 500; color: var(--soft); }
+  .strip .how { position: absolute; right: 26px; top: calc(var(--L) * -0.62); font-size: 17px; line-height: 26px; font-weight: 500; color: #a8452c; } .strip .how i { font: 400 20px/1 "Zapf Dingbats", "Segoe UI Symbol", "Apple Symbols", sans-serif; margin-right: 7px; }
+  .years { display: grid; grid-template-columns: 21fr 26fr 23fr 30fr; } .photo { display: none; }
 
-  /* ---------- scroll-track (sticky stage) ---------- */
-  .scroll-track { position: relative; z-index: 5; height: 900vh; }
-  .scene-stage {
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    width: 100%;
-    overflow: hidden;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-  }
+  .prints { display: grid; grid-template-columns: minmax(0, 2.13fr) minmax(0, 1fr); grid-template-rows: auto auto; align-content: start; gap: 18px 22px; height: calc(var(--L) * 11); padding: 14px 0 0; margin-right: 8px; }      /* one large enough to read, two small */
+  .prints a:first-child { grid-row: 1 / 3; }
+  .prints a { position: relative; display: block; aspect-ratio: 1; }
+  .prints img { display: block; width: 100%; height: 100%; object-fit: cover; border: 7px solid #fdfaf2; box-shadow: 0 3px 10px rgba(40,24,10,0.35); }
+  .prints a:nth-child(1) { transform: rotate(-2.4deg); } .prints a:nth-child(2) { transform: rotate(1.1deg) translateY(5px); } .prints a:nth-child(3) { transform: rotate(-0.8deg); }
+  .go { position: relative; display: inline-block; color: var(--red); text-decoration: none; } .go > i { position: absolute; left: 0; right: 0; bottom: 3px; height: 2px; background: var(--red); --ink: #b3121f; } .go:hover > i { height: 4px; }
+  .sheet .yes { font-size: calc(var(--hs) * 1.95); line-height: calc(var(--L) * 2); top: 2px; }
+  .heaps { position: relative; height: calc(var(--L) * 7); }
+  .heap { position: absolute; top: 0; height: 100%; } .heap.a { left: 0; width: 56%; } .heap.b { right: 0; width: 40%; }
+  .heap .slot { position: absolute; left: 0; right: 0; top: calc(var(--L) * 0.4); height: calc(var(--L) * 4.2); }
+  .heap p { position: absolute; left: 0; top: auto; bottom: calc(var(--L) * 1 - 3px); font-size: calc(20px * var(--k)); white-space: nowrap; font-weight: 500; }
+  .heap p b { font-size: calc(27px * var(--k)); font-weight: 600; margin-right: 8px; }
+  .heaps small { position: absolute; left: 0; right: 0; top: auto; bottom: -2px; font-size: min(17px, calc(18.6px * var(--k))); line-height: 21px; font-weight: 500; color: var(--soft); text-wrap: balance; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 44px; }
+  .two h3 { font-size: 22px; font-weight: 600; }
+  .two li { position: relative; padding-left: 26px; } .two li > i { position: absolute; left: 3px; top: calc(var(--L) * 0.56); width: 12px; height: 2.5px; background: var(--red); --ink: #b3121f; }
+  .two .hand { font-size: calc(var(--hs) * 0.91); } .lang-en .two .hand { font-size: calc(var(--hs) * 0.85); }
+  .sig { text-align: right; }
 
-  /* ---------- LEFT: fake game scene card ---------- */
-  .game-shell {
-    position: relative;
-    justify-self: center;
-    width: min(92%, 460px);
-    max-height: 82vh;
+  /* ------------------------------------------------------ last words */
+  .closing { position: relative; z-index: 4; padding: 0 6vw; }
+  .closing h2 { font-family: var(--serif); font-weight: 600; font-size: clamp(34px, 3.5vw, 80px); line-height: 1.22; letter-spacing: -0.01em; color: #fbf3e2; }
+  .closing .mark { margin: 0 0 0.9em; color: #ffb3a6; max-width: none; text-wrap: balance; } .closing .mark b { font: 600 25px/1 var(--hand); margin-right: 12px; color: #ff8d80; }
+  .opening .lead, .closing h2, .closing p { text-wrap: balance; }
+  .closing p { margin-top: 0.9em; font-size: clamp(16px, 1.2vw, 25px); line-height: 1.75; max-width: 23em; color: #f1e6d0; }
+  .play { display: inline-flex; align-items: center; gap: 14px; margin-top: 30px; padding: 17px 32px 18px; border-radius: 999px; background: #c4202c; color: #fff8ea; font-size: 19px; line-height: 1.3; font-weight: 600; text-decoration: none; box-shadow: 0 12px 30px rgba(0,0,0,0.45); transition: transform 0.25s, background 0.25s; }
+  .play:hover { transform: translateY(-2px); background: #d52a36; } .play i { font-style: normal; transition: transform 0.25s; } .play:hover i { transform: translateX(5px); }
+  .source { display: inline-block; margin: 0 0 0 24px; font-size: 16px; color: #f1e6d0; text-underline-offset: 5px; } .source:hover { color: var(--lab-ink); }
+  .lang-en .closing h2 { font-size: clamp(32px, 3.1vw, 72px); max-width: 10.4em; }
+  .ends { list-style: none; }
+  .ends a { display: block; color: #fff8e8; text-decoration: none; font-size: 19px; line-height: 1.4; font-weight: 600; }
+  .ends a { white-space: nowrap; }
+  .ends a:hover span { text-decoration: underline; text-underline-offset: 5px; }
+
+  .lang-en .closing p:not(.mark) { max-width: 18em; }
+  .foot { position: relative; z-index: 3; padding: 30px 28px 42px 198px; font-size: 13px; color: var(--lab-dim); } .lang-en .foot { padding-left: 236px; }
+  .lab-next { padding: 26vh 6vw 12vh; }
+
+  /* ============================================================ with the scene: everything is pinned, the sheet is moved by the camera */
+  .scene-on #stage { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; overflow: clip; }
+  .scene-on .opening { position: absolute; left: 0; bottom: 15.5vh; width: 47vw; padding: 0 0 0 6vw; transition: opacity 0.6s, transform 0.8s, visibility 0s 0s; }
+  .scene-on .hint { position: fixed; left: 190px; bottom: 37px; transition: opacity 0.5s; } .scene-on.lang-en .hint { left: 226px; }
+  .scene-on .sheet { position: absolute; left: 0; top: 0; will-change: transform; opacity: 0; pointer-events: none; }
+  .scene-on .sheet.on { opacity: 1; pointer-events: auto; }
+  .scene-on .sheet [data-red], .scene-on .strip .face { opacity: 0; }
+  .scene-on .years { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .scene-on .closing { position: fixed; left: 0; bottom: 15.5vh; width: 42vw; padding: 0 0 0 6vw; transition: opacity 0.7s, transform 0.9s, visibility 0s; }      /* fixed: the last words and the five endings stay with the picture while the page scrolls on */
+  .scene-on .off { opacity: 0 !important; visibility: hidden; transform: translateY(14px); transition: opacity 0.45s, transform 0.6s, visibility 0s 0.5s; pointer-events: none; }
+  .scene-on:not(.scene-lit) .off { transition: none; }
+  .scene-on .closing.off, .scene-on .ends.off, .scene-on .lab-next.off { visibility: visible; }      /* still there for the keyboard and for screen readers */
+  .scene-on .ends { position: fixed; inset: 0; z-index: 5; pointer-events: none; transition: opacity 0.6s; }
+  .scene-on .ends li { position: absolute; left: 0; top: 0; }
+  .scene-on .ends a { pointer-events: auto; text-align: center; text-shadow: 0 1px 10px rgba(0,0,0,0.75); } .scene-on .ends.off { transform: none; } .scene-on .ends.off a { pointer-events: none; }
+  .scene-on .closing .mark { transition: opacity 0.7s; } .scene-on .closing .mark.wait { opacity: 0; }
+  .scene-on .lab-enter { transition: transform 0.25s, background 0.25s, box-shadow 0.25s, opacity 0.45s, visibility 0s; }
+  .scene-on .lab-next { pointer-events: none; transition: opacity 0.6s, transform 0.6s; } .scene-on .lab-next small { color: #f1e6d0; } .scene-on .lab-next small, .scene-on .lab-next b { position: relative; } .scene-on .lab-next small::before { content: ""; position: absolute; left: 50%; top: 50%; width: min(420px, 96vw); height: 190px; transform: translate(-50%, -34%); z-index: -1; background: radial-gradient(closest-side, rgba(7,7,12,0.62), rgba(7,7,12,0.34) 55%, transparent); }      /* the city lights stay behind the words */ .scene-on .lab-next b { pointer-events: auto; } .scene-on .lab-next.off b { pointer-events: none; }
+  .caps { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+  .caps div { position: absolute; left: 0; top: 0; opacity: 0; transition: opacity 0.5s; text-align: center; }
+  .caps b { display: block; font: 600 17px/1.5 var(--plain); color: #6f2612; } .caps p { font-size: clamp(24px, 1.6vw, 34px); line-height: 1.5; color: #12152a; font-weight: 500; } .caps div { text-shadow: 0 0 14px rgba(244,236,218,0.7); }
+
+  .caps p { text-wrap: balance; }
+  .doors { display: none; } @media (hover: hover) and (pointer: fine) { .doors { display: block; position: absolute; inset: 0; z-index: 5; pointer-events: none; } }
+  .doors a { position: absolute; left: 0; top: 0; visibility: hidden; } .doors.on a { visibility: visible; pointer-events: auto; }
+  .doors a > span { position: absolute; left: 50%; bottom: calc(100% + 10px); transform: translate(-50%, 6px); padding: 6px 14px 7px; border-radius: 999px; background: #fff6e2; color: #12152a; font: 600 16px/1.3 var(--plain); white-space: nowrap; opacity: 0; transition: opacity 0.2s, transform 0.25s; box-shadow: 0 6px 18px rgba(0,0,0,0.35); } .doors a:hover > span { opacity: 1; transform: translate(-50%, 0); }
+
+  /* a tall screen: words above, desk below */
+  @media (max-aspect-ratio: 9/10) {
+    .scene-on .opening { top: 12vh; bottom: auto; width: 100%; padding: 0 6.4vw; }
+    .opening h1 { font-size: clamp(52px, 15vw, 118px); } .opening .lead { max-width: 23em; }
+    .scene-on .hint, .scene-on.lang-en .hint { position: static; margin-top: 18px; }
+    .scene-on .closing { top: 9.4vh; bottom: auto; width: 100%; padding: 0 6.4vw; } .closing h2 { font-size: clamp(31px, 6.2vw, 64px); } .lang-en .closing h2 { max-width: 10.4em; } .closing p { max-width: 26em; font-size: clamp(16px, 2.3vw, 21px); }
+    .foot, .lang-en .foot { padding-left: 28px; text-align: center; }
+    .scene-on .opening::before, .scene-on .closing::before { content: ""; position: absolute; inset: -70px -10px -150px 0; z-index: -1; background: radial-gradient(95% 92% at 32% 42%, rgba(7,7,12,0.68), rgba(7,7,12,0.52) 58%, transparent); -webkit-mask-image: linear-gradient(transparent, #000 13%, #000 66%, transparent); mask-image: linear-gradient(transparent, #000 13%, #000 66%, transparent); }      /* the city lights are bright: keep them behind the words */
   }
-  .game-scene {
-    position: relative;
-    background: white;
-    border: 4px solid var(--ink);
-    border-radius: 28px;
-    padding: 30px 28px 26px;
-    box-shadow: 10px 10px 0 var(--ink);
-    font-family: var(--game);
-    color: var(--ink);
-    transition: opacity 0.3s;
-  }
-  .game-scene .character {
-    font-size: 62px;
-    text-align: center;
-    margin-bottom: 6px;
-    line-height: 1;
-  }
-  .game-scene .year-badge {
-    display: block; width: fit-content; margin: 0 auto 14px;
-    background: var(--peach);
-    color: white;
-    padding: 5px 16px;
-    border-radius: 20px;
-    border: 3px solid var(--ink);
-    font-weight: bold;
-    font-size: 12px;
-  }
-  .game-scene .g-narrative {
-    font-size: 15px;
-    line-height: 1.65;
-    margin-bottom: 16px;
-    color: var(--ink);
-    text-align: center;
-    min-height: 78px;
-  }
-  .game-scene .g-headline {
-    display: block;
-    background: var(--ink);
-    color: var(--yellow);
-    padding: 10px 14px;
-    border-radius: 8px;
-    font-size: 13px; font-weight: bold;
-    text-align: center;
-    box-shadow: 3px 3px 0 var(--lavender);
-    margin: 10px 0 14px;
-  }
-  .game-scene .g-choices {
-    display: flex; flex-direction: column; gap: 10px;
-  }
-  .g-choice {
-    background: white;
-    border: 3px solid var(--ink);
-    border-radius: 14px;
-    padding: 11px 14px;
-    font-family: inherit;
-    font-size: 13px;
-    color: var(--ink);
-    text-align: left;
-    box-shadow: 3px 3px 0 var(--ink);
-    transition: all 0.25s;
-    line-height: 1.4;
-  }
-  .g-choice[data-color="blue"]   { background: var(--lavender); }
-  .g-choice[data-color="pink"]   { background: var(--pink); }
-  .g-choice[data-color="mint"]   { background: var(--mint); }
-  .g-choice[data-color="yellow"] { background: var(--peach-soft); }
-  .g-choice.is-picked {
-    border: 4px solid #06A77D;
-    box-shadow: 4px 4px 0 #06A77D;
-    position: relative;
-  }
-  .g-choice.is-picked::after {
-    content: "✅ YOUR CHOICE";
-    display: inline-block;
-    background: #06A77D;
-    color: white;
-    padding: 3px 9px;
-    border-radius: 12px;
-    font-size: 10px; font-weight: bold;
-    letter-spacing: 1px;
-    margin-top: 8px;
-  }
-  .g-choice.is-faded {
-    opacity: 0.35;
-  }
-  .g-choice .g-label {
-    font-weight: bold;
-    color: var(--red-pen);
-    display: block;
-    margin-bottom: 2px;
-    font-size: 13px;
+  /* a low screen: everything a little smaller */
+  @media (max-width: 1100px) and (min-width: 721px) and (min-aspect-ratio: 9/10) { .source { display: block; width: fit-content; margin: 14px 0 0 4px; } }      /* a small window: no room beside the button, the paper is there */
+  @media (max-height: 780px) and (min-width: 721px) { .caps p { font-size: 20px; } .caps b { font-size: 15px; } }
+  @media (max-height: 640px) and (min-width: 721px) { .caps p { font-size: 18px; } .opening h1 { font-size: min(7.4vw, 17.5vh); } .scene-on .opening, .scene-on .closing { bottom: 21vh; } .closing h2 { font-size: min(3.5vw, 9vh); } .play { margin-top: 16px; padding: 12px 24px; font-size: 17px; } .opening .lead, .closing p { font-size: 16px; line-height: 1.55; } }
+  @media (max-height: 460px) { .scene-on .opening { bottom: 24vh; } .opening .eyebrow { display: none; } .scene-on .hint, .scene-on.lang-en .hint { left: 340px; bottom: 21px; font-size: 13px; } .scene-on .hint span { display: none; } .caps p { font-size: 14px; line-height: 1.38; } .caps b { font-size: 13px; line-height: 1.3; } .closing .mark { margin-bottom: 0.3em; } .closing p { margin-top: 0.4em; } }
+
+  @media (max-width: 720px) {
+    .eyebrow { font-size: 14px; } .opening .lead, .lang-en .opening .lead { font-size: 17px; line-height: 1.65; }
+    .closing h2 { font-size: 31px; } .lang-en .closing h2 { font-size: 27px; max-width: 10.4em; } .closing p { font-size: 16px; line-height: 1.65; margin-top: 0.6em; } .play { margin-top: 18px; padding: 14px 26px; font-size: 18px; } .source { margin-left: 18px; }
+    .closing .mark { font-size: 15px; margin-bottom: 0.5em; }
+    .ends a, .lang-en .ends a { font-size: 13px; font-weight: 600; } .lang-en .ends a { font-size: 12px; }
+    .s-head { padding-top: 14px; } .s-course { font-size: 15px; line-height: 24px; } .s-title { font-size: min(35px, 9vw) !important; line-height: 44px !important; white-space: nowrap; } .s-for { font-size: min(15px, 3.85vw); line-height: 24px; white-space: nowrap; }
+    .s-who { display: block; margin: 0; bottom: var(--L); left: 0; font-size: 15px; line-height: var(--L); } .s-who .f { display: block; } .s-who .hand { font-size: 23px; margin-left: 6px; } .s-who small { font-size: 12px; margin-left: 4px; } .lang-en .s-who .hand { font-size: 22px; margin-left: 5px; } .lang-en .s-who small { margin-left: 4px; }
+    .s-score { width: 98px; height: 78px; top: calc(var(--L) * 3 + 2px); right: 0; border-width: 1.6px; } .s-score b { left: 8px; top: 2px; font-size: 13px; line-height: 20px; } .s-score i { right: 6px; bottom: 4px; font-size: 13px; line-height: 20px; } .s-score .slot { left: 7px; bottom: 6px; width: 50px; height: 40px; }
+    .sheet .s-why { font-size: 20px !important; line-height: 30px !important; } .lang-en .sheet .s-why { font-size: 21px !important; }
+    .q-h { grid-template-columns: 34px 1fr auto; } .q-h h3 { padding-right: 12px; } .q-h b { font-size: 20px; margin-left: 0; } .q-b { padding-left: 0; } .q-m { font-size: 16px; } .q-m .slot { width: 46px; }
+    .opts, .src { font-size: 17px; } .opts.col { grid-template-columns: 1fr; grid-auto-flow: row; grid-template-rows: none; } .opts.three { grid-template-columns: 1fr; } .opts li { margin-left: 4px; } .src .slot { width: 28px; margin-right: 4px; }
+    .strip .how { font-size: 15px; right: 16px; }
+    .strip { margin: var(--L) calc(9px - var(--out)) 0 calc(9px - var(--in)); height: calc(var(--L) * 8); }
+    .prints { grid-template-columns: 1fr 1fr; gap: 14px; margin: 0 6px 0 0; height: calc(var(--L) * 16); height: round(up, calc((100vw - 74px) * 1.5 + 53px), var(--L)); } .prints a:first-child { grid-column: 1 / 3; grid-row: auto; }      /* as high as the photos are, and then to the next ruled line */
+    /* the two buttons at the bottom: the paper goes dark under them, as it does under the bar at the top, so they never lie on a sentence */
+    body.scene-on::after, body.flat::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height: 104px; z-index: 150; pointer-events: none; opacity: 0; transition: opacity 0.4s; background: linear-gradient(transparent, rgba(24,13,8,0.94) 46%); } body.scene-on.reading::after, body.flat::after { opacity: 1; }
+    .heaps { height: calc(var(--L) * 9); } .heap.a { width: 55%; } .heap.b { width: 38%; } .heap .slot { height: calc(var(--L) * 4.4); } .heap p { font-size: 16px; line-height: calc(var(--L) * 0.62); bottom: calc(var(--L) * 2.42 - 3px); } .heap p b { display: block; font-size: 23px; }
+    .heaps small { font-size: 14px; line-height: calc(var(--L) * 0.60); bottom: calc(var(--L) * 0.24); }
+    .two { grid-template-columns: 1fr; } .two > div + div { margin-top: var(--L); } .two h3 { font-size: 19px; }
+    .caps p { font-size: 18px; line-height: 1.55; } .caps b { font-size: 16px; }
+    .lab-next { padding-top: 30vh; } .foot, .lang-en .foot { padding: 24px 5vw 96px; }
+    body:not(.scene-on) .years { grid-template-columns: 1fr 1fr; gap: 18px 0; }
   }
 
-  /* ending state variant */
-  .game-scene.is-ending {
-    text-align: center;
-    background: var(--paper);
-  }
-  .game-scene.is-ending .character { font-size: 92px; }
-  .game-scene.is-ending .ending-title {
-    font-family: var(--game);
-    font-size: 22px; font-weight: bold;
-    color: var(--ink);
-    margin: 6px 0 8px;
-  }
-  .game-scene.is-ending .ending-tag {
-    display: inline-block;
-    background: #F4A261;
-    color: white;
-    padding: 4px 14px;
-    border-radius: 14px;
-    font-size: 12px;
-    margin-bottom: 14px;
-  }
-  .game-scene.is-ending .ending-summary {
-    background: #F4F1ED;
-    border-radius: 12px;
-    padding: 14px;
-    font-size: 13px;
-    line-height: 1.55;
-    text-align: left;
-    margin: 10px 0;
-  }
-  .game-scene.is-ending .ending-econ {
-    background: var(--ink);
-    color: white;
-    border-radius: 12px;
-    padding: 12px;
-    font-size: 12px; line-height: 1.5;
-    text-align: left;
-  }
-  .game-scene.is-ending .ending-econ strong { color: var(--yellow); }
+  @media (min-width: 480px) and (max-width: 720px) { .prints { grid-template-columns: minmax(0, 2.13fr) minmax(0, 1fr); gap: 18px 22px; height: calc(var(--L) * 13); height: round(up, calc((100vw - 98px) * 0.681 + 46px), var(--L)); } .prints a:first-child { grid-column: auto; grid-row: 1 / 3; } }
+  @media (max-width: 413px) { .go { width: min-content; } } @media (max-width: 389px) { .lang-cn .s-who small { margin-left: -3px !important; } }      /* two lines, and the red line only as long as the words */
+  @media (max-width: 384px) { .s-who .hand { font-size: 21px; margin-left: 5px; } .s-who small, .lang-en .s-who small { font-size: 12px; margin-left: 3px; } .lang-en .s-who { font-size: 14px; } .lang-en .s-who .hand { font-size: 20px; margin-left: 4px; } }
+  @media (max-width: 360px) { .s-who .f:last-child > span:not(.hand) { display: none; } .s-who .f:last-child .hand { margin-left: 0; } }
+  @media (max-width: 340px) { .s-who .hand, .lang-en .s-who .hand { font-size: 19px; } .heap p b { font-size: 21px; } }
+  /* a short phone: the last words move together so that the five endings keep their place */
+  @media (max-width: 720px) and (max-height: 740px) { .scene-on .closing { top: 9vh; } .closing .mark { font-size: 14px; margin-bottom: 0.3em; line-height: 1.5; } .closing .mark b { font-size: 21px; margin-right: 8px; } .closing h2, .lang-en .closing h2 { font-size: 25px; line-height: 1.2; } .closing p { font-size: 15px; line-height: 1.5; margin-top: 0.4em; } .play { margin-top: 11px; padding: 10px 20px 11px; font-size: 16px; } .source { font-size: 15px; } .caps p { font-size: 15.5px; line-height: 1.45; } .scene-on .opening { top: 10.5vh; } .opening h1 { font-size: 50px; } .opening .lead, .lang-en .opening .lead { font-size: 16px; line-height: 1.55; } .scene-on .hint, .scene-on.lang-en .hint { margin-top: 10px; } }
 
-  /* red-pen annotation floating on the game card */
-  .pen-note {
-    position: absolute;
-    font-family: var(--hand);
-    color: var(--red-pen);
-    font-size: 22px;
-    line-height: 1.1;
-    transform: rotate(-6deg);
-    pointer-events: none;
-    max-width: 200px;
-  }
-  .pen-note .arrow {
-    display: block;
-    font-size: 30px;
-    line-height: 0.6;
-    margin-top: 4px;
-  }
-  .pen-note.top-right { top: -18px; right: -60px; transform: rotate(6deg); }
-  .pen-note.left      { top: 34%; left: -140px; }
-  .pen-note.bottom    { bottom: -40px; left: 30px; transform: rotate(-4deg); }
+  /* a phone on its side: the stages are pinned, so a covered word could not be scrolled free. The two buttons step back meanwhile */
+  @media (max-height: 460px) { .caps p { font-size: 14px; line-height: 1.38; } .caps b { font-size: 13px; line-height: 1.3; } .scene-on .lab-enter, .scene-on .lab-lang { transition: opacity 0.3s; } body.stages .lab-enter, body.stages .lab-lang { opacity: 0; pointer-events: none; } }
+  @media (max-height: 460px) and (min-width: 600px) { .scene-on .closing::before { content: ""; position: absolute; inset: -54px -16vw -44px 0; z-index: -1; background: linear-gradient(90deg, rgba(7,7,12,0.74), rgba(7,7,12,0.56) 56%, transparent); -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent); } .scene-on .closing { top: 54px; bottom: auto; width: 50vw; } .scene-on .closing .mark { font-size: 14px; line-height: 1.45; } .scene-on .closing h2, .scene-on.lang-en .closing h2 { font-size: 24px; line-height: 1.2; max-width: none; } .scene-on.lang-en .closing p:not(.mark) { max-width: none; } .scene-on .closing p:not(.mark) { font-size: 15px; line-height: 1.45; } .scene-on .play { margin-top: 14px; padding: 10px 22px 11px; } .ends a, .lang-en .ends a { font-size: 14px; } .lang-en .ends li:nth-child(5) { margin-left: 10px; } }
+  @media (prefers-reduced-motion: reduce) { .hint i { animation: none; } }
 
-  /* chapter progress pips under game card */
-  .chapter-pips {
-    display: flex; gap: 6px;
-    justify-content: center;
-    margin-top: 22px;
-  }
-  .chapter-pips .pip {
-    width: 22px; height: 4px;
-    background: var(--rule-2);
-    border-radius: 2px;
-    transition: background 0.3s, transform 0.3s;
-  }
-  .chapter-pips .pip.is-on {
-    background: var(--red-pen);
-    transform: scaleY(1.6);
-  }
-
-  /* ---------- RIGHT: cards column ---------- */
-  .cards-col {
-    position: relative;
-    justify-self: center;
-    width: min(92%, 480px);
-    height: 76vh;
-  }
-  .card {
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    background: var(--paper);
-    border: 1.5px solid var(--rule-2);
-    border-left: 5px solid var(--red-pen);
-    border-radius: 4px;
-    padding: 30px 34px;
-    opacity: 0;
-    transform: translateY(24px);
-    transition: opacity 0.55s ease, transform 0.55s ease;
-    pointer-events: none;
-    box-shadow: 6px 6px 0 rgba(45,48,71,0.08);
-  }
-  .card.is-active {
-    opacity: 1;
-    transform: translateY(0);
-    pointer-events: auto;
-  }
-  .card.is-turn { border-left-color: var(--peach); background: linear-gradient(180deg, #FFF8ED 0%, var(--paper) 100%); }
-  .card .c-version {
-    font-family: var(--mono);
-    font-size: 11px; letter-spacing: 0.28em;
-    text-transform: uppercase;
-    color: var(--red-pen);
-    margin-bottom: 12px;
-    display: flex; align-items: center; gap: 10px;
-  }
-  .card.is-turn .c-version { color: #b25c00; }
-  .card .c-version .turn-badge {
-    background: var(--yellow);
-    color: var(--ink);
-    padding: 2px 8px;
-    border-radius: 3px;
-    font-size: 9px;
-    letter-spacing: 0.2em;
-  }
-  .card h3 {
-    font-family: var(--serif);
-    font-size: 26px; font-weight: 600;
-    line-height: 1.2;
-    letter-spacing: -0.01em;
-    color: var(--ink);
-    margin-bottom: 14px;
-  }
-  .card h3 em { font-style: italic; color: var(--red-pen); }
-  .card p {
-    font-size: 15px;
-    line-height: 1.68;
-    color: var(--ink-soft);
-    margin-bottom: 10px;
-  }
-  .card p:last-child { margin-bottom: 0; }
-  .card code {
-    font-family: var(--mono);
-    font-size: 13px;
-    background: var(--paper-2);
-    padding: 1px 6px;
-    border-radius: 3px;
-    color: var(--ink);
-  }
-  .card .aside {
-    margin-top: 14px;
-    padding-top: 12px;
-    border-top: 1px dashed var(--rule-2);
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--ink-soft);
-    letter-spacing: 0.06em;
-  }
-
-  /* progress dots (bottom of stage) */
-  .card-progress {
-    position: absolute;
-    bottom: 26px; left: 50%;
-    transform: translateX(-50%);
-    display: flex; gap: 8px;
-    z-index: 10;
-  }
-  .card-progress .pd {
-    width: 22px; height: 3px;
-    background: var(--rule-2);
-    border-radius: 2px;
-    transition: background 0.3s, transform 0.3s;
-  }
-  .card-progress .pd.active {
-    background: var(--red-pen);
-    transform: scaleY(1.8);
-  }
-
-  /* ---------- lessons ---------- */
-  .lessons-section {
-    position: relative; z-index: 5;
-    max-width: 1080px; margin: 0 auto;
-    padding: 120px 6vw 60px;
-  }
-  .l-eyebrow {
-    font-family: var(--mono);
-    font-size: 11px; letter-spacing: 0.4em;
-    color: var(--red-pen); text-transform: uppercase;
-    margin-bottom: 18px;
-  }
-  .l-title {
-    font-family: var(--serif);
-    font-weight: 800;
-    font-size: clamp(36px, 5vw, 60px);
-    line-height: 1.08;
-    letter-spacing: -0.02em;
-    color: var(--ink);
-    margin-bottom: 50px;
-  }
-  .l-title em {
-    font-style: italic;
-    color: var(--red-pen);
-    background: linear-gradient(180deg, transparent 68%, rgba(255, 224, 102, 0.7) 68%);
-    padding: 0 6px;
-  }
-  .lessons {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 28px;
-  }
-  .lesson {
-    padding: 26px 28px;
-    background: var(--paper);
-    border: 1.5px solid var(--rule-2);
-    border-radius: 4px;
-    box-shadow: 4px 4px 0 rgba(45,48,71,0.08);
-  }
-  .lesson .num {
-    font-family: var(--mono);
-    font-size: 11px; letter-spacing: 0.28em;
-    color: var(--red-pen);
-    display: block; margin-bottom: 8px;
-  }
-  .lesson h4 {
-    font-family: var(--serif);
-    font-size: 21px; font-weight: 600;
-    line-height: 1.25;
-    color: var(--ink);
-    margin-bottom: 10px;
-  }
-  .lesson p {
-    font-size: 15px;
-    line-height: 1.65;
-    color: var(--ink-soft);
-  }
-
-  .next-block {
-    margin-top: 60px;
-    padding: 32px;
-    background: var(--paper-2);
-    border-left: 4px solid var(--peach);
-    border-radius: 4px;
-  }
-  .next-block h3 {
-    font-family: var(--serif);
-    font-size: 22px;
-    margin-bottom: 12px;
-  }
-  .next-block ul { list-style: none; padding: 0; }
-  .next-block li {
-    padding-left: 24px; position: relative;
-    margin: 10px 0;
-    font-size: 15px;
-    line-height: 1.6;
-    color: var(--ink-soft);
-  }
-  .next-block li::before {
-    content: "→";
-    position: absolute; left: 0;
-    color: var(--peach);
-    font-weight: bold;
-  }
-
-  /* ---------- replay strip ---------- */
-  .replay-strip {
-    position: relative; z-index: 5;
-    max-width: 1080px; margin: 0 auto;
-    padding: 40px 6vw 40px;
-  }
-  .replay-strip h3 {
-    font-family: var(--mono);
-    font-size: 11px; letter-spacing: 0.32em;
-    text-transform: uppercase;
-    color: var(--red-pen);
-    margin-bottom: 20px;
-  }
-  .replay-grid {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 10px;
-  }
-  .replay-cell {
-    display: block;
-    padding: 16px 12px;
-    background: var(--paper);
-    border: 1.5px solid var(--rule-2);
-    border-radius: 4px;
-    text-align: center;
-    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
-  }
-  .replay-cell:hover {
-    transform: translateY(-3px);
-    box-shadow: 4px 4px 0 var(--peach);
-    border-color: var(--red-pen);
-  }
-  .replay-cell .r-emoji { font-size: 32px; display: block; margin-bottom: 6px; }
-  .replay-cell .r-title {
-    display: block;
-    font-family: var(--serif);
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--ink);
-    line-height: 1.25;
-    margin-bottom: 4px;
-  }
-  .replay-cell .r-path {
-    font-family: var(--mono);
-    font-size: 10px;
-    color: var(--ink-soft);
-    letter-spacing: 0.1em;
-  }
-
-  /* ---------- CTA ---------- */
-  .cta-block {
-    position: relative; z-index: 5;
-    max-width: 880px; margin: 0 auto;
-    padding: 80px 6vw 60px;
-    text-align: center;
-  }
-  .cta-eyebrow {
-    font-family: var(--mono);
-    font-size: 11px; letter-spacing: 0.32em;
-    color: var(--red-pen); text-transform: uppercase;
-    margin-bottom: 20px;
-  }
-  .cta-block h2 {
-    font-family: var(--serif);
-    font-weight: 800;
-    font-size: clamp(30px, 4.4vw, 52px);
-    line-height: 1.05;
-    color: var(--ink);
-    margin-bottom: 32px;
-  }
-  .cta-twin { display: inline-flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
-  .cta-primary, .cta-secondary {
-    display: inline-flex; align-items: center; gap: 10px;
-    padding: 16px 30px;
-    font-family: var(--sans);
-    font-weight: 600; font-size: 15px;
-    letter-spacing: 0.02em;
-    border: 3px solid var(--ink);
-    border-radius: 14px;
-    transition: transform 0.2s, box-shadow 0.2s;
-  }
-  .cta-primary {
-    background: var(--peach);
-    color: var(--ink);
-    box-shadow: 6px 6px 0 var(--ink);
-  }
-  .cta-primary:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--ink); }
-  .cta-secondary {
-    background: var(--paper);
-    color: var(--ink);
-    box-shadow: 6px 6px 0 var(--ink);
-  }
-  .cta-secondary:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--ink); }
-  .cta-meta {
-    margin-top: 26px;
-    font-family: var(--mono);
-    font-size: 11px; letter-spacing: 0.2em;
-    color: var(--ink-soft);
-    text-transform: uppercase;
-  }
-
-  .proj-foot {
-    position: relative; z-index: 5;
-    text-align: center;
-    padding: 50px 5vw 40px;
-    border-top: 1px solid var(--rule);
-    margin-top: 20px;
-  }
-  .proj-foot p {
-    font-family: var(--mono);
-    font-size: 11px; letter-spacing: 0.28em;
-    color: var(--ink-soft); margin: 4px 0;
-    text-transform: uppercase;
-  }
-  .proj-foot a { color: var(--red-pen); border-bottom: 1px solid var(--rule); }
-  .proj-foot a:hover { color: var(--ink); }
-
-  /* ---------- lang switch + floating CTA ---------- */
-  .lang-switch {
-    position: fixed;
-    right: 22px; bottom: 22px; z-index: 200;
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 8px 14px;
-    background: rgba(253, 247, 237, 0.92);
-    border: 2px solid var(--ink);
-    border-radius: 14px;
-    font-family: var(--mono);
-    font-size: 11px; letter-spacing: 0.18em;
-    box-shadow: 4px 4px 0 var(--ink);
-  }
-  .lang-switch button {
-    background: none; border: none; padding: 2px 4px;
-    color: var(--ink-soft); cursor: pointer;
-    font-family: var(--mono); font-size: 11px;
-    letter-spacing: 0.18em;
-    transition: color 0.2s;
-  }
-  .lang-switch button.active { color: var(--red-pen); font-weight: 600; }
-  .lang-switch button:hover { color: var(--ink); }
-  .lang-switch .lang-divider { color: var(--rule-2); }
-
-  .cta-float {
-    position: fixed;
-    left: 22px; bottom: 22px; z-index: 200;
-    display: inline-flex; align-items: center; gap: 10px;
-    padding: 12px 22px;
-    background: var(--peach);
-    color: var(--ink);
-    font-family: var(--sans); font-weight: 600;
-    font-size: 13px;
-    border: 2px solid var(--ink);
-    border-radius: 14px;
-    box-shadow: 4px 4px 0 var(--ink);
-    transition: transform 0.2s, box-shadow 0.2s;
-  }
-  .cta-float:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
-
-  /* reveal */
-  .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.8s, transform 0.8s; }
-  .reveal.is-in { opacity: 1; transform: none; }
-
-  /* ---------- lang toggle ---------- */
-  [data-lang="en"] { display: none; }
-  body.lang-en [data-lang="cn"] { display: none; }
-  body.lang-en [data-lang="en"] { display: inline; }
-  body.lang-en [data-lang="en"].block { display: block; }
-
-  @media (max-width: 900px) {
-    .scene-stage { grid-template-columns: 1fr; align-items: start; padding-top: 60px; }
-    .game-shell { display: none; }
-    .cards-col { height: auto; width: min(94%, 480px); }
-    .card { position: relative; margin-bottom: 16px; }
-    .lessons { grid-template-columns: 1fr; }
-    .replay-grid { grid-template-columns: repeat(2, 1fr); }
-    .pen-note { display: none; }
-    .lang-switch { right: 12px; bottom: 12px; padding: 6px 10px; font-size: 10px; }
-    .cta-float  { left: 12px;  bottom: 12px; padding: 10px 16px; font-size: 12px; }
-  }
+  /* ============================================================ without it: the same paper on a plain desk */
+  body:not(.scene-on) .opening { padding: 24vh 6vw 9vh; max-width: 1100px; margin: 0 auto; }
+  /* the first screen is then a photograph of the scene; it is only fetched in that case */
+  body.flat .opening { display: flex; flex-direction: column; justify-content: flex-end; min-height: 100vh; min-height: 100svh; max-width: none; padding: 0 6vw 15.5vh; background: linear-gradient(transparent 82%, #2a170d), url(../assets/ai-revolution/desk-wide.jpg) 50% 22% / cover; }
+  body.flat .opening .lead { max-width: 21em; }
+  @media (max-aspect-ratio: 9/10) { body.flat .opening { justify-content: flex-start; padding: 12vh 6.4vw 0; background-image: linear-gradient(transparent 82%, #2a170d), url(../assets/ai-revolution/desk-tall.jpg); background-position: 50% 100%; } }
+  body:not(.scene-on) .hint { display: none; } body:not(.scene-on) .foot, .lang-en:not(.scene-on) .foot { text-align: center; padding-left: 28px; }
+  body:not(.scene-on) #stage { background: radial-gradient(120% 60% at 62% 12%, #4a2b18, #1b0f09 62%, #0b0a0c); padding-bottom: 60px; }
+  body:not(.scene-on) .sheet { margin: 0 auto; background: linear-gradient(var(--cream), var(--cream)) 0 0 / 100% calc(var(--L) * 6 - 1px) no-repeat, linear-gradient(90deg, transparent calc(var(--in) - 21px), var(--rose) calc(var(--in) - 21px) calc(var(--in) - 19px), transparent calc(var(--in) - 19px)), repeating-linear-gradient(180deg, transparent 0 calc(var(--L) - 1px), var(--line) calc(var(--L) - 1px) var(--L)), var(--cream); box-shadow: 0 30px 70px rgba(0,0,0,0.6); }
+  body:not(.scene-on) .strip { height: auto; border: 3.5px dashed var(--coral); border-radius: 26px; background: var(--cream); padding: 22px 0 22px; }
+  body.flat .strip .photo { display: block; margin: 0 22px 20px; aspect-ratio: 1500 / 659; border-radius: 12px; background: url(../assets/ai-revolution/stages.jpg) 50% / cover; }      /* a photograph of the scene; like the one at the top it is only fetched here */
+  body:not(.scene-on) .strip .edge, body:not(.scene-on) .strip .face, body:not(.scene-on) .caps { display: none; }
+  .years article { padding: 0 16px; font-size: 17px; line-height: 28px; font-weight: 500; } #sum { grid-column: 1 / -1; padding: 16px 16px 0; text-align: center; font-size: 18px; line-height: 28px; } .years b { display: block; font: 700 34px/44px "Comic Sans MS", "Chalkboard SE", cursive; color: var(--coral); } .years i { font-style: normal; color: var(--soft); display: block; }
+  body:not(.scene-on) .closing { padding: 90px 6vw 30px; max-width: 1100px; margin: 0 auto; }
+  body:not(.scene-on) .ends { display: flex; flex-wrap: wrap; gap: 14px 30px; padding: 10px 6vw 60px; max-width: 1100px; margin: 0 auto; } body:not(.scene-on) .ends a { border-bottom: 2px solid var(--c); padding-bottom: 4px; }
+  body.flat #stage { background: linear-gradient(#2a170d 72%, #0b0a0c); } body.flat .sheet { margin-top: 7vh; }
+  .marks { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; } .marks path { fill: none; stroke: var(--red); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
 </style>
 </head>
-<body>
+<body class="lang-cn">
+<script>(function (b) { var l = null; try { l = localStorage.getItem('ydl-lang'); } catch (e) {} b.classList.remove('lang-cn', 'lang-en'); b.classList.add(l === 'cn' || (l !== 'en' && /^zh/i.test(navigator.language || '')) ? 'lang-cn' : 'lang-en'); if (window.WebGL2RenderingContext) b.classList.add('scene-on'); })(document.body);</script>      <!-- before anything is painted: the right language, and not all the chapters at once -->
+<canvas id="desk" class="lab-canvas" aria-hidden="true"></canvas>
 
-<div class="paper-bg"></div>
-<div class="grid-bg"></div>
-
-<nav class="nav-bar">
-  <a href="../" class="back-link">← <span data-lang="cn">返回实验室</span><span data-lang="en">back to lab</span></a>
-  <span class="nav-brand">DR · AI Revolution · A CASE STUDY</span>
+<nav class="lab-nav">
+  <a class="lab-home" href="../#work"><span class="arr">←</span>Yao Design Lab<span class="dot">.</span></a>
+  <span class="lab-name">The AI Revolution</span>
 </nav>
 
-<!-- ===================== intro ===================== -->
-<section class="proj-intro">
-  <span class="proj-tag"><span data-lang="cn">经济 · Econ 12 期末</span><span data-lang="en">Economy · Econ 12 Final</span></span>
-  <h1 class="proj-h1">
-    <span data-lang="cn">一份经济作业, 我把它做成了<em>能玩的游戏</em></span>
-    <span data-lang="en">An econ homework — I turned it <em>into a game</em></span>
-  </h1>
-  <p class="proj-lead">
-    <span data-lang="cn">Econ 12 期末给了 10 个选题, 我挑了第 10 个: AI 对加拿大经济的冲击. 老师给的形式是 "choose your own adventure". 大多数同学交 slides. 我把这句话当真了 — 做成了一个 14 分钟能玩完的分支游戏, 挂在永久 URL 上, 任何人打开链接就能玩。</span>
-    <span data-lang="en">Econ 12's final gave us 10 topics — I picked #10: AI's impact on Canada's economy. The brief literally said "choose your own adventure." Most classmates delivered slide decks. I took the wording seriously and built a 14-minute branching game, deployed to a permanent URL that any classmate or teacher can open.</span>
-  </p>
+<main>
+<div id="track">
+<div id="stage">
 
-  <div class="essential-q">
-    <p>
-      <span data-lang="cn">"AI 在加拿大创造的新经济机会, 足够弥补它取代的工作数量吗?"</span>
-      <span data-lang="en">"Are the new economic opportunities created by AI in Canada enough to compensate for the number of jobs it replaces?"</span>
-      <span class="en"><span data-lang="cn">Answer (from the game): Yes — but ONLY if Canada (and you) act deliberately and quickly.</span><span data-lang="en">Answer from the game: Yes — but ONLY if Canada (and you) act deliberately and quickly.</span></span>
+  <header class="opening" id="opening">
+    <p class="eyebrow"><span data-lang="cn">Econ 12 期末作业 · 2026 年 6 月</span><span data-lang="en">Econ 12 final project · June 2026</span></p>
+    <h1>The AI<br/>Revolution</h1>
+    <p class="lead">
+      <span data-lang="cn">一个打开网页就能玩的<span class="nb">小游戏</span>：做 4 个决定，<span class="nb">从 2026 走到 2035，</span>看你落在哪一种结局。</span>
+      <span data-lang="en">A small game you play in the browser. Make 4 decisions on the way from 2026 to 2035, and see which ending you land in.</span>
     </p>
-  </div>
+    <p class="hint" id="hint"><span data-lang="cn">往下滑，看看这张卷子</span><span data-lang="en">Scroll to read the paper</span><i>↓</i></p>
+  </header>
 
-  <div class="stack-tags">
-    <span>Vanilla HTML/CSS/JS</span>
-    <span>Single file · zero deps</span>
-    <span>GitHub Pages</span>
-    <span>Playwright</span>
-    <span>APA 7th bibliography</span>
-    <span>$0 hosting</span>
-  </div>
-</section>
+  <!-- ============================================================ the exam paper -->
+  <article class="sheet" id="sheet">
 
-
-<!-- ===================== sticky stage ===================== -->
-<div class="scroll-track" id="scrollTrack">
-  <div class="scene-stage">
-
-    <!-- LEFT: fake game scene card that mimics the actual game -->
-    <div class="game-shell">
-      <div id="gameScene" class="game-scene">
-        <!-- populated by JS from GAME_STATES -->
+    <header class="s-head">
+      <p class="s-course"><span data-lang="cn">ECON 12 期末作业</span><span data-lang="en">ECON 12 final project</span></p>
+      <h2 class="s-title">The AI Revolution</h2>
+      <p class="s-for"><span data-lang="cn">分数和批注不是学校给的，是批着玩的。</span><span data-lang="en">The marks are for fun, not from the school.</span></p>
+      <div class="s-score" data-draw="box"><b><span data-lang="cn">总分</span><span data-lang="en">Score</span></b><span class="slot" data-mark="number" data-value="99" data-act="end"></span><i>/ 100</i></div>
+      <p class="s-why hand" data-red="why"><span data-lang="cn">-1 知识卡计划 4 张，只做了 3 张</span><span data-lang="en">-1 planned 4 knowledge cards, made 3</span></p>
+      <div class="s-who">
+        <span class="f"><span data-lang="cn">姓名</span><span data-lang="en">Name</span><span class="hand">Daniel Rong</span></span>
+        <span class="f"><span data-lang="cn">老师</span><span data-lang="en">Teacher</span><span class="hand">Ms. Undefine</span><small><span data-lang="cn">（查无此人）</span><span data-lang="en">(not real)</span></small></span>
       </div>
+    </header>
 
-      <div class="pen-note top-right">
-        <span data-lang="cn">医院里那个学姐<br/>说她见过这个!</span>
-        <span data-lang="en">a nurse told me she<br/>saw this play out irl!</span>
-        <span class="arrow">↙</span>
+    <section class="q">
+      <div class="q-h"><b class="pr">Q1</b><h3 class="pr"><span data-lang="cn">从作业单的<span class="nb">十个题目里，</span><span class="nb">选一个。</span></span><span data-lang="en">Pick one of the ten topics on the assignment sheet.</span></h3><span class="q-m pr"><i class="slot" data-mark="number" data-value="5"></i>/ 5</span></div>
+      <div class="q-b">
+        <ol class="opts col">
+          <li><i class="ring" data-draw="ring"></i><span>1. Fiscal Architect</span></li>
+          <li><i class="ring" data-draw="ring"></i><span>2. Global Ripple</span></li>
+          <li><i class="ring" data-draw="ring"></i><span>3. Ethical Consumer</span></li>
+          <li><i class="ring" data-draw="ring"></i><span>4. Affordability</span></li>
+          <li><i class="ring" data-draw="ring"></i><span>5. Gig Economy</span></li>
+          <li><i class="ring" data-draw="ring"></i><span>6. Carbon Tax</span></li>
+          <li><i class="ring" data-draw="ring"></i><span>7. Cryptocurrency vs. Fiat</span></li>
+          <li><i class="ring" data-draw="ring"></i><span>8. Poverty Trap</span></li>
+          <li><i class="ring" data-draw="ring"></i><span>9. Free Trade</span></li>
+          <li data-mark="circle" data-pad="20,-1"><i class="ring" data-draw="ring"></i><span>10. AI Revolution</span></li>
+        </ol>
+        <p class="hand"><span data-lang="cn">作业单上写 “Choose your own adventure”，意思是题目自己选。我选第 10 个：AI 已经是我每天生活里很大的一部分。</span><span data-lang="en">“Choose your own adventure” on the sheet meant: choose your own topic. I picked number 10. AI has already become a major part of my daily life.</span></p>
       </div>
+    </section>
 
-      <div class="chapter-pips" id="chapterPips">
-        <div class="pip is-on"></div>
-        <div class="pip"></div>
-        <div class="pip"></div>
-        <div class="pip"></div>
-        <div class="pip"></div>
-        <div class="pip"></div>
-        <div class="pip"></div>
+    <section class="q">
+      <div class="q-h"><b class="pr">Q2</b><h3 class="pr"><span data-lang="cn">写出你想回答的问题。</span><span data-lang="en">Write down the question you want to answer.</span></h3><span class="q-m pr"><i class="slot" data-mark="number" data-value="10"></i>/ 10</span></div>
+      <div class="q-b">
+        <p class="hand"><span data-lang="cn">AI 在加拿大创造的新经济机会，<span data-mark="line" data-under="1">足够弥补它取代的工作数量吗？</span></span><span data-lang="en">Are the new economic opportunities created by AI in Canada <span data-mark="line" data-under="1">enough to compensate</span> for the number of jobs it replaces?</span></p>
       </div>
-    </div>
+    </section>
 
-    <!-- RIGHT: version cards -->
-    <div class="cards-col">
+    <section class="q">
+      <div class="q-h"><b class="pr">Q3</b><h3 class="pr"><span data-lang="cn">用什么形式展示？</span><span data-lang="en">How will you present it?</span></h3><span class="q-m pr"><i class="slot" data-mark="number" data-value="5"></i>/ 5</span></div>
+      <div class="q-b">
+        <ol class="opts three">
+          <li><i class="ring" data-draw="ring"></i><span data-mark="strike" data-lang="cn">A. 幻灯片</span><span data-mark="strike" data-lang="en">A. Slides</span></li>
+          <li><i class="ring" data-draw="ring"></i><span data-lang="cn">B. 口头介绍</span><span data-lang="en">B. A talk</span></li>
+          <li data-mark="circle" data-pad="18,-1"><i class="ring" data-draw="ring"></i><span data-lang="cn">C. 能玩的网站</span><span data-lang="en">C. A website you can play</span></li>
+        </ol>
+        <p class="hand"><span data-lang="cn">本来打算做幻灯片，最后做成了游戏。与其讲给你听 AI 会影响谁，不如让你自己过一遍这十年。</span><span data-lang="en">The plan was slides. It became a game: instead of explaining who AI will affect, it lets you live the ten years yourself.</span></p>
+      </div>
+    </section>
 
-      <article class="card is-active" data-card="0">
-        <p class="c-version">v1.0 · <span data-lang="cn">收到题目</span><span data-lang="en">the brief</span></p>
-        <h3>
-          <span data-lang="cn">十选一, 挑最难的一道</span>
-          <span data-lang="en">Ten topics — picked the hardest</span>
-        </h3>
-        <p>
-          <span data-lang="cn">Econ 12 期末给了 10 道命题作文, 我挑了第 10 号: The "AI Revolution" Economic Forecast. 别人都在挑通胀 / 供需 / 汇率这种课堂常客, 但这题的数据是活的 — 每周都有新报告出来。</span>
-          <span data-lang="en">Ten prompts on the sheet. I picked #10: The "AI Revolution" Economic Forecast. Most classmates went for classic topics — inflation, supply-demand, exchange rates. Mine had the freshest data: new reports drop every week.</span>
-        </p>
-        <p>
-          <span data-lang="cn">Essential Question 初稿写得太抽象, 后来加了"加拿大 + 2026 → 2035 + 数字"三个约束才立住。</span>
-          <span data-lang="en">First draft of the essential question was too abstract. Only landed after clamping it with three constraints: <em>Canada</em>, <em>2026–2035</em>, and <em>a number.</em></span>
-        </p>
-      </article>
+    <section class="q">
+      <div class="q-h"><b class="pr">Q4</b><h3 class="pr"><span data-lang="cn">列出你的资料来源。</span><span data-lang="en">List your sources.</span></h3><span class="q-m pr"><i class="slot" data-mark="number" data-value="20"></i>/ 20</span></div>
+      <div class="q-b">
+        <ul class="src">
+          <li><span class="pr">Statistics Canada, 2025</span><i class="slot" data-mark="tick"></i></li>
+          <li><span class="pr">Bank of Canada, 2026</span><i class="slot" data-mark="tick"></i></li>
+          <li><span class="pr">IRPP, 2025</span><i class="slot" data-mark="tick"></i></li>
+          <li><span class="pr">Vector Institute, 2025</span><i class="slot" data-mark="tick"></i></li>
+          <li><span class="pr">World Economic Forum, 2025</span><i class="slot" data-mark="tick"></i></li>
+        </ul>
+        <p class="hand"><span data-lang="cn">一共 13 份，这里写 5 份。知识卡上的数字引自公开报告；2029 年以后的新闻，是编给剧情的。</span><span data-lang="en">13 in all, five of them here. The figures on the knowledge cards are quoted from published reports. Headlines from 2029 on are invented for the story.</span></p>
+      </div>
+    </section>
 
-      <article class="card" data-card="1">
-        <p class="c-version">v1.1 · <span data-lang="cn">数据锁到真实来源</span><span data-lang="en">every number, cited</span></p>
-        <h3>
-          <span data-lang="cn">Bibliography 全部转成 APA 7th</span>
-          <span data-lang="en">Full bibliography, APA 7th</span>
-        </h3>
-        <p>
-          <span data-lang="cn">Statistics Canada, Bank of Canada, WEF Future of Jobs 2025, Vector Institute, BDC, Brookfield Institute, IRPP, ILO, OECD — 每条数据都对得回一个真实报告。游戏里所有"新闻标题"和"数据卡"引用的数字, 都在参考文献里能找到。</span>
-          <span data-lang="en">Statistics Canada, Bank of Canada, WEF Future of Jobs 2025, Vector Institute, BDC, Brookfield, IRPP, ILO, OECD. Every stat quoted in-game — every "breaking news" headline, every knowledge card figure — traces back to a real report in the bibliography.</span>
-        </p>
-        <div class="aside">
-          <span data-lang="cn">"$195,000/yr per AI job" → Vector Institute · "42% of Canadian jobs at automation risk" → Brookfield · "92M eliminated, 170M created" → WEF 2025</span>
-          <span data-lang="en">"$195K/yr per AI job" → Vector · "42% jobs at risk" → Brookfield · "92M lost, 170M created" → WEF 2025</span>
+    <section class="q">
+      <div class="q-h"><b class="pr">Q5</b><h3 class="pr"><span data-lang="cn">描述你设计的互动体验。</span><span data-lang="en">Describe the interactive experience you designed.</span></h3><span class="q-m pr"><i class="slot" data-mark="number" data-value="19"></i>/ 20</span></div>
+      <div class="q-b">
+        <p class="hand"><span data-lang="cn">你是一个 18 岁的加拿大人，2026 年 6 月刚刚高中毕业。做 4 个决定，走到 2035 年，落进 5 种结局里的一种。</span><span data-lang="en">You are 18, you are Canadian, and in June 2026 you have just finished high school. Make 4 decisions on the way to 2035 and land in one of 5 endings.</span></p>
+        <p class="hand"><span data-lang="cn">前三个决定之后，各有一张知识卡，告诉你刚才的事在经济学里叫什么。</span><span data-lang="en">After each of the first three, a knowledge card tells you what economists call the thing you just went through.</span></p>
+      </div>
+    </section>
+
+    <section class="strip" id="strip">
+      <i class="edge"></i>
+      <div class="face" aria-hidden="true" data-off><div><b>2026</b></div><div><b>2029</b></div><div><b>2032</b></div><div><b>2035</b></div></div>
+      <p class="how"><i>✂︎</i><span data-lang="cn">沿虚线剪开</span><span data-lang="en">Cut along the line</span></p>
+      <div class="photo" data-off role="img" aria-label="The four stages, cut out of paper and lit by the lamp: 2026, 2029, 2032, 2035"></div>
+      <div class="years" id="years" data-off>
+        <article><b>2026</b><i><span data-lang="cn">18 岁</span><span data-lang="en">Age 18</span></i><p><span data-lang="cn"><span class="nb">高中毕业。</span><span class="nb">读计算机，</span><span class="nb">读写作，</span><span class="nb">还是不上大学？</span></span><span data-lang="en">School is over. Computer science, writing, or no university?</span></p></article>
+        <article><b>2029</b><i><span data-lang="cn">21 岁</span><span data-lang="en">Age 21</span></i><p><span data-lang="cn"><span class="nb">三条路，三种剧情：</span><span class="nb">高薪工作，</span><span class="nb">AI 写的稿子，</span><span class="nb">或者送外卖的小摩托。</span></span><span data-lang="en">Three paths, three stories: a well-paid job, drafts written by AI, or a delivery scooter.</span></p></article>
+        <article><b>2032</b><i><span data-lang="cn">24 岁</span><span data-lang="en">Age 24</span></i><p><span data-lang="cn"><span class="nb">青年失业潮来了。</span><span class="nb">前面怎么选，</span><span class="nb">都躲不开。</span></span><span data-lang="en">Youth unemployment jumps. Whatever you chose, it reaches you too.</span></p></article>
+        <article><b>2035</b><i><span data-lang="cn">27 岁</span><span data-lang="en">Age 27</span></i><p><span data-lang="cn"><span class="nb">最后一个决定，</span><span class="nb">后面是 5 种结局。</span></span><span data-lang="en">One last decision, with 5 endings behind it.</span></p></article>
+        <p id="sum"><span data-lang="cn"><span class="nb">一个起点，</span><span class="nb">三条路，</span><span class="nb">一场谁都躲不开的失业潮，</span><span class="nb">五种结局。</span></span><span data-lang="en">One start, three paths, one wave that nobody escapes, five endings.</span></p>
+      </div>
+    </section>
+
+    <section class="q">
+      <div class="q-h"><b class="pr">Q6</b><h3 class="pr"><span data-lang="cn">怎么交卷？</span><span data-lang="en">How do you hand it in?</span></h3><span class="q-m pr"><i class="slot" data-mark="number" data-value="20"></i>/ 20</span></div>
+      <div class="q-b">
+        <p class="hand"><span data-lang="cn">整个游戏就是一个网页，不用装，打开链接就能玩。画风是卡通：粗边、实心影子、Comic Sans。</span><span data-lang="en">The whole game is one web page. Nothing to install: open the link and play. It is drawn like a cartoon: thick outlines, solid shadows, Comic Sans.</span></p>
+        <div class="prints" id="prints">
+          <a href="https://dr-16.github.io/ai-revolution-game/" target="_blank" rel="noopener"><img src="../assets/ai-revolution/game/open.jpg" width="1000" height="1000" loading="lazy" alt="Opening screen of the game: June 2026, Vancouver, “Begin My Life”" /></a>
+          <a href="https://dr-16.github.io/ai-revolution-game/" target="_blank" rel="noopener"><img src="../assets/ai-revolution/game/card.jpg" width="720" height="720" loading="lazy" alt="Knowledge Card 1 of the game, with its dashed coral edge: human capital" /></a>
+          <a href="https://dr-16.github.io/ai-revolution-game/" target="_blank" rel="noopener"><img src="../assets/ai-revolution/game/ending.jpg" width="720" height="720" loading="lazy" alt="One of the five endings: The AI Revolution Winner" /></a>
         </div>
-      </article>
+        <p class="hand"><a class="go" href="https://dr-16.github.io/ai-revolution-game/" target="_blank" rel="noopener"><span data-lang="cn"><span class="nb">现在就玩</span><span class="nb">（游戏是英文的）</span></span><span data-lang="en" class="nb">Play it now</span><i data-draw="rule"></i></a></p>
+      </div>
+    </section>
 
-      <article class="card is-turn" data-card="2">
-        <p class="c-version">v2.0 · <span class="turn-badge"><span data-lang="cn">转折</span><span data-lang="en">pivot</span></span> <span data-lang="cn">PPT → 能玩的网站</span><span data-lang="en">deck → playable site</span></p>
-        <h3>
-          <span data-lang="cn">题目里明明写了 "choose <em>your own</em> adventure"</span>
-          <span data-lang="en">The prompt literally said "choose <em>your own</em> adventure"</span>
-        </h3>
-        <p>
-          <span data-lang="cn">已经在写 slides 了, 突然反应过来: 老师给的主题词就是这个. 那"用媒介本身回答问题"比用文字总结好一百倍。停掉 PPT, 改做互动网站 — 让玩家亲自做 4 个人生选择, 走完 2026 → 2035 十年时间线。</span>
-          <span data-lang="en">Was halfway into slides when it hit me — that phrase in the prompt was the whole point. Answering it with the <em>medium itself</em> beats answering it with a summary. Ditched the deck. Rebuilt as an interactive site where the player makes 4 real life-choices across 2026 → 2035.</span>
-        </p>
-      </article>
-
-      <article class="card" data-card="3">
-        <p class="c-version">v2.1 · <span data-lang="cn">单文件卡通游戏</span><span data-lang="en">single-file cartoon game</span></p>
-        <h3>
-          <span data-lang="cn">一个 <em>index.html</em>, 954 行, 零依赖</span>
-          <span data-lang="en">One <em>index.html</em>, 954 lines, zero deps</span>
-        </h3>
-        <p>
-          <span data-lang="cn">9 个场景 + 4 张知识卡 + 5 种结局. Comic Sans + 4px 粗黑描边 + 8px 硬阴影, 故意做成学校小报的手感 — 因为它就是。三轴评分 (<code>humanCapital</code> / <code>adaptability</code> / <code>safetyNet</code>) 驱动结局, 同样的选择永远得到同样的结局, 可以复现给老师看。</span>
-          <span data-lang="en">9 scenes + 4 knowledge cards + 5 endings. Comic Sans + 4px black borders + 8px hard shadows — on purpose. It's a school project, look like one. Three-axis scoring (<code>humanCapital</code> / <code>adaptability</code> / <code>safetyNet</code>) drives the ending deterministically, so the same choices always land the same outcome — repeatable for demo.</span>
-        </p>
-      </article>
-
-      <article class="card" data-card="4">
-        <p class="c-version">v2.2 · <span data-lang="cn">全文英译</span><span data-lang="en">full english pass</span></p>
-        <h3>
-          <span data-lang="cn">给加拿大老师看的版本</span>
-          <span data-lang="en">The version for a Canadian teacher</span>
-        </h3>
-        <p>
-          <span data-lang="cn">逻辑 / 评分 / UI 结构一点没动, 只把叙事和选项翻译成英文. HTML <code>lang="en"</code>. 全流程点穿一遍: A → A1 → ① → ① 触发 Winner, C → C2 → ④ → ④ 触发 Permanent Underclass — 5 个结局的判定逻辑全跑通。</span>
-          <span data-lang="en">Kept logic, scoring, and layout untouched. Only narrative + choices + UI copy translated. <code>lang="en"</code>. Verified end-to-end by clicking through: A → A1 → ① → ① lands Winner, C → C2 → ④ → ④ lands Permanent Underclass. All 5 ending branches confirmed.</span>
-        </p>
-      </article>
-
-      <article class="card is-turn" data-card="5">
-        <p class="c-version">v3.0 · <span class="turn-badge"><span data-lang="cn">转折</span><span data-lang="en">pivot</span></span> <span data-lang="cn">本地文件 → 永久 URL</span><span data-lang="en">local file → permanent url</span></p>
-        <h3>
-          <span data-lang="cn">让全班都能点开的<em>一条链接</em></span>
-          <span data-lang="en">A <em>single link</em> the whole class can open</span>
-        </h3>
-        <p>
-          <span data-lang="cn">交一个 .html 文件, 老师看得到, 同学看不到. 挪到 GitHub Pages 之后, 任何人 (老师 / 同学 / 家人 / 陌生人) 打开就能玩. 静态 HTML 无后端, 一年 $0. 这个决定后来变成整个作品集的默认动作 — 所有项目都必须能被链接点开。</span>
-          <span data-lang="en">A local .html file only reaches the teacher. GitHub Pages means anyone with the link plays instantly — teachers, classmates, family, strangers. Static HTML, no backend, $0/year. This move became the default for every subsequent Yao Design Lab project: <em>everything must be a link, not a file.</em></span>
-        </p>
-        <div class="aside">
-          <span data-lang="cn">→ https://dr-16.github.io/ai-revolution-game/</span>
-          <span data-lang="en">→ https://dr-16.github.io/ai-revolution-game/</span>
+    <section class="q">
+      <div class="q-h"><b class="pr">Q7</b><h3 class="pr"><span data-lang="cn"><span class="nb">回到 Q2：</span><span class="nb">够，还是不够？</span></span><span data-lang="en">Back to Q2. Is it enough?</span></h3><span class="q-m pr"><i class="slot" data-mark="number" data-value="20"></i>/ 20</span></div>
+      <div class="q-b">
+        <p class="hand yes"><span data-mark="line" data-lang="cn">够。</span><span data-mark="line" data-lang="en">Yes —</span></p>
+        <p class="hand bal"><span data-lang="cn">但前提是加拿大（和你）<span class="nb">主动去做，</span><span class="nb">而且要快。</span></span><span data-lang="en">but ONLY if Canada (and you) act deliberately and quickly.</span></p>
+        <div class="heaps" id="heaps">
+          <div class="heap a"><i class="slot"></i><p class="pr"><span data-lang="cn"><b>1.7 亿</b>个新岗位</span><span data-lang="en"><b>170 million</b>new jobs</span></p></div>
+          <div class="heap b"><i class="slot"></i><p class="pr"><span data-lang="cn"><b>9,200 万</b>个消失的岗位</span><span data-lang="en"><b>92 million</b>jobs gone</span></p></div>
+          <small class="pr"><span data-lang="cn">1 块 = 100 万个岗位。全球，到 2030 年，各种趋势合计，不只是 AI（世界经济论坛）</span><span data-lang="en">1 block = 1 million jobs. Worldwide by 2030, all trends together, not only AI (World Economic Forum)</span></small>
         </div>
-      </article>
+        <p class="hand"><span data-lang="cn">预计 2025–2035 年，AI 累计让加拿大 GDP 多出 2,980 亿加元（Vector Institute）。机会是够的，但不会自动分到每个人头上。</span><span data-lang="en">AI is projected to add a cumulative $298B to Canada's GDP over 2025–2035 (Vector Institute). There is enough to go round. It does not share itself out.</span></p>
+      </div>
+    </section>
 
-      <article class="card" data-card="6">
-        <p class="c-version">v3.1 · <span data-lang="cn">路线回放模式 + 长图</span><span data-lang="en">replay mode + long screenshots</span></p>
-        <h3>
-          <span data-lang="cn"><code>?stack=A,A1,1,1</code> — <em>一条路一张长图</em></span>
-          <span data-lang="en"><code>?stack=A,A1,1,1</code> — <em>one path, one long image</em></span>
-        </h3>
-        <p>
-          <span data-lang="cn">想让老师看"每条路完整走一遍"是什么样, 但让老师现场点 5 遍不现实。加了 URL 参数 <code>?stack=</code> — 直接把 9 个场景垂直堆叠, 玩家选过的按钮标绿框 "✅ YOUR CHOICE", 其它选项透明度 0.4. 本地起 Playwright + Chromium (headless), 视网膜清晰度自动截 5 张 ~3.8MB 的 PNG。</span>
-          <span data-lang="en">The teacher needs to see each full path — but making them click through 5 times isn't realistic. Added <code>?stack=</code> URL param that renders all 9 scenes stacked vertically, with the picked button green-bordered "✅ YOUR CHOICE" and the rest at 0.4 opacity. Local Playwright + headless Chromium spits out 5 retina PNGs, ~3.8MB each, automated.</span>
-        </p>
-      </article>
+    <section class="q two">
+      <div>
+        <h3 class="pr"><span data-lang="cn">可进步</span><span data-lang="en">Could be better</span></h3>
+        <ul class="hand">
+          <li><i data-draw="rule"></i><span data-lang="cn">最后一步选了退出劳动市场，前面做得再好，也只剩最差的两个结局。</span><span data-lang="en">Choose to drop out at the end and only the two worst endings are left, however well you played.</span></li>
+          <li><i data-draw="rule"></i><span data-lang="cn">第三、四章每个人都一样，只有第二章分岔。</span><span data-lang="en">Chapters 3 and 4 are the same for everyone. Only chapter 2 branches.</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="pr"><span data-lang="cn">收获</span><span data-lang="en">What was gained</span></h3>
+        <ul class="hand">
+          <li><i data-draw="rule"></i><span data-lang="cn">人不一定只能看 PPT 或听人讲，也可以通过亲自参与来学习。</span><span data-lang="en">People don't have to learn only from slides or from someone talking. They can learn by taking part.</span></li>
+          <li><i data-draw="rule"></i><span data-lang="cn">每条路都能回放：点开一个链接，从开场到结局一次看完。</span><span data-lang="en">Every route can be replayed: one link, from opening to ending, on one page.</span></li>
+        </ul>
+      </div>
+    </section>
 
-      <article class="card is-turn" data-card="7">
-        <p class="c-version">v4.0 · <span class="turn-badge"><span data-lang="cn">转折</span><span data-lang="en">pivot</span></span> <span data-lang="cn">从"作品"到"作品集"</span><span data-lang="en">product → package</span></p>
-        <h3>
-          <span data-lang="cn">一份能玩的链接<em>还不够</em></span>
-          <span data-lang="en">A playable link <em>isn't enough</em></span>
-        </h3>
-        <p>
-          <span data-lang="cn">Personal presentation 那天要讲 2.5 分钟, 还得应对 Q&amp;A. 于是加了 2.5 分钟长版 + 1 分钟短版讲稿, 6 条讲台建议, 一份完整的提交清单 (研究报告 / 游戏链接 / 5 张路径截图 / 讲稿 / 复现指南). 老师不用猜怎么打分, 每个 rubric 点都能对齐到一个 artifact。</span>
-          <span data-lang="en">The personal presentation slot needed a 2.5-min talk + Q&amp;A. Wrote a 2.5-min speech + a 1-min short version + 6 stage tips + a full delivery manifest (research report, game URL, 5 path screenshots, speech scripts, rebuild guide). Every rubric line maps to an artifact — no guessing required.</span>
-        </p>
-      </article>
+    <p class="hand sig" data-red="sig"><span data-lang="cn">十个题目出自作业单，其余是批着玩的。Ms. Undefine</span><span data-lang="en">The ten topics come from the assignment sheet. The rest is marked for fun. Ms. Undefine</span></p>
+  </article>
 
-    </div>
+  <div class="caps" id="caps" aria-hidden="true"></div>
+  <div class="doors" id="doors" aria-hidden="true"></div>      <!-- links over the five paper doors, for the mouse; the same five are in the list below, for everybody -->
 
-    <div class="card-progress" id="cardProgress">
-      <div class="pd active"></div><div class="pd"></div><div class="pd"></div><div class="pd"></div>
-      <div class="pd"></div><div class="pd"></div><div class="pd"></div><div class="pd"></div>
-    </div>
-
-  </div>
+  <section class="closing off" id="closing">
+    <p class="mark"><b>99 / 100</b><span data-lang="cn">扣 1 分：知识卡计划做 4 张，只做了 3 张。</span><span data-lang="en">One point off: 4 knowledge cards planned, 3 made.</span></p>
+    <h2><span data-lang="cn">答案不在卷子上，<br/>在游戏里。</span><span data-lang="en">The answers aren't on this paper. They're in the game.</span></h2>
+    <p><span data-lang="cn"><span class="ln">4 个决定，不到 15 分钟。</span><span class="ln">同样的选择，永远是同一个结局。</span></span><span data-lang="en"><span class="ln">4 decisions, under 15 minutes.</span> <span class="ln">The same choices always lead to the same ending.</span></span></p>
+    <a class="play" id="play" href="https://dr-16.github.io/ai-revolution-game/" target="_blank" rel="noopener"><span data-lang="cn">开始游戏</span><span data-lang="en">Play the game</span><i>→</i></a>
+    <a class="source" href="https://github.com/DR-16/ai-revolution-game" target="_blank" rel="noopener"><span data-lang="cn">看源代码</span><span data-lang="en">Source code</span></a>
+  </section>
+  <ul class="ends off" id="ends">
+    <li style="--c:#F4A261"><a href="https://dr-16.github.io/ai-revolution-game/?stack=A,A1,1,1" target="_blank" rel="noopener"><span><span data-lang="cn">赢家</span><span data-lang="en">Winner</span></span></a></li>
+    <li style="--c:#06A77D"><a href="https://dr-16.github.io/ai-revolution-game/?stack=B,B1,1,2" target="_blank" rel="noopener"><span><span data-lang="cn">转型成功</span><span data-lang="en">Pivot</span></span></a></li>
+    <li style="--c:#8b96ad"><a href="https://dr-16.github.io/ai-revolution-game/?stack=C,C2,3,3" target="_blank" rel="noopener"><span><span data-lang="cn">勉强维持</span><span data-lang="en">Hanging on</span></span></a></li>
+    <li style="--c:#E63946"><a href="https://dr-16.github.io/ai-revolution-game/?stack=A,A1,2,4" target="_blank" rel="noopener"><span><span data-lang="cn">结构性失业</span><span data-lang="en">Unemployed</span></span></a></li>
+    <li style="--c:#6d7480"><a href="https://dr-16.github.io/ai-revolution-game/?stack=C,C2,4,4" target="_blank" rel="noopener"><span><span data-lang="cn">永久底层</span><span data-lang="en">Underclass</span></span></a></li>
+  </ul>
 </div>
+</div>
+</main>
 
-
-<!-- ===================== lessons ===================== -->
-<section class="lessons-section reveal">
-  <p class="l-eyebrow">
-    <span data-lang="cn">交完之后 · 学到的几件事</span>
-    <span data-lang="en">POST-SUBMISSION · WHAT I ACTUALLY LEARNED</span>
-  </p>
-  <h2 class="l-title">
-    <span data-lang="cn">一份作业教<em>我</em>的事</span>
-    <span data-lang="en">What one <em>homework</em> taught me</span>
-  </h2>
-
-  <div class="lessons">
-    <article class="lesson">
-      <span class="num">01</span>
-      <h4>
-        <span data-lang="cn">题目里的关键词, 就是它想让你用的形式</span>
-        <span data-lang="en">The prompt's own words are usually the answer format</span>
-      </h4>
-      <p>
-        <span data-lang="cn">"Choose Your Own Adventure" 是题目主题, 我却差点交 PPT. 后来才反应过来: 老师写这句话不是文学修辞, 是暗示 — 用这个形式回答, 分数封顶更高。读题的时候要把题目当 spec, 不是当 vibe。</span>
-        <span data-lang="en">"Choose Your Own Adventure" was in the prompt. I almost delivered slides anyway. When you finally notice, you realise the prompt wasn't decoration — it was a spec. The teacher named the medium; using it lifts the ceiling on your grade. Read prompts like specs, not vibes.</span>
-      </p>
-    </article>
-
-    <article class="lesson">
-      <span class="num">02</span>
-      <h4>
-        <span data-lang="cn">免费的 URL 比昂贵的 demo 更值钱</span>
-        <span data-lang="en">A free URL beats an expensive demo</span>
-      </h4>
-      <p>
-        <span data-lang="cn">GitHub Pages + 静态 HTML = 一年 $0, 老师同学家人陌生人都能点开就玩. 这个成本结构改变了所有后续项目的默认动作 — "能不能挂到 URL 上" 是 v0 的一部分, 不是 v2 才想的事。</span>
-        <span data-lang="en">GitHub Pages + static HTML = $0/year, and teachers, classmates, family, strangers all just click and play. That cost structure changed how every later Yao Design Lab project starts: "does it have a URL?" is a v0 question now, not a v2 afterthought.</span>
-      </p>
-    </article>
-
-    <article class="lesson">
-      <span class="num">03</span>
-      <h4>
-        <span data-lang="cn">一份产品 + 一份使用说明 = 交付</span>
-        <span data-lang="en">A product plus how-to-use-it equals a delivery</span>
-      </h4>
-      <p>
-        <span data-lang="cn">游戏链接是"作品", 5 张路径截图 + 讲稿 + 提交清单 是"说明"。老师不用现场点 5 遍就能看到"所有可能路径的完整走法". 这一步的差别就是"作品"和"作品集"的差别。</span>
-        <span data-lang="en">The game link is the artifact. The 5 path screenshots + speech scripts + delivery manifest are the manual. The teacher doesn't have to click through 5 times to see what every path feels like. That step is the difference between a <em>product</em> and a <em>portfolio</em>.</span>
-      </p>
-    </article>
-
-    <article class="lesson">
-      <span class="num">04</span>
-      <h4>
-        <span data-lang="cn">学校作业, 本来就可以被做到超出范围</span>
-        <span data-lang="en">School work can — and probably should — be over-delivered</span>
-      </h4>
-      <p>
-        <span data-lang="cn">大家默认交 10 页 Word 文档, 我交了一个能玩 14 分钟的网站 + 一份复现指南. 花的时间没多多少, 但这才是 16 岁的我唯一能不被 AI 替代的地方 — <em>做到超出被期待的形状</em>。这份作业本身, 也回答了它自己的 essential question。</span>
-        <span data-lang="en">Everyone submits a 10-page Word doc. I submitted a 14-minute playable website plus a rebuild guide. Not that much more effort — but this is the one thing a 16-year-old can do that AI still can't: <em>deliver in a shape no one was expecting.</em> The homework, in doing so, answered its own essential question.</span>
-      </p>
-    </article>
-  </div>
-
-  <div class="next-block">
-    <h3>
-      <span data-lang="cn">下一步</span>
-      <span data-lang="en">NEXT</span>
-    </h3>
-    <ul>
-      <li><span data-lang="cn">用同样的架构做加拿大版"报税模拟" — 让 18 岁的加拿大人第一次报税前先玩一遍。</span><span data-lang="en">Same architecture, applied to a Canadian tax-filing sim — for 18-year-olds about to file for the first time.</span></li>
-      <li><span data-lang="cn">给这个游戏加课堂教师模式: 老师可以出题, 全班同时玩, 后台看分布。</span><span data-lang="en">Add a classroom-teacher mode: the teacher poses the scenario, the class plays live, teacher sees the response distribution in real time.</span></li>
-    </ul>
-  </div>
-</section>
-
-
-<!-- ===================== 5 replay paths ===================== -->
-<section class="replay-strip reveal">
-  <h3>
-    <span data-lang="cn">— 5 条完整路径 · 每条一个结局 · 点击直接看</span>
-    <span data-lang="en">— 5 complete paths · one ending each · click to view</span>
-  </h3>
-  <div class="replay-grid">
-    <a class="replay-cell" href="https://dr-16.github.io/ai-revolution-game/?stack=A,A1,1,1" target="_blank" rel="noopener">
-      <span class="r-emoji">🏆</span>
-      <span class="r-title"><span data-lang="cn">The Winner</span><span data-lang="en">The Winner</span></span>
-      <span class="r-path">A · A1 · 1 · 1</span>
-    </a>
-    <a class="replay-cell" href="https://dr-16.github.io/ai-revolution-game/?stack=B,B1,1,2" target="_blank" rel="noopener">
-      <span class="r-emoji">🌱</span>
-      <span class="r-title"><span data-lang="cn">Successful Pivot</span><span data-lang="en">Successful Pivot</span></span>
-      <span class="r-path">B · B1 · 1 · 2</span>
-    </a>
-    <a class="replay-cell" href="https://dr-16.github.io/ai-revolution-game/?stack=C,C2,3,3" target="_blank" rel="noopener">
-      <span class="r-emoji">🚶</span>
-      <span class="r-title"><span data-lang="cn">Hanging On</span><span data-lang="en">Hanging On</span></span>
-      <span class="r-path">C · C2 · 3 · 3</span>
-    </a>
-    <a class="replay-cell" href="https://dr-16.github.io/ai-revolution-game/?stack=A,A1,2,4" target="_blank" rel="noopener">
-      <span class="r-emoji">😞</span>
-      <span class="r-title"><span data-lang="cn">Structurally Unemployed</span><span data-lang="en">Structurally Unemployed</span></span>
-      <span class="r-path">A · A1 · 2 · 4</span>
-    </a>
-    <a class="replay-cell" href="https://dr-16.github.io/ai-revolution-game/?stack=C,C2,4,4" target="_blank" rel="noopener">
-      <span class="r-emoji">💀</span>
-      <span class="r-title"><span data-lang="cn">Permanent Underclass</span><span data-lang="en">Permanent Underclass</span></span>
-      <span class="r-path">C · C2 · 4 · 4</span>
-    </a>
-  </div>
-</section>
-
-
-<!-- ===================== CTA ===================== -->
-<section class="cta-block">
-  <p class="cta-eyebrow">— <span data-lang="cn">现在就可以玩</span><span data-lang="en">it's live · click and play</span></p>
-  <h2><span data-lang="cn">14 分钟, 4 个选择, 5 种结局</span><span data-lang="en">14 minutes · 4 choices · 5 endings</span></h2>
-  <div class="cta-twin">
-    <a class="cta-primary" href="https://dr-16.github.io/ai-revolution-game/" target="_blank" rel="noopener">
-      <span data-lang="cn">开始游戏 →</span>
-      <span data-lang="en">play the game →</span>
-    </a>
-    <a class="cta-secondary" href="https://github.com/DR-16/ai-revolution-game" target="_blank" rel="noopener">
-      <span data-lang="cn">看源代码</span>
-      <span data-lang="en">source</span>
-    </a>
-  </div>
-  <p class="cta-meta">danielrong16@gmail.com · WeChat yj0919jy</p>
-</section>
-
-<footer class="proj-foot">
-  <p>The AI Revolution · a Yao Design Lab project</p>
-  <p>© 2026 Daniel Rong · <a href="../"><span data-lang="cn">返回实验室</span><span data-lang="en">back to lab</span></a></p>
+<a class="lab-next" href="compare.html"><small><span data-lang="cn">下一件作品</span><span data-lang="en">Next in the lab</span></small><b>Compare</b></a>
+<footer class="foot">
+  <p>© 2026 Daniel Rong</p>
 </footer>
 
-<a class="cta-float" href="https://dr-16.github.io/ai-revolution-game/" target="_blank" rel="noopener">
-  <span data-lang="cn">开始游戏</span>
-  <span data-lang="en">play</span>
-  →
-</a>
+<a class="lab-enter" href="https://dr-16.github.io/ai-revolution-game/" target="_blank" rel="noopener"><span data-lang="cn">开始游戏</span><span data-lang="en">Play the game</span><span class="arr">→</span></a>
+<div class="lab-lang" aria-label="Language"><button type="button" data-set-lang="en">EN</button><button type="button" data-set-lang="cn">中文</button></div>
 
-<div class="lang-switch" id="langSwitch" aria-label="Language switch">
-  <button type="button" data-set-lang="en">EN</button>
-  <span class="lang-divider">/</span>
-  <button type="button" data-set-lang="cn" class="active">中文</button>
-</div>
-
-
+<script src="../assets/lab/page.js?v=dbaaba54" onerror="document.body.classList.remove('scene-on')"></script>
 <script>
-  /* ================================================================
-     Game-scene states — mirrors the actual game, one canonical "Winner"
-     path (A → A1 → ① → ①). As the user scrolls through 8 dev cards on
-     the right, the central card cycles through 7 game states.
-     ================================================================ */
-  const GAME_STATES = [
-    /* 0 — Opening */
-    {
-      character: '🎓',
-      yearBadge: { cn: 'June 2026 · Vancouver', en: 'June 2026 · Vancouver' },
-      narrative: {
-        cn: '你刚拿到高中毕业证. 外面在下雨 — 经典 BC 天气。',
-        en: "You just got your diploma. It's raining outside — classic BC weather."
-      },
-      headline: {
-        cn: '📺 BREAKING · Statistics Canada: 加拿大企业 AI 采用率 从 3% 跳到 12%',
-        en: '📺 BREAKING · StatCan: Canadian business AI adoption jumps 3% → 12%'
-      },
-      choices: []
-    },
-
-    /* 1 — Chapter 1: choose major */
-    {
-      character: '🤔',
-      yearBadge: { cn: 'Chapter 1 · 2026 · 投资你的人力资本', en: 'Chapter 1 · 2026 · Invest your human capital' },
-      narrative: {
-        cn: '接下来 4 年做什么? 这是你人生第一个真正的经济决定。',
-        en: 'What do you do for the next 4 years? Your first real economic decision.'
-      },
-      choices: [
-        { color: 'blue',   picked: true,  label_cn: 'A. UBC · 计算机科学, 主攻 AI / ML',   label_en: 'A. UBC — Computer Science / AI' },
-        { color: 'pink',   picked: false, label_cn: 'B. SFU · 英语文学 / 创意写作',       label_en: 'B. SFU — English Lit / Creative Writing' },
-        { color: 'mint',   picked: false, label_cn: 'C. 不上大学, Uber Eats + 零工',       label_en: 'C. Skip uni — Uber Eats + gigs' }
-      ]
-    },
-
-    /* 2 — Knowledge card 1 (Human Capital) — abbreviated */
-    {
-      character: '💡',
-      yearBadge: { cn: 'Knowledge Card · Human Capital', en: 'Knowledge Card · Human Capital' },
-      narrative: {
-        cn: '人力资本 = 通过教育 / 培训 / 经验积累的技能与知识, 决定未来生产力和工资。',
-        en: 'Human Capital = skills and knowledge accumulated via education / training / experience — determines future productivity and wages.'
-      },
-      headline: {
-        cn: '📊 2025 加拿大 AI 采用: 12% · 金融业 30%+ · 餐饮 1.5%',
-        en: '📊 2025 CA AI adoption: 12% · finance 30%+ · food services 1.5%'
-      },
-      choices: []
-    },
-
-    /* 3 — Chapter 2 A path: fintech offer */
-    {
-      character: '💻',
-      yearBadge: { cn: 'Chapter 2 · 2029 · Age 21', en: 'Chapter 2 · 2029 · Age 21' },
-      narrative: {
-        cn: '大三暑期. 你的 AI 建模课程项目被多伦多一家 fintech 看上了 — full-time offer, $95,000/yr.',
-        en: 'Summer before senior year. Your AI project catches a Toronto fintech firm — $95K/yr full-time offer.'
-      },
-      choices: [
-        { color: 'blue',   picked: true,  label_cn: 'A1. 接下 fintech offer — 稳妥路线',     label_en: 'A1. Take the fintech offer — safe path' },
-        { color: 'yellow', picked: false, label_cn: 'A2. 拒绝 offer, 和同学做 AI ed-tech',  label_en: 'A2. Decline — build an AI ed-tech startup' }
-      ]
-    },
-
-    /* 4 — Knowledge card 2 (Structural Unemployment) */
-    {
-      character: '📉',
-      yearBadge: { cn: 'Knowledge Card · Structural Unemployment', en: 'Knowledge Card · Structural Unemployment' },
-      narrative: {
-        cn: '结构性失业 = 技能与市场需求错位。工资极化 = 高技能上涨, 中低技能被压平。',
-        en: 'Structural unemployment = skills stop matching demand. Wage polarization = high-skill up, mid/low-skill flattened.'
-      },
-      headline: {
-        cn: '📊 WEF 2025: AI 全球消灭 92M 岗位, 创造 170M, 净 +78M',
-        en: '📊 WEF 2025: AI eliminates 92M jobs, creates 170M — net +78M'
-      },
-      choices: []
-    },
-
-    /* 5 — Chapter 3: 2032 economic shock */
-    {
-      character: '😨',
-      yearBadge: { cn: 'Chapter 3 · 2032 · Age 24', en: 'Chapter 3 · 2032 · Age 24' },
-      narrative: {
-        cn: '加拿大青年失业率飙到 18%. 每 3 个朋友就有 1 个失业。政府出台紧急方案:',
-        en: 'Canadian youth unemployment hits 18%. 1 in 3 friends is out of work. Emergency federal package:'
-      },
-      choices: [
-        { color: 'mint',   picked: true,  label_cn: '① 申请 "AI Transition Subsidy" (2 年免费培训 + $1,400/月)', label_en: '① Apply for AI Transition Subsidy (2 yrs retraining + $1,400/mo)' },
-        { color: 'blue',   picked: false, label_cn: '② 自费学新技能',    label_en: '② Self-fund new skills' },
-        { color: 'yellow', picked: false, label_cn: '③ 上街抗议',        label_en: '③ Join the protests' },
-        { color: 'pink',   picked: false, label_cn: '④ 什么都不做',      label_en: '④ Do nothing — ride it out' }
-      ]
-    },
-
-    /* 6 — Chapter 4 final */
-    {
-      character: '🌅',
-      yearBadge: { cn: 'Chapter 4 · 2035 · Age 27', en: 'Chapter 4 · 2035 · Age 27' },
-      narrative: {
-        cn: '十年过去了. 加拿大 GDP 因 AI 多了 $298B, 但财富分布从没这么不均。最后一个决定:',
-        en: 'Ten years in. Canada gained $298B GDP from AI — but wealth has never been so unequal. One last decision:'
-      },
-      choices: [
-        { color: 'blue',   picked: true,  label_cn: '① 用这 10 年经验创业 / 冲管理层',   label_en: '① Launch a company / climb to management' },
-        { color: 'mint',   picked: false, label_cn: '② 转 "AI + 人类技能" 混合岗',       label_en: '② Pivot into a hybrid role' },
-        { color: 'yellow', picked: false, label_cn: '③ 躺平, 靠零工 + 福利',              label_en: '③ Gig work + benefits' },
-        { color: 'pink',   picked: false, label_cn: '④ 完全退出主流劳动力市场',          label_en: '④ Drop out of the labour market' }
-      ]
-    },
-
-    /* 7 — Ending: Winner */
-    {
-      isEnding: true,
-      character: '🏆',
-      endingTitle: { cn: '结局 · The AI Revolution Winner', en: 'Ending · The AI Revolution Winner' },
-      endingTag:   { cn: '🥇 最佳结局 · 强势胜出',           en: '🥇 Best Ending · Strong Gains' },
-      summary: {
-        cn: '你现在是多伦多一家 AI fintech 的 CTO, 年薪 $400,000. IPO 让你上了 Vector Institute 的 "下一代加拿大 AI 领袖" 名单. 你是拿到 $298B GDP 增益 top 10% 的一员。',
-        en: "You're now CTO of a Toronto AI fintech, salary $400K. Your IPO put you on the Vector Institute's \"Next Generation of Canadian AI Leaders\" list. Part of the top 10% capturing the $298B GDP boost."
-      },
-      econ: {
-        cn: '<strong>经济学 takeaway:</strong> 你抓到了 AI 革命的"生产率红利"。你的人力资本正好匹配新市场需求, 所以 PPC 向外扩张的大部分被像你这样的人吸收 — 这正是<b>不平等扩大的原因</b>。',
-        en: '<strong>Econ takeaway:</strong> You captured the "productivity dividend." Your human capital matched new market demand, so most of the PPC\'s outward shift was absorbed by people like you — which is exactly <b>why inequality widens</b>.'
-      }
-    }
-  ];
-
-  /* ================================================================
-     Render game scene from a state
-     ================================================================ */
-  function renderGameScene(state, lang) {
-    const el = document.getElementById('gameScene');
-    if (!el) return;
-
-    if (state.isEnding) {
-      el.classList.add('is-ending');
-      el.innerHTML = `
-        <div class="character">${state.character}</div>
-        <div class="ending-title">${lang === 'en' ? state.endingTitle.en : state.endingTitle.cn}</div>
-        <div class="ending-tag">${lang === 'en' ? state.endingTag.en : state.endingTag.cn}</div>
-        <div class="ending-summary">${lang === 'en' ? state.summary.en : state.summary.cn}</div>
-        <div class="ending-econ">${lang === 'en' ? state.econ.en : state.econ.cn}</div>
-      `;
-      return;
-    }
-
-    el.classList.remove('is-ending');
-    const narrative = lang === 'en' ? state.narrative.en : state.narrative.cn;
-    const year      = lang === 'en' ? state.yearBadge.en : state.yearBadge.cn;
-    const headline  = state.headline
-      ? `<div class="g-headline">${lang === 'en' ? state.headline.en : state.headline.cn}</div>`
-      : '';
-
-    let choicesHtml = '';
-    if (state.choices && state.choices.length) {
-      const hasAnyPick = state.choices.some(c => c.picked);
-      choicesHtml = '<div class="g-choices">' +
-        state.choices.map(c => {
-          const cls = c.picked ? 'g-choice is-picked' : (hasAnyPick ? 'g-choice is-faded' : 'g-choice');
-          const label = lang === 'en' ? c.label_en : c.label_cn;
-          return `<div class="${cls}" data-color="${c.color}"><span class="g-label">${label}</span></div>`;
-        }).join('') +
-        '</div>';
-    }
-
-    el.innerHTML = `
-      <div class="character">${state.character}</div>
-      <div class="year-badge">${year}</div>
-      <div class="g-narrative">${narrative}</div>
-      ${headline}
-      ${choicesHtml}
-    `;
-  }
-
-  function currentLang() {
-    return document.body.classList.contains('lang-en') ? 'en' : 'cn';
-  }
-
-  /* Draw initial state */
-  renderGameScene(GAME_STATES[0], currentLang());
-
-  /* ================================================================
-     Scroll-driven card cycling + game-scene sync
-     ================================================================ */
+  Lab.lang(); Lab.reveal();
   (function () {
-    const track  = document.getElementById('scrollTrack');
-    const cards  = document.querySelectorAll('.card');
-    const dots   = document.querySelectorAll('#cardProgress .pd');
-    const pips   = document.querySelectorAll('#chapterPips .pip');
-    if (!track || !cards.length) return;
+    const $ = (id) => document.getElementById(id), root = document.documentElement, body = document.body;
+    const track = $('track'), stage = $('stage'), sheet = $('sheet'), strip = $('strip'), opening = $('opening'), hint = $('hint'), closing = $('closing'), ends = $('ends'), caps = $('caps'), mark = closing.querySelector('.mark'), enter = document.querySelector('.lab-enter'), next = document.querySelector('.lab-next');
+    const { clamp } = Lab; let plan = null, flatMarks = null;
 
-    const N = cards.length;               // 8 dev cards
-    const G = GAME_STATES.length;         // 8 game states (0..7)
-    let lastSceneIdx = -1;
-    let lastCardIdx  = -1;
+    /* ---------- sizes: the sheet, its lines, and how long each part of the film is, in pixels of scrolling ---------- */
+    function sizes() {
+      const W = root.clientWidth, phone = W <= 720, s = root.style, set = (k, v) => s.setProperty(k, v + 'px');
+      if (phone) { set('--sw', W - 12); set('--L', 38); set('--in', 40); set('--out', 16); set('--hs', 27); set('--ps', 18); }
+      else { const w = Math.round(Math.min(900, W < 1000 ? W - 48 : W * 0.63) / 2) * 2, k = w / 880; set('--sw', w); s.setProperty('--k', Math.min(1, k).toFixed(3)); set('--L', Math.round(44 * Math.max(0.93, Math.min(1.03, k)))); set('--in', Math.round(104 * k)); set('--out', Math.round(52 * k)); set('--hs', Math.round(34 * Math.max(0.92, k))); set('--ps', Math.round(23 * Math.max(0.92, k))); }
+    }
+    function measure() {
+      sizes();
+      const W = root.clientWidth, H = stage.clientHeight, phone = W <= 720, base = sheet.getBoundingClientRect(), L = parseFloat(getComputedStyle(sheet).lineHeight);
+      const box = (r) => ({ x: r.left - base.left, y: r.top - base.top, w: r.width, h: r.height }), w = base.width, h = base.height;
+      const hole = box(strip.querySelector('.edge').getBoundingClientRect()); hole.r = phone ? 18 : 26;
+      /* everything the red pen has to do, top to bottom; the mark of a question comes last */
+      const marks = [];
+      sheet.querySelectorAll('.s-head, .q').forEach((q) => {
+        const here = []; let num = null;
+        q.querySelectorAll('[data-mark]').forEach((el) => {
+          if (!el.getClientRects().length) return; const kind = el.dataset.mark, pad = (el.dataset.pad || '0,0').split(',').map(Number);
+          for (const r of el.getClientRects()) {
+            const b = box(r), m = { kind, value: el.dataset.value || '', act: el.dataset.act || '', x: b.x - pad[0], y: b.y - pad[1], w: b.w + pad[0] * 2, h: b.h + pad[1] * 2 };
+            if (kind === 'line') { m.y = b.y + b.h * (body.classList.contains('lang-en') ? 0.84 : 0.92); m.h = 7; }
+            else if (kind === 'strike') { m.x -= 5; m.w += 10; m.y = b.y + 3; }
+            else if (kind === 'tick') { m.h = L * 0.62; m.y = b.y + L * 0.16; m.w = b.w * 0.92; }
+            else if (kind === 'number') { const big = !!m.act; m.h = big ? b.h * 0.95 : L * 0.72; m.y = b.y + b.h - m.h - (big ? 4 : 3); m.x = big ? b.x : b.x + b.w - (m.value.length * m.h * 0.80) - 6; }
+            m.at = m.y + m.h / 2; (kind === 'number' && !m.act) ? (num = m) : here.push(m); if (kind === 'number' || kind === 'circle' || kind === 'tick') break;
+          }
+        });
+        if (num) { num.at = Math.max(num.at, ...here.map((m) => m.at)); here.push(num); } marks.push(...here);
+      });
+      const top0 = phone ? 74 : Math.max(92, H * 0.115), mid = H * 0.5 - (hole.y + hole.h / 2), last = Math.min(mid - 200, H * (phone ? 0.80 : 0.84) - h), tall = W < H * 0.9;
+      const p = plan = { W, H, phone, sheet: { w, h, left: Math.round((W - w) / 2) }, L, first: L * 6, margin: parseFloat(getComputedStyle(sheet).paddingLeft) - (phone ? 10 : 20), hole, marks,
+        parts: [...sheet.querySelectorAll('.s-head, .q, .strip')].map((el) => ({ el, ...box(el.getBoundingClientRect()) })),
+        prints: [...sheet.querySelectorAll('.prints a')].map((a) => ({ x: a.offsetLeft + a.offsetParent.getBoundingClientRect().left - base.left, y: a.offsetTop + a.offsetParent.getBoundingClientRect().top - base.top, w: a.offsetWidth, h: a.offsetHeight, src: a.firstElementChild.getAttribute('src').split('/').pop() })),
+        heaps: [...sheet.querySelectorAll('.heap .slot')].map((e) => box(e.getBoundingClientRect())),
+        lines: capEls.map((el, i) => { el.style.width = Math.min(W * 0.84, i === 4 ? Math.max(760, W * 0.5) : tall || H < 460 ? 430 : Math.max(620, W * 0.42)) + 'px'; const r = document.createRange(), walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let a = 1e9, b = 0; for (let n = walk.nextNode(); n; n = walk.nextNode()) { r.selectNodeContents(n); for (const q of r.getClientRects()) if (q.width) { a = Math.min(a, q.left); b = Math.max(b, q.right); } } return { w: Math.ceil(b - a) + 4, h: el.offsetHeight }; }),      // how wide and how high each caption really is
+        names: endEls.map((el) => el.querySelector('span').offsetWidth),
+        top0, mid, last, open: H * 0.30, rise: H * 1.30, read1: Math.max(0, top0 - mid), cut: H * (tall ? 6.4 : 5.8), read2: Math.max(0, mid - last), back: H * 1.9, close: H * 1.6 };
+      p.T = FILM.reduce((a, k) => a + p[k], 0);
+      return p;
+    }
+    const FILM = ['open', 'rise', 'read1', 'cut', 'read2', 'back', 'close'];
 
-    function onScroll() {
-      const rect = track.getBoundingClientRect();
-      const vh   = window.innerHeight;
-      const total = rect.height - vh;
-      const scrolled = Math.max(0, Math.min(total, -rect.top));
-      const t = total > 0 ? scrolled / total : 0;      // 0..1
-
-      /* choose active card — divide 0..1 into N equal windows */
-      let idx = Math.floor(t * N);
-      if (idx >= N) idx = N - 1;
-      if (idx < 0)  idx = 0;
-
-      if (idx !== lastCardIdx) {
-        cards.forEach((c, i) => c.classList.toggle('is-active', i === idx));
-        dots.forEach((d, i) => d.classList.toggle('active', i === idx));
-        lastCardIdx = idx;
-      }
-
-      /* map card idx → game scene idx (they happen to be same count here) */
-      const sceneIdx = Math.min(G - 1, idx);
-      if (sceneIdx !== lastSceneIdx) {
-        renderGameScene(GAME_STATES[sceneIdx], currentLang());
-        pips.forEach((p, i) => p.classList.toggle('is-on', i === sceneIdx));
-        lastSceneIdx = sceneIdx;
-      }
+    /* ---------- the place: which part of the film the reader is in, how far, and while reading also which question.
+       It is written down on every scroll, as long as the sizes it was measured with are still true. Turning a phone, a new
+       window size or the other language change every length on this page; afterwards the reader is put back here ---------- */
+    let place = null;
+    const span = () => track.offsetHeight - innerHeight, topOf = () => track.getBoundingClientRect().top + scrollY, toY = (x) => topOf() + x / plan.T * span();
+    function remember() {
+      if (!plan || root.clientWidth !== plan.W || stage.clientHeight !== plan.H || Math.abs(track.offsetHeight - plan.T - plan.H) > 2) return;
+      const t = Lab.through(track); let x = t * plan.T; if (t >= 1) { place = { part: 'after', share: Lab.after(track, null) }; return; }
+      let part = 'close'; for (const k of FILM) { if (x <= plan[k]) { part = k; break; } if (k !== 'close') x -= plan[k]; }
+      place = { part, share: plan[part] ? clamp(x / plan[part]) : 0 };
+      if (part === 'read1' || part === 'read2') { const y = plan.H * 0.45 - (part === 'read1' ? plan.top0 : plan.mid) + x, q = plan.parts.find((r) => y >= r.y && y < r.y + r.h); if (q) Object.assign(place, { el: q.el, in: (y - q.y) / q.h }); }
+    }
+    /* how far into the film height y of the sheet is in the middle of the screen */
+    const atSheet = (y) => { const p = plan, top = p.H * 0.45 - y, a = p.open + p.rise; return top >= p.mid ? a + clamp((p.top0 - top) / p.read1) * p.read1 : a + p.read1 + p.cut + clamp((p.mid - top) / p.read2) * p.read2; };
+    function putBack(to) {
+      if (!to || (to.part === 'open' && !to.share)) return; let y;
+      if (to.part === 'after') { const y0 = topOf() + span(); y = y0 + to.share * (root.scrollHeight - innerHeight - y0); }
+      else if (to.el) { const q = plan.parts.find((r) => r.el === to.el); let x = atSheet(q.y + q.h * to.in), a = plan.open + plan.rise; if (to.part === 'read1') x = Math.min(x, a + plan.read1 - 1); else x = Math.max(x, a + plan.read1 + plan.cut + 1); y = toY(x); }
+      else { let x = 0; for (const k of FILM) { if (k === to.part) { x += plan[k] * to.share; break; } x += plan[k]; } y = toY(x); }
+      window.scrollTo({ top: y, behavior: 'instant' });
     }
 
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
+    /* ---------- the flat page: the same marks, as a drawing ---------- */
+    async function flat() { body.classList.add('flat');
+      const { write, path } = await import('../assets/ai-revolution/strokes.js'); measure(); if (flatMarks) flatMarks.remove();
+      flatMarks = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); flatMarks.setAttribute('class', 'marks'); flatMarks.setAttribute('aria-hidden', 'true');
+      flatMarks.innerHTML = plan.marks.map((m) => `<path d="${path(write(m))}"/>`).join(''); sheet.appendChild(flatMarks);
+      sheet.querySelectorAll('.heap .slot').forEach((el, h) => { const n = h ? 92 : 170, rows = plan.phone ? 10 : 8, w = Math.min(el.clientWidth / Math.ceil(170 / rows) * (h ? 1.36 : 1), el.clientHeight / rows), a = w * 0.8; let d = ''; for (let i = 0; i < n; i++) d += `M${(Math.floor(i / rows) * w).toFixed(1)} ${((rows - 1 - i % rows) * w).toFixed(1)}h${a.toFixed(1)}v${a.toFixed(1)}h-${a.toFixed(1)}z`; el.innerHTML = `<svg width="100%" height="100%" aria-hidden="true"><path fill="${h ? '#e76f51' : '#2fb98f'}" d="${d}"/></svg>`; });
+      [opening, hint, closing, ends, enter, next].forEach((e) => e.classList.remove('off')); mark.classList.remove('wait');
+    }
 
-    /* re-render game scene when language flips */
-    window.__reRenderGameScene = () => {
-      if (lastSceneIdx >= 0) renderGameScene(GAME_STATES[lastSceneIdx], currentLang());
+    /* ---------- the scene ---------- */
+    const years = [...document.querySelectorAll('#years article')];      // the captions of the stages are the texts of the coupon, once more
+    function labels() { caps.innerHTML = years.map((y) => `<div><b>${y.querySelector('i').innerHTML}</b><p>${y.querySelector('p').innerHTML}</p></div>`).join('') + `<div><p>${$('sum').innerHTML}</p></div>`; }
+    labels(); const capEls = [...caps.children], endEls = [...ends.children], doors = $('doors');
+    doors.innerHTML = endEls.map((el) => { const a = el.firstElementChild; return `<a href="${a.getAttribute('href')}" target="_blank" rel="noopener" tabindex="-1">${a.innerHTML}</a>`; }).join(''); const doorEls = [...doors.children];
+    let shown = -1; const set = (el, name, on) => el.classList.toggle(name, on);
+    const page = {
+      sheet, stage, measure, dev: /[?&]dev\b/.test(location.search),
+      frame(s) {                                           // called right before each picture is drawn, so words and wood move together
+        sheet.style.transform = `translate3d(${plan.sheet.left}px,${s.top}px,0)`;
+        const h = s.html; if (h !== shown) { shown = h; sheet.style.opacity = h; set(sheet, 'on', h > 0.5); }
+        set(body, 'reading', s.down);                      // on a phone the paper goes dark under the two buttons while you look straight down on it
+        set(opening, 'off', s.rise > 0.16); set(hint, 'off', s.rise > 0.03);
+        const said = s.end >= 0.62 && s.after <= 0.16; set(closing, 'off', !said); set(enter, 'off', said); set(mark, 'wait', !s.marked);      // the pen tells the score first, then the words do
+        set(ends, 'off', s.end < 0.80 || s.after > 0.46); set(next, 'off', s.after < 0.86);
+        if (s.caps) { set(body, 'stages', s.caps.some((c) => c.a > 0.02)); capEls.forEach((el, i) => { const c = s.caps[i]; el.style.transition = c.a < 0.02 ? 'opacity .12s' : ''; el.style.opacity = c.a; if (c.a > 0) { el.style.width = c.w + 'px'; el.style.transform = `translate3d(${(c.x - c.w / 2).toFixed(1)}px,${c.y.toFixed(1)}px,0)`; } }); }
+        set(doors, 'on', !!s.doors); if (s.doors) doorEls.forEach((a, i) => { const r = s.doors[i]; a.style.transform = `translate3d(${r.x.toFixed(1)}px,${r.y.toFixed(1)}px,0)`; a.style.width = r.w.toFixed(1) + 'px'; a.style.height = r.h.toFixed(1) + 'px'; });
+        if (s.ends) endEls.forEach((el, i) => { const c = s.ends[i], a = el.firstElementChild.style; el.style.transform = `translate3d(${c.x.toFixed(1)}px,${c.y.toFixed(1)}px,0) translate(-50%,0)`; a.paddingBottom = c.h.toFixed(0) + 'px'; a.width = c.w.toFixed(0) + 'px'; });
+        if (s.cover !== undefined) sheet.style.clipPath = s.cover || '';
+      },
     };
-  })();
-
-  /* ================================================================
-     Reveal observer (below-stage sections)
-     ================================================================ */
-  (function () {
-    const ts = document.querySelectorAll('.reveal');
-    if (!('IntersectionObserver' in window)) { ts.forEach(el => el.classList.add('is-in')); return; }
-    const io = new IntersectionObserver((es) => {
-      es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }});
-    }, { threshold: 0.02, rootMargin: '0px 0px 20% 0px' });
-    ts.forEach(el => io.observe(el));
-  })();
-
-  /* ================================================================
-     Bilingual toggle — shared across yao-design-lab pages
-     ================================================================ */
-  (function () {
-    const saved = localStorage.getItem('ydl-lang');
-    if (saved === 'en') document.body.classList.add('lang-en');
-
-    const buttons = document.querySelectorAll('#langSwitch [data-set-lang]');
-    function refresh() {
-      const isEn = document.body.classList.contains('lang-en');
-      buttons.forEach(b => {
-        b.classList.toggle('active', (b.dataset.setLang === 'en') === isEn);
-      });
-    }
-    refresh();
-
-    buttons.forEach(b => {
-      b.addEventListener('click', () => {
-        const lang = b.dataset.setLang;
-        document.body.classList.toggle('lang-en', lang === 'en');
-        localStorage.setItem('ydl-lang', lang);
-        refresh();
-        if (window.__reRenderGameScene) window.__reRenderGameScene();
-      });
+    const scene = Lab.scene({
+      canvas: $('desk'),
+      load: ({ phone, still }) => import('../assets/ai-revolution/scene.js').then((m) => m.createDesk($('desk'), { phone, still, assets: '../assets/ai-revolution/', page })),
+      onReady(c) { setTimeout(() => { if (c.ready) c.ready(); }, 500); },
+      /* the scene can also stop in the middle of a visit: everything it had switched on goes off again, and the reader stays at the same question */
+      onFail() {
+        const was = place; track.style.height = ''; sheet.removeAttribute('style'); set(sheet, 'on', false); set(body, 'reading', false); set(body, 'stages', false); shown = -1;
+        endEls.forEach((el) => { el.style.transform = ''; el.firstElementChild.removeAttribute('style'); }); capEls.forEach((el) => el.removeAttribute('style'));
+        flat().then(() => { if (!was || (was.part === 'open' && !was.share)) return; const el = was.el || { open: opening, rise: opening, cut: strip, back: closing, close: closing, after: was.share < 0.3 ? closing : next, read1: strip, read2: strip }[was.part], r = el.getBoundingClientRect(); window.scrollTo({ top: scrollY + r.top + r.height * (was.in || 0.3) - innerHeight * 0.45, behavior: 'instant' }); });
+      },
     });
+    /* measure again (first time, new width, other language, fonts arrived), then back to the same place */
+    function fit() {
+      if (!scene.on) return; const was = place, p = measure(); track.style.height = (p.T + p.H) + 'px'; if (scene.controller && scene.controller.layout) scene.controller.layout(p); putBack(was);
+    }
+    fit();
+    document.addEventListener('ydl-lang', () => { if (scene.on) fit(); else flat(); update(); });
+    let wide = root.clientWidth; window.addEventListener('resize', () => { if (root.clientWidth !== wide || !plan.phone) { wide = root.clientWidth; if (scene.on) fit(); else flat(); update(); } });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (scene.on) fit(); else flat(); update(); });
+
+    function update() { if (scene.on) { remember(); scene.set(Lab.through(track), Lab.after(track, null)); } }
+    Lab.onScroll(update);
+
+    endEls.forEach((el, i) => { const a = el.firstElementChild, point = (n) => () => { if (scene.controller && scene.controller.point) scene.controller.point(n); }; a.addEventListener('pointerenter', point(i)); a.addEventListener('focus', point(i)); a.addEventListener('pointerleave', point(-1)); a.addEventListener('blur', point(-1)); });
+
+    doorEls.forEach((a, i) => { const at = (n) => () => { if (scene.controller && scene.controller.door) scene.controller.door(n); }; a.addEventListener('pointerenter', at(i)); a.addEventListener('pointerleave', at(-1)); });
+
+    /* the sheet does not scroll by itself: bring a focused link into view */
+    sheet.addEventListener('focusin', (e) => { if (!scene.on) return; const r = e.target.getBoundingClientRect(), b = sheet.getBoundingClientRect(); if (r.top < 90 || r.bottom > innerHeight - 90) window.scrollTo({ top: toY(atSheet(r.top - b.top)), behavior: 'instant' }); });
+    [closing, ends].forEach((el) => el.addEventListener('focusin', () => { if (scene.on && el.classList.contains('off')) window.scrollTo({ top: toY(plan.T), behavior: 'instant' }); }));
+    next.addEventListener('focusin', () => { if (scene.on) window.scrollTo({ top: root.scrollHeight, behavior: 'instant' }); });
+    stage.addEventListener('scroll', () => { stage.scrollTop = 0; stage.scrollLeft = 0; });
+    if (page.dev) window.__page = { get plan() { return plan; }, get place() { return place; }, toY, atSheet };      // for tests: ?dev
   })();
 </script>
-
 </body>
 </html>
