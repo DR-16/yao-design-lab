@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>Stock Agent · 五支笔，一张纸 — Yao Design Lab</title>
+<style>@view-transition { navigation: auto; }</style>      <!-- said here at once: the style sheet may arrive a moment too late for it -->
+<meta name="description" content="Stock Agent, a workbench for stock research: name a company and five rule-based experts each look at one side of it. 股票研究工作台：输入一家公司，五个规则专家各看一面。" />
+<meta name="theme-color" content="#d9dcdd" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<!-- only the letters this page uses, also those stamped in the scene (weight 700); after changing a text run tools/fonts.py again -->
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&amp;display=swap&amp;text=%20%25%2B%2C-.01234568%3AABFIMNOPQRSTVYabcdefghiklmnoprstuvwy%E2%80%9C%E2%80%9D" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500&amp;text=Yao%20Design%20Lab.&amp;display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600&amp;display=swap&amp;text=%E2%80%9C%E2%80%9D%E3%80%82%E4%B8%80%E4%B8%8A%E4%B8%8D%E4%B8%A4%E4%B8%AD%E4%B9%B0%E4%BA%8B%E4%BA%8C%E4%BA%94%E4%BA%BA%E4%BB%B7%E4%BB%BD%E4%BC%9A%E4%BC%B0%E4%BD%9C%E4%BD%A0%E4%BE%9D%E5%80%99%E5%80%BC%E5%85%AC%E5%86%99%E5%87%BA%E5%88%A4%E5%88%A9%E5%8A%BF%E5%8D%96%E5%8D%B4%E5%8F%A6%E5%8F%AA%E5%8F%AF%E5%8F%B0%E5%8F%B8%E5%90%8C%E5%91%8A%E5%92%8C%E5%96%84%E5%9C%A8%E5%9F%BA%E5%A2%83%E5%A4%9A%E5%A4%A7%E5%AE%83%E5%AE%8F%E5%AE%B6%E5%B0%B1%E5%B1%82%E5%B7%A5%E5%B7%B1%E5%BC%A0%E5%BE%88%E6%80%A7%E6%88%90%E6%8A%80%E6%8A%A5%E6%8A%AC%E6%8D%A2%E6%8D%AE%E6%94%AF%E6%94%B9%E6%96%AD%E6%97%A0%E6%97%B6%E6%9C%89%E6%9C%AC%E6%9C%AF%E6%9D%A1%E6%9D%A5%E6%9E%9C%E6%A0%BC%E6%AF%94%E6%B2%A1%E6%B3%95%E6%BC%94%E7%8E%87%E7%8E%AF%E7%90%86%E7%94%B3%E7%94%B5%E7%9A%84%E7%9C%8B%E7%A0%94%E7%A4%BA%E7%A5%A8%E7%A7%8D%E7%A9%B6%E7%AC%94%E7%AC%AC%E7%AE%A1%E7%BA%B8%E7%BB%8F%E7%BB%93%E7%BC%96%E8%82%A1%E8%84%91%E8%87%AA%E8%90%A5%E8%91%A3%E8%A1%8C%E8%A3%81%E8%A7%82%E8%AF%B4%E8%AF%BB%E8%B4%A2%E8%B4%B5%E8%B5%B0%E8%B7%91%E8%BF%98%E9%87%8C%E9%9D%A2%E9%AB%98%EF%BC%8C%EF%BC%9A" rel="stylesheet" data-noto />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@700&amp;display=swap&amp;text=%E2%86%92%E4%B8%8A%E4%B8%9A%E4%B8%AD%E4%BB%B7%E5%85%A5%E5%88%A4%E5%88%A9%E5%90%8C%E5%96%84%E5%A2%9E%E5%B9%B4%E6%80%A7%E6%8A%A5%E6%94%B6%E6%94%B9%E6%96%AD%E6%97%A0%E6%A0%BC%E6%AF%94%E6%B3%95%E6%B6%A6%E7%8E%87%E7%BB%8F%E7%BC%BA%E8%90%A5%E9%95%BF" rel="stylesheet" data-noto />
+<link rel="stylesheet" href="../assets/lab/lab.css?v=0be691eb" />
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/",
+  "../assets/lab/kit.js": "../assets/lab/kit.js?v=5d5fb5b1",
+  "../assets/stock-agent/desk.js": "../assets/stock-agent/desk.js?v=83df6ad9",
+  "../assets/stock-agent/look.js": "../assets/stock-agent/look.js?v=9e408d0f",
+  "../assets/stock-agent/paper.js": "../assets/stock-agent/paper.js?v=44201d4b",
+  "../assets/stock-agent/print.js": "../assets/stock-agent/print.js?v=7a686222",
+  "../assets/stock-agent/recorder.js": "../assets/stock-agent/recorder.js?v=a34a8e9f",
+  "../assets/stock-agent/scene.js": "../assets/stock-agent/scene.js?v=cf6f3c7d",
+  "../assets/stock-agent/shapes.js": "../assets/stock-agent/shapes.js?v=65c25dca",
+  "../assets/stock-agent/tools.js": "../assets/stock-agent/tools.js?v=3d93e96d"
+} }
+</script>
+<link rel="modulepreload" href="https://unpkg.com/three@0.160.0/build/three.module.js" />
+<link rel="modulepreload" href="../assets/lab/kit.js?v=5d5fb5b1" />
+<link rel="modulepreload" href="../assets/stock-agent/scene.js?v=cf6f3c7d" />
+<link rel="modulepreload" href="../assets/stock-agent/look.js?v=9e408d0f" />
+<link rel="modulepreload" href="../assets/stock-agent/shapes.js?v=65c25dca" />
+<link rel="modulepreload" href="../assets/stock-agent/recorder.js?v=a34a8e9f" />
+<link rel="modulepreload" href="../assets/stock-agent/paper.js?v=44201d4b" />
+<link rel="modulepreload" href="../assets/stock-agent/print.js?v=7a686222" />
+<link rel="modulepreload" href="../assets/stock-agent/desk.js?v=83df6ad9" />
+<link rel="modulepreload" href="../assets/stock-agent/tools.js?v=3d93e96d" />
+
+<style>
+  :root {
+    --paper: #f3f0e8; --ink: #16191d; --ink-2: #1b1f24; --brand: #0c4c47; --blue: #1f4f8c; --amber: #86500a; --green: #0c5a4d; --violet: #4f3486; --coral: #982a20;       /* the product's own colours */
+    --lab-accent: var(--brand); --lab-ink: var(--ink); --lab-dim: #2a2f35; --lab-line: rgba(22, 25, 29, .22); --lab-glass: rgba(250, 248, 243, .84); --lab-shade: rgba(243, 240, 232, 0);
+    --display: "Source Serif 4", "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+    --text: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #d9dcdd; color: var(--ink); font-family: var(--text); font-weight: 400; line-height: 1.7; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+  body { overflow-x: clip; }
+  a { color: inherit; }
+  ::selection { background: var(--brand); color: #fff; }
+
+  /* ------------------------------------------------------- the frame, on a light page.
+     Ink on the light parts of the picture; where the dark machine is behind a corner of the top bar, that corner turns to ivory (.dusk, .dusk-r) */
+  .lab-nav::before { display: none; }
+  .lab-nav, .lab-home, .lab-name { transition: color .15s; } .lab-home .dot { color: var(--brand); }
+  .lab-name { color: #2b3036; }
+  body.dusk .lab-home { color: #f6f4ee; } body.dusk .lab-home .dot { color: #8fe0b4; } body.dusk-r .lab-name { color: #f0eee8; }
+  .lab-home, .lab-name { position: relative; }                          /* where the picture behind a corner is neither light nor dark, it gets a soft shade, no deeper than the words need */
+  .lab-home::before, .lab-name::before { content: ""; position: absolute; inset: -70px -150px -40px; z-index: -1; background: radial-gradient(closest-side, var(--haze), color-mix(in srgb, var(--haze) 62%, transparent) 48%, color-mix(in srgb, var(--haze) 18%, transparent) 78%, transparent); opacity: var(--shade, 0); transition: opacity .35s; pointer-events: none; }
+  .lab-home, .lab-name { --haze: rgba(240, 240, 238, .80); } body.dusk .lab-home, body.dusk-r .lab-name { --haze: rgba(14, 17, 18, .72); }
+  .lab-lang button.active { background: rgba(22, 25, 29, .10); }
+  .lab-enter { border-color: rgba(12, 76, 71, .62); font-family: var(--text); font-weight: 500; }
+  body.dusk .lab-home:focus-visible { outline-color: #8fe0b4; }      /* the ring of the keyboard on the dark machine */
+  .lab-enter:hover, .open:hover { box-shadow: 0 10px 26px rgba(40, 46, 50, .20); }
+
+  /* ------------------------------------------------------------------- the film */
+  .film { position: relative; }
+  .scene-on .film { height: 2056vh; }                       /* the acts below added up, and one screen to stand on */
+  .stage { position: relative; z-index: 2; }
+  .scene-on .stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+  @supports (height: 1svh) { .scene-on .stage { height: 100svh; } }
+
+  h1, h2, .say { font-family: var(--display); font-weight: 600; line-height: 1.16; letter-spacing: -.012em; }
+  .lang-cn h2, .lang-cn .say { letter-spacing: .01em; line-height: 1.34; }
+  h2 { font-size: clamp(31px, 3.1vw, 50px); text-wrap: balance; }
+  .lang-cn h2 { font-size: clamp(29px, 2.9vw, 46px); }
+  .beat p { font-size: clamp(16.5px, 1.24vw, 19px); line-height: 1.66; color: var(--ink-2); text-wrap: pretty; }
+  .lang-cn .beat p { line-height: 1.85; }
+  .beat h2 + p { margin-top: .95em; } .beat p + p { margin-top: .8em; }
+  .w { display: inline-block; }                             /* Chinese lines end after a comma or a full stop, never inside a word */
+
+  .scene-on .beat { position: absolute; left: 6.6vw; top: 52%; width: min(31vw, 480px); opacity: 0; visibility: hidden; transform: translateY(calc(-50% + 12px)); transition: opacity .2s, transform .5s cubic-bezier(.2,.7,.2,1), visibility 0s .2s; }
+  .scene-on .beat.on { opacity: 1; visibility: visible; transform: translateY(-50%); transition: opacity .6s .16s, transform .9s cubic-bezier(.2,.7,.2,1) .16s, visibility 0s; }      /* the old words go before the new ones come */
+
+  .scene-on .title { width: min(37vw, 580px); } .scene-on [data-act="five"] { width: min(21vw, 340px); } .scene-on [data-act="cut"] { width: min(24vw, 390px); } .scene-on [data-act="one"], .scene-on [data-act="two"] { width: min(24.5vw, 400px); } .scene-on [data-act="screen"] { width: min(28vw, 440px); }
+  .title h1 { font-size: clamp(56px, 6.5vw, 108px); line-height: .98; letter-spacing: -.028em; }
+  .title .sub { font-family: var(--display); font-weight: 500; font-size: clamp(20px, 1.9vw, 30px) !important; line-height: 1.4 !important; color: #052b28 !important; margin-top: .55em; }
+  .lang-cn .title .sub { letter-spacing: .06em; font-weight: 600; }
+  .title .lead { font-size: clamp(17px, 1.36vw, 21px) !important; margin-top: 1.35em !important; color: var(--ink) !important; max-width: 25em; }
+  .title .fine { font-size: 15px !important; line-height: 1.6 !important; margin-top: 1.4em !important; color: #22272c !important; }
+  .scene-on .title .lead { max-width: min(25em, 33vw); } .scene-on .title .fine { max-width: 33vw; }      /* they end before the machine begins */
+  .hint { display: none; }
+  .past .beat.on { opacity: 0; visibility: hidden; transition: opacity .25s, visibility 0s .25s; }      /* the last words go before they would slide through the top bar */
+  .keep { word-break: keep-all; }      /* breaks only where it says <wbr> */
+  .scene-on .late { opacity: 0; transition: opacity .3s; } .scene-on .late.here { opacity: 1; transition: opacity .8s; }      /* a sentence that waits for its picture: “missing” is stamped a little after the pen has lifted */
+  .scene-on .hint { display: block; position: absolute; left: 0; right: 0; bottom: 34px; text-align: center; font-size: 14px; color: #3a3f46; opacity: 0; transition: opacity .5s; pointer-events: none; }
+  .scene-on .hint.on { opacity: 1; }
+
+  /* close to the pens the words are a caption: the pen in the middle, its plate above it, its sentence underneath, where the paper runs out of focus */
+  .beat .say { font-family: var(--display); font-weight: 600; font-size: clamp(26px, 2.5vw, 40px); line-height: 1.26; letter-spacing: -.012em; color: var(--ink); text-wrap: balance; } .lang-cn .beat .say { font-size: clamp(25px, 2.4vw, 38px); line-height: 1.4; letter-spacing: .01em; }
+  .beat .say.long { font-size: clamp(20px, 1.68vw, 27px); line-height: 1.38; } .lang-cn .beat .say.long { font-size: clamp(20px, 1.66vw, 27px); line-height: 1.62; }
+  .say b { font-weight: 600; color: var(--c); }
+  .scene-on .low { left: 0; right: 0; top: auto; bottom: 0; width: auto; height: 31vh; padding: 0 240px 6.4vh; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; text-align: center; transform: none; }
+  .scene-on .low.on { transform: none; } .scene-on .low > * { transform: translateY(12px); transition: transform .9s cubic-bezier(.2,.7,.2,1) .16s; } .scene-on .low.on > * { transform: none; }
+  /* the light behind a caption is as wide as its widest line (--wide, measured below): it keeps the lines out of the letters and never lies on the machine */
+  .scene-on .low > * { position: relative; } .scene-on .low > *::before { content: ""; position: absolute; top: min(-.45em, -14px); bottom: min(-.45em, -14px); left: 50%; width: calc(var(--wide, 100%) + max(2em, 54px)); transform: translateX(-50%); z-index: -1; border-radius: 1.4em; background: rgba(236, 237, 236, .94); filter: blur(14px); }
+  .low h2 + p { margin-top: .5em !important; } .low p:not(.say) { max-width: 46em; text-wrap: balance; }
+
+  /* ---------------------------------------------------------------------- the end */
+  .end { position: relative; z-index: 2; }
+  /* the last words have their place like all the others and rest there while the page goes on underneath */
+  .scene-on .end { min-height: 100vh; margin-top: 70vh; pointer-events: none; }
+  .scene-on .end > div { position: fixed; left: 6.6vw; top: 52%; width: min(35vw, 560px); opacity: 0; transform: translateY(calc(-50% + 12px)); transition: opacity .3s, transform .5s cubic-bezier(.2,.7,.2,1); }
+  .scene-on .end.on > div { opacity: 1; transform: translateY(-50%); pointer-events: auto; transition: opacity .7s, transform .9s cubic-bezier(.2,.7,.2,1); }
+  .end h2 { font-size: clamp(36px, 3.9vw, 64px); } .lang-cn .end h2 { font-size: clamp(33px, 3.5vw, 56px); }
+  .ways { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: 34px; }
+  .open { display: inline-flex; align-items: baseline; gap: .6em; padding: .82em 1.55em .86em; border-radius: 999px; background: var(--brand); color: #fff; text-decoration: none; font-size: 17px; font-weight: 500; line-height: 1.4; transition: transform .25s, box-shadow .25s, background .25s; }
+  .open:hover { background: #083a36; transform: translateY(-2px); } .open .arr { transition: transform .3s; } .open:hover .arr { transform: translateX(5px); }
+  .mac .w { display: inline; }                              /* or its line underneath is lost */
+  .mac { font-size: 16px; font-weight: 500; color: #04211e; text-underline-offset: 5px; text-decoration-thickness: 1px; padding: 8px 0; }
+  .at-end .lab-enter { opacity: 0; visibility: hidden; transition: opacity .4s, visibility 0s .4s; }            /* the same link stands beside the machine */
+  .lab-next { padding: 12vh 6vw 6vh; } .lab-next small { color: var(--ink); } .lab-next b { font-family: var(--display); font-weight: 600; letter-spacing: -.02em; }
+  .foot { position: relative; z-index: 4; text-align: center; padding: 0 5vw 40px; font-size: 14px; color: var(--lab-dim); }
+  .foot a { color: var(--lab-ink); text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  .plate { display: none; }
+
+  /* ---------------------------------------- without the scene: the same words with pictures of it, in reading order */
+  body:not(.scene-on) { background: #e9e8e4; } body:not(.scene-on) .lab-nav { background: rgba(233, 232, 228, .94); }
+  body:not(.scene-on) .stage { max-width: 1060px; margin: 0 auto; padding: 112px 6vw 10px; }
+  body:not(.scene-on) .beat { margin: 0 0 clamp(52px, 8vh, 92px); } body:not(.scene-on) .beat > :not(.plate) { max-width: 40em; }
+  body:not(.scene-on) .plate { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 14px; margin: 0 0 30px; background: #d9dcdd; }
+  body:not(.scene-on) .title .plate { margin: 34px 0 0; } body:not(.scene-on) .title .lead { margin-top: .9em !important; }
+  body:not(.scene-on) .pen { margin-bottom: 20px; } body:not(.scene-on) .pen:has(+ .gap) { margin-bottom: clamp(52px, 8vh, 92px); } body:not(.scene-on) [data-act="cut"], body:not(.scene-on) [data-act="one"] { margin-bottom: 22px; }
+  body:not(.scene-on) .beat .say, body:not(.scene-on) .beat .say.long { font-size: clamp(20px, 1.9vw, 25px); }
+  body:not(.scene-on) .end { max-width: 1060px; margin: 0 auto; padding: 20px 6vw 60px; } body:not(.scene-on) .lab-next { padding-top: 4vh; } body:not(.scene-on) .foot { padding-bottom: 110px; }
+  @media (prefers-reduced-motion: reduce) { .beat, .beat > *, .late, .hint, .end > div, .lab-canvas, .lab-home, .lab-name { transition: none !important; } }
+
+  /* ------------------------------------------------- upright screens: the picture above, the words where the paper runs out into the light.
+     The same condition is given to Lab.scene at the bottom of this file */
+  @media (max-aspect-ratio: 21/20) {
+    .scene-on .beat, .scene-on .low, .scene-on .title { left: 0; right: 0; top: auto; bottom: 0; width: auto; height: auto; display: block; padding: 96px 22px 94px; text-align: left; transform: none; }
+    .scene-on .beat.on { transform: none; }
+    .scene-on .beat > * { transform: translateY(12px); transition: transform .9s cubic-bezier(.2,.7,.2,1) .16s; } .scene-on .beat.on > * { transform: none; }
+    .scene-on .low > *::before { content: none; }
+    .scene-on .beat::before, .scene-on .low::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(236, 237, 236, .97), rgba(236, 237, 236, .93) 46%, rgba(236, 237, 236, .74) 68%, rgba(236, 237, 236, .30) 88%, rgba(236, 237, 236, 0)); }
+    h2, .lang-cn h2 { font-size: clamp(27px, 7.6vw, 46px); } .beat p, .lang-cn .beat p { font-size: clamp(16.5px, 4.3vw, 21px); line-height: 1.62; } .lang-cn .beat p { line-height: 1.78; } .beat h2 + p, .low h2 + p { margin-top: .6em !important; }
+    .beat .say, .lang-cn .beat .say { font-size: clamp(24px, 6.7vw, 42px); line-height: 1.32; } .beat .say.long, .lang-cn .beat .say.long { font-size: clamp(19px, 5.1vw, 31px); line-height: 1.5; }
+    /* on a low phone everything on the first screen is a little smaller, so that the words begin below the machine. svh: what is left with all the bars of the browser; it stays the same while they come and go (scene.js has the same measures) */
+    .scene-on .title { top: 0; display: flex; flex-direction: column; padding: min(84px, 13.4svh) 22px min(92px, 15.2svh); } .scene-on .title::before { top: 58%; } .scene-on .title .lead, .scene-on .title .fine { max-width: none; }
+    .title h1 { font-size: min(clamp(52px, 15.4vw, 104px), 9.2svh); } .title .sub { font-size: clamp(19px, 5.3vw, 32px) !important; margin-top: .45em; } .title .lead { margin-top: auto !important; font-size: min(clamp(17px, 4.6vw, 24px), 2.9svh) !important; line-height: min(1.6em, 4.35svh) !important; } .title .fine { margin-top: .7em !important; font-size: min(clamp(14px, 3.6vw, 17px), 2.45svh) !important; line-height: min(1.6em, 3.7svh) !important; }
+    .scene-on .hint { display: none; }
+    .scene-on .end { min-height: 150vh; margin-top: 60vh; } .scene-on .end > div { left: 0; right: 0; top: auto; bottom: 0; width: auto; padding: 110px 22px 96px; transform: translateY(12px); } .scene-on .end.on > div { transform: none; }
+    .scene-on .end > div::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(236, 237, 236, .97), rgba(236, 237, 236, .93) 50%, rgba(236, 237, 236, .74) 70%, rgba(236, 237, 236, .30) 88%, rgba(236, 237, 236, 0)); }
+    .scene-on .lab-next { position: relative; } .scene-on .lab-next::before { content: ""; position: absolute; inset: 0 0 -160px; z-index: -1; background: linear-gradient(0deg, rgba(236, 237, 236, .95), rgba(236, 237, 236, .88) 62%, rgba(236, 237, 236, 0)); }
+    .end h2, .lang-cn .end h2 { font-size: clamp(33px, 9.4vw, 60px); } .ways { margin-top: 24px; } .lab-next { padding: 9vh 6vw 6vh; } .foot { padding-bottom: 92px; }
+  }
+  @media (max-aspect-ratio: 21/20) and (min-width: 600px) { .scene-on .beat, .scene-on .low, .scene-on .end > div { padding-left: 8vw; padding-right: 8vw; } .scene-on .title { padding: 110px 8vw 118px; } .beat p, .low p:not(.say) { max-width: 32em; } .end h2, .lang-cn .end h2 { font-size: min(60px, 6.4svh); } }      /* the last one: in a window as wide as it is high the words keep clear of the stamp */
+  /* three lines of English under the first picture reach up to the drawn lines while the browser shows its bars: there the light begins more steeply */
+  @media (max-aspect-ratio: 21/20) and (max-height: 780px) { .lang-en.scene-on .title::before { background: linear-gradient(0deg, rgba(236, 237, 236, .97), rgba(236, 237, 236, .95) 60%, rgba(236, 237, 236, .84) 80%, rgba(236, 237, 236, .42) 92%, rgba(236, 237, 236, 0)); } }
+  /* a phone on its side, a low window */
+  @media (min-width: 721px) and (max-height: 520px) { .lang-en .lab-lang { left: 188px; } }      /* “Open the demo” is longer than 打开演示 */
+  @media (min-aspect-ratio: 21/20) and (max-height: 560px) {
+    .title h1 { font-size: clamp(44px, 14vh, 62px); } .title .sub { font-size: 18px !important; margin-top: .3em; } .title .lead { font-size: 16px !important; line-height: 1.55 !important; margin-top: .8em !important; } .title .fine { font-size: 14px !important; margin-top: .6em !important; }
+    h2, .lang-cn h2 { font-size: 25px; } .beat p, .lang-cn .beat p { font-size: 16px; line-height: 1.55; } .beat .say, .lang-cn .beat .say { font-size: 22px; } .beat .say.long, .lang-cn .beat .say.long { font-size: 17px; line-height: 1.5; } .lang-en .low .say.long { max-width: 24em; }
+    .scene-on .beat { top: 50%; left: 24px; width: min(36vw, 330px); } .scene-on .title { width: min(40vw, 360px); } .scene-on .title .lead, .scene-on .title .fine { max-width: none; } .scene-on .low { left: 0; width: auto; top: auto; height: 46vh; padding: 0 20px 14px 310px; } .scene-on .hint { display: none; }
+    .scene-on .end > div { left: 24px; width: min(44vw, 380px); } .end h2, .lang-cn .end h2 { font-size: 30px; } .ways { margin-top: 18px; }
+    .scene-on .beat:not(.low), .scene-on .end > div { padding-left: max(0px, env(safe-area-inset-left, 0px) - 22px); }      /* an iPhone with its camera on the left: the words begin beside it, not under it */
+  }
+  /* a small phone on its side: one button stands on the left, the other on the right, the captions between them */
+  @media (min-aspect-ratio: 21/20) and (max-height: 560px) and (max-width: 720px) {
+    .scene-on .low { padding: 0 126px 16px 184px; }
+    .scene-on .title { width: min(46vw, 310px); } .title h1 { font-size: 42px; } .scene-on .title .lead, .scene-on .title .fine { max-width: 39.5vw; } .beat p, .lang-cn .beat p { line-height: 1.5; }
+    .scene-on [data-act="five"], .scene-on [data-act="cut"], .scene-on [data-act="lens"], .scene-on [data-act="screen"] { width: min(34vw, 290px); } .scene-on [data-act="one"], .scene-on [data-act="two"] { width: min(30vw, 260px); }
+    .scene-on [data-act="screen"]::before { content: ""; position: absolute; inset: -46px -56px -46px -70px; z-index: -1; background: radial-gradient(closest-side, rgba(222, 221, 218, .95) 55%, rgba(222, 221, 218, .62) 78%, rgba(222, 221, 218, 0)); }
+  }
+  /* a small phone on its side, with the bars of the browser: every line needs its place */
+  @media (min-aspect-ratio: 21/20) and (max-height: 345px) {
+    .title h1 { font-size: 38px; } .title .sub { font-size: 16px !important; } .title .lead { font-size: 15px !important; line-height: 1.42 !important; margin-top: .55em !important; } .title .fine { font-size: 13px !important; margin-top: .4em !important; }
+    h2, .lang-cn h2 { font-size: 21px; } .beat p, .lang-cn .beat p { font-size: 15px; line-height: 1.42; } .scene-on .beat:not(.low) { top: calc(50% - 8px); } .scene-on [data-act="screen"] { width: min(38.5vw, 350px); }
+  }
+  @media (min-aspect-ratio: 21/20) and (max-height: 345px) and (min-width: 721px) { .lab-next { padding: 5vh 6vw 3vh 22vw; } .foot { padding-bottom: 14px; padding-left: 46vw; text-align: left; } }      /* beside the last words, not under them */
+</style>
+</head>
+
+<body class="lang-cn">
+<script>(function (b) { var l = null; try { l = localStorage.getItem('ydl-lang'); } catch (e) {} b.classList.remove('lang-cn', 'lang-en'); b.classList.add(l === 'cn' || (l !== 'en' && /^zh/i.test(navigator.language || '')) ? 'lang-cn' : 'lang-en'); if (window.WebGL2RenderingContext) b.classList.add('scene-on'); })(document.body);</script>      <!-- before anything is painted: the right language, and not all the chapters at once -->
+
+<canvas id="recorder" class="lab-canvas" aria-hidden="true"></canvas>
+
+<header class="lab-nav">
+  <a class="lab-home" href="../#stock-agent"><span class="arr">←</span>Yao Design Lab<span class="dot">.</span></a>
+  <span class="lab-name">Stock Agent</span>
+</header>
+
+<main>
+<div class="film" id="track">
+  <div class="stage" id="stage">
+
+    <section class="beat title on" data-act="title">
+      <h1>Stock Agent</h1>
+      <p class="sub"><span data-lang="cn">股票研究工作台</span><span data-lang="en">a workbench for stock research</span></p>
+      <p class="lead"><span data-lang="cn">输入一家公司，五个规则专家各看一面，写成一份看得懂的报告。</span><span data-lang="en">Name a company. Five rule-based experts each look at one side of it and write you a report you can follow.</span></p>
+      <p class="fine"><span data-lang="cn">研究参考，不是投资建议，不给买卖信号</span><span data-lang="en">For research only. Not investment advice, no buy or sell signals</span></p>
+      <img class="plate" data-src="../assets/stock-agent/flat-title.jpg" alt="" width="1200" height="750" />
+    </section>
+
+    <section class="beat" data-act="five">
+      <img class="plate" data-src="../assets/stock-agent/flat-five.jpg" data-en alt="" width="1200" height="750" />
+      <h2><span data-lang="cn">五支笔，一张纸</span><span data-lang="en">Five pens, one sheet</span></h2>
+      <p><span data-lang="cn">每支笔各写各的，看不到别人写了什么。</span><span data-lang="en">Each pen writes alone. None of them sees what the others wrote.</span></p>
+    </section>
+
+    <section class="beat pen low" data-act="pen1" style="--c:var(--blue)"><p class="say"><span data-lang="cn"><b>技术面</b>看价格走势。</span><span data-lang="en"><b>Technical</b> follows the price.</span></p></section>
+    <section class="beat pen low" data-act="pen2" style="--c:var(--amber)"><p class="say"><span data-lang="cn"><b>宏观</b>看利率和大环境。</span><span data-lang="en"><b>Macro</b> follows interest rates and the market around it.</span></p></section>
+    <section class="beat pen low" data-act="pen3" style="--c:var(--green)"><p class="say"><span data-lang="cn"><b>基本面</b>看财报。</span><span data-lang="en"><b>Fundamental</b> reads the financial statements.</span></p></section>
+    <section class="beat pen low" data-act="pen4" style="--c:var(--violet)"><p class="say"><span data-lang="cn"><b>估值</b>看价格贵不贵。</span><span data-lang="en"><b>Valuation</b> asks if the price is high.</span></p></section>
+    <section class="beat pen low" data-act="pen5" style="--c:var(--coral)"><p class="say long"><span data-lang="cn" class="keep"><b>公告</b>看管理层有没有换人，<wbr>还有高管和董事<wbr>买卖自家股票的申报。</span><span data-lang="en"><b>Information</b> reads the filings: changes at the top, and what directors and officers report buying or selling of their own shares.</span></p></section>
+
+    <section class="beat gap low" data-act="gap">
+      <img class="plate" data-src="../assets/stock-agent/flat-gap.jpg" data-en alt="" width="1200" height="750" />
+      <h2><span data-lang="cn">没有依据，就抬笔</span><span data-lang="en">No evidence, no ink</span></h2>
+      <p class="late"><span data-lang="cn">缺什么就写缺什么。不拿零去填，也不当作没问题。</span><span data-lang="en">What is missing is written down as missing. It is not filled with zeros, and it never counts as fine.</span></p>
+    </section>
+
+    <section class="beat" data-act="cut">
+      <img class="plate" data-src="../assets/stock-agent/flat-cut.jpg" data-en alt="" width="1200" height="750" />
+      <h2><span data-lang="cn">一张纸，裁成两条</span><span data-lang="en">One sheet, cut in two</span></h2>
+      <p><span data-lang="cn">最早的版本只给一个总评级。但是经营好，不等于现在的价格值得研究，所以分成两个答案。</span><span data-lang="en">The first version gave one overall rating. But a good business is not the same as a good price, so now there are two answers.</span></p>
+    </section>
+    <section class="beat" data-act="one"><p class="say long"><span data-lang="cn">演示里有一家编出来的公司：经营在改善，估值却比同行贵，第二条就只写“中性”。</span><span data-lang="en">One made-up company in the demo is improving but costs more than its peers, so its second strip says “neutral”.</span></p></section>
+    <section class="beat" data-act="two"><p class="say long"><span data-lang="cn">另一家没有可比的估值，第二条写“无法判断”。</span><span data-lang="en">Another has nothing to compare its price with, so it says “cannot tell”.</span></p></section>
+
+    <section class="beat" data-act="lens">
+      <img class="plate" data-src="../assets/stock-agent/flat-lens.jpg" data-en alt="" width="1200" height="750" />
+      <h2><span data-lang="cn">同一份结果，两种读法</span><span data-lang="en">One result,<br>two ways to read it</span></h2>
+      <p><span data-lang="cn">简单版说日常的话。专业版列出数字、期间、来源和规则。</span><span data-lang="en">The simple version uses everyday words. The professional one lists figures, periods, sources and rules.</span></p>
+    </section>
+
+    <section class="beat" data-act="screen">
+      <img class="plate" data-src="../assets/stock-agent/flat-screen.jpg" alt="" width="1200" height="750" />
+      <h2><span data-lang="cn">在你自己的电脑上跑</span><span data-lang="en">It runs on your own computer</span></h2>
+      <p><span data-lang="cn">网页演示在浏览器里运行，什么都不上传，里面的公司和数据都是编的。Mac 版分析真实的美国上市公司，行情来自数据服务 Tiingo，用你自己账户的 key 去取。</span><span data-lang="en">The web demo runs in your browser and uploads nothing; its companies and data are made up. The Mac version works on real US‑listed companies; prices come from your own Tiingo account (market data).</span></p>
+    </section>
+
+    <p class="hint on"><span data-lang="cn">往下滑，纸就往前走</span><span data-lang="en">Scroll to feed the paper</span></p>
+  </div>
+</div>
+
+<section class="end" id="end">
+  <div>
+    <h2><span data-lang="cn">很多时候，它会说“无法判断”</span><span data-lang="en">Quite often it says:<br>cannot tell</span></h2>
+    <p class="ways"><a class="open" href="https://dr-16.github.io/stock-agent-demo/" target="_blank" rel="noopener"><span data-lang="cn">打开演示</span><span data-lang="en">Open the demo</span><span class="arr">→</span></a>
+      <a class="mac" href="https://dr-16.github.io/stock-agent-demo/download/" target="_blank" rel="noopener"><span data-lang="cn">Mac 版</span><span data-lang="en">Mac version</span></a></p>
+  </div>
+</section>
+</main>
+
+<a class="lab-next" href="aive.html"><small><span data-lang="cn">下一件作品</span><span data-lang="en">Next in the lab</span></small><b>AIve</b></a>
+
+<footer class="foot">
+  <p>© 2026 Daniel Rong · <a href="../#work"><span data-lang="cn">返回实验室</span><span data-lang="en">Back to the lab</span></a></p>
+</footer>
+
+<a class="lab-enter" href="https://dr-16.github.io/stock-agent-demo/" target="_blank" rel="noopener"><span data-lang="cn">打开演示</span><span data-lang="en">Open the demo</span><span class="arr">→</span></a>
+<div class="lab-lang" aria-label="Language"><button type="button" data-set-lang="en">EN</button><button type="button" data-set-lang="cn">中文</button></div>
+
+<script src="../assets/lab/page.js?v=dbaaba54" onerror="document.body.classList.remove('scene-on'); document.querySelectorAll('.plate').forEach(function (i) { i.src = i.dataset.src; })"></script>
+<script>
+  Lab.lang();
+  for (const e of document.querySelectorAll('main [data-lang="cn"]')) if (!e.children.length) e.innerHTML = e.textContent.replace(/[^，。：；？！]+[，。：；？！]*”?/g, '<span class="w">$&</span>');
+  (function () {
+    const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], { clamp } = Lab, body = document.body, canvas = $('#recorder'), track = $('#track'), end = $('#end'), next = $('.lab-next'), hint = $('.hint'), beats = $$('.beat');
+
+    /* the acts of the film: name, length in hundredths of a screen height. scene.js hangs the camera, the light and the feed of the paper on the same list */
+    const ACTS = [['title', 42], ['toFive', 104], ['five', 80], ['to1', 42], ['pen1', 54], ['to2', 30], ['pen2', 54], ['to3', 30], ['pen3', 54], ['to4', 30], ['pen4', 54], ['to5', 30], ['pen5', 74], ['toGap', 52], ['gap', 180], ['ride', 116], ['cut', 156], ['one', 104], ['feed', 50], ['two', 110], ['toLens', 104], ['lens', 134], ['toScreen', 126], ['screen', 146]];
+    const at = {}; { const sum = ACTS.reduce((s, a) => s + a[1], 0); let x = 0; for (const [k, n] of ACTS) at[k] = [x / sum, (x += n) / sum]; }
+    const part = (k, f) => at[k][0] + (at[k][1] - at[k][0]) * f;
+    /* when each piece of text is up: from (act, share of it) to (act, share of it) */
+    const SPAN = { title: ['title', -9, 'toFive', .10], five: ['toFive', .80, 'to1', .10], pen1: ['to1', .82, 'to2', .12], pen2: ['to2', .80, 'to3', .12], pen3: ['to3', .80, 'to4', .12], pen4: ['to4', .80, 'to5', .12], pen5: ['to5', .80, 'toGap', .10], gap: ['gap', .10, 'ride', .06], cut: ['cut', .06, 'cut', .60], one: ['one', .30, 'feed', .14], two: ['two', .24, 'toLens', .10], lens: ['toLens', .84, 'toScreen', .08], screen: ['screen', 0, 'screen', 9] };
+    const spans = beats.map((b) => { const [a, f, c, g] = SPAN[b.dataset.act]; return [part(a, f), part(c, g)]; });
+    let shown = '', back = false; const late = $('.late'), stamped = part('gap', .56);
+    /* how wide the captions are: a paragraph is as wide as it may be, its lines are not */
+    function widths() { $$('.low > :not(img)').forEach((el) => { const r = document.createRange(); r.selectNodeContents(el); const q = [...r.getClientRects()].filter((x) => x.width > 1); if (q.length) el.style.setProperty('--wide', Math.ceil(Math.max(...q.map((x) => x.right)) - Math.min(...q.map((x) => x.left))) + 'px'); }); }
+    const measure = () => { widths(); document.fonts.ready.then(widths); }; measure(); document.addEventListener('ydl-lang', measure); addEventListener('resize', widths);
+    /* the words go with the camera, not with the scroll bar: the scene says what time it is in the picture */
+    function show(t) { let i = -1; spans.forEach(([a, b], k) => { if (t >= a && t < b) i = k; }); if (String(i) !== shown) { shown = String(i); beats.forEach((b, k) => b.classList.toggle('on', k === i)); } hint.classList.toggle('on', t < part('toFive', .04)); late.classList.toggle('here', t >= stamped); }
+
+    const scene = Lab.scene({ canvas, phone: '(max-aspect-ratio: 21/20)', load: ({ phone, still }) => import('../assets/stock-agent/scene.js').then((m) => m.createStock(canvas, { phone, still, acts: ACTS, assets: '../assets/stock-agent/', free: () => $('#stage').clientHeight, onHud: (h) => { if (body.classList.contains('scene-lit')) { show(h.t); if (back !== h.e > .5) { back = !back; update(); } } } })), onFail() { flat(); update(); }, onReady: look });
+    /* without the 3D the page shows pictures of it, with the stamps and plates in the language of the visitor */
+    function flat() { const en = body.classList.contains('lang-en'); $$('.plate').forEach((i) => { const src = en && 'en' in i.dataset ? i.dataset.src.replace('.jpg', '-en.jpg') : i.dataset.src; i.loading = 'lazy'; if (i.getAttribute('src') !== src) i.src = src; }); }
+    document.addEventListener('ydl-lang', () => { if (!scene.on) flat(); });
+    if (!scene.on) flat();
+    const place = Lab.place(scene, () => Lab.through(track), track);
+
+    /* The names in the top corners: ivory where the dark machine is behind them, ink everywhere else; where neither reads well, a soft shade helps. The scene says how bright it is there,
+       [darkest, brightest, how much of it is dark] of each: its shapes tell while the camera moves, the picture itself when it rests */
+    const INK = 0.012, IVORY = 0.90, against = (c, l) => (Math.max(c, l) + 0.05) / (Math.min(c, l) + 0.05), voices = [['.lab-home', 'dusk'], ['.lab-name', 'dusk-r']].map(([s, dusk]) => ({ el: $(s), dusk, light: false, shade: '' }));
+    function tint(seen) {
+      if (scene.on) voices.forEach((v, i) => {
+        const [lo, hi, dark] = seen[i], light = dark > (v.light ? .3 : .6), own = light ? IVORY : INK, shade = clamp((5.2 - Math.min(against(own, lo), against(own, hi))) / 2.2).toFixed(2);
+        if (light !== v.light) body.classList.toggle(v.dusk, v.light = light); if (shade !== v.shade) v.el.style.setProperty('--shade', v.shade = shade); });
+    }
+    function look() {
+      const c = scene.controller, w = canvas.clientWidth, h = canvas.clientHeight; if (!c || !c.watch) return;
+      c.watch(voices.map(({ el }) => { const r = el.getBoundingClientRect(); return [(r.left - 6) / w, (r.top - 4) / h, (r.right + 6) / w, (r.bottom + 4) / h]; }), tint);
+    }
+
+    function update() {
+      const t = place(), r = end.getBoundingClientRect(), stop = scrollY + r.top + r.height / 2 - innerHeight / 2, e = Lab.after(track, end) + Math.max(0, scrollY - stop) / innerHeight;           // up to 1 until the last words are in the middle, then one for every further screen
+      scene.set(t, e); body.classList.toggle('past', scene.on && track.getBoundingClientRect().bottom < innerHeight * .985);
+      if (!scene.on) { body.classList.remove('dusk', 'dusk-r', 'at-end', 'past'); return; }
+      if (!scene.controller || !body.classList.contains('scene-lit')) show(t);
+      const here = e > .86 && back && !(scene.small.matches && next.firstElementChild.getBoundingClientRect().top < innerHeight * .97); end.classList.toggle('on', here); body.classList.toggle('at-end', here);      // on a phone they make room for the next work
+    }
+    end.addEventListener('focusin', () => { const r = end.getBoundingClientRect(); if (!end.classList.contains('on') && scene.on) scrollTo({ top: scrollY + r.top + r.height / 2 - innerHeight / 2 + 4, behavior: 'instant' }); });      // with the keyboard: the picture belongs to the link
+    Lab.onScroll(update); addEventListener('resize', () => requestAnimationFrame(look));
+    if (matchMedia('(hover: hover)').matches) addEventListener('pointermove', (e) => { const c = scene.controller; if (c && c.lean && e.pointerType === 'mouse') c.lean(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2); }, { passive: true });
+  })();
+</script>
+
+</body>
+</html>

@@ -3,20 +3,21 @@
    Scroll time u (the page hands it over as t = u / END):
      0        the poster: the three rings under the name; four beams of colour sleep in the dark until a light passes over them
      1 … 5    over the rim and down into the fire: four burns, four languages, four elements, one flame
-     5 … 12   once around the fire, one work after another; each rises out of the floor and is lit by the colour of its element
-     12 … 13  up and back: the whole circle, and the last words
+     5 … 5+N  once around the fire, one work after another; each rises out of the floor and is lit by the colour of its element
+     … +1     up and back: the whole circle, and the last words
 
    The same stage also holds the room inside the rings (about.js), which is only built when somebody goes in. */
 
 import { createStage, THREE, PI, clamp, mix, ease, glide, NOISE } from '../lab/kit.js';
 import { buildLantern, FLOOR, RING, FLAME } from './lantern.js';
 
-export const END = 13, FIRST = 5;
+export const FIRST = 5;
 const ROUND = 7.4;                                        // the works stand this far from the fire
 const ELEMENT = { emotion: 0, economy: 1, welfare: 2, creative: 3 };    // which of the four colours
 const DEEP = 3.4;                                         // how far below the floor a work waits
 
 export function createHome(canvas, { phone = false, still = false, assets = '', works = [], onElements = null, onTime = null } = {}) {
+  const N = Math.max(1, works.length), END = FIRST + N + 1;
   const S = createStage(canvas, { phone, still, assets, fov: 32, far: 90, planeY: FLOOR, clear: 0x050308, mirrorClear: 0x040206, bloom: 0.30, exposure: 1.0, blacks: [0.0022, 0.0012, 0.0045] });
   const { scene, camera, add, phys, glsl, light, spot, environment, mirrored, view } = S;
   environment((panel) => {
@@ -63,7 +64,7 @@ export function createHome(canvas, { phone = false, still = false, assets = '', 
 
   /* ------------------------------------------------------------- the works */
   const at = (phi, r, y = 0) => new THREE.Vector3(Math.sin(phi) * r, y, Math.cos(phi) * r);
-  const N = Math.max(1, works.length), stone = phys({ color: 0x151217, roughness: 0.42, clearcoat: 0.4, clearcoatRoughness: 0.4 }, 0.5);
+  const stone = phys({ color: 0x151217, roughness: 0.42, clearcoat: 0.4, clearcoatRoughness: 0.4 }, 0.5);
   const stands = works.map((w, i) => {
     const phi = (i + 0.5) / N * PI * 2, g = new THREE.Group(); g.position.copy(at(phi, ROUND, FLOOR)); g.rotation.y = phi; home.add(g);
     add(new THREE.CylinderGeometry(1.42, 1.50, 0.30, 72), stone, g).position.y = 0.15;
@@ -78,14 +79,18 @@ export function createHome(canvas, { phone = false, still = false, assets = '', 
   /* ----------------------------------------------------------------- camera
      a pose = [angle, distance, height, look angle, look distance, look height, slide x, slide y, lens] */
   const SIDE = -0.21;                                      // stand a little to one side, so the lantern burns behind the work, on the left
-  let aspect = 1.6;
+  let aspect = 1.6, tall = 900;
+  /* where the words stand, in fractions of the picture's height; the page measures it, see home.js. seat: works (phone), row of names (computer), closing words (phone).
+     keep(pose, …) lifts a picture that reaches from top to bottom until it ends above the words, and makes it smaller if it would then run into the top bar */
+  let seat = [1, 1, 1], seatTo = seat;
+  const keep = (p, top, bottom, floor, roof) => { const s = Math.min(1, Math.max(0.4, (floor - roof / tall) / (bottom - top))), c = Math.min(0.5 - p[7], floor - (bottom - 0.5 + p[7]) * s); p[7] = 0.5 - c; p[8] = Math.atan(Math.tan(p[8] * PI / 360) / s) * 360 / PI; return p; };
   /* the rings sit exactly under YAO / DESIGN and as wide as those words, on every screen */
   const wide = () => Math.max(1, 1.6 / aspect);            // squarer screens: stand further back, so that the words keep their place
   const poster = () => { if (S.stacked) { const d = 1.75 / (Math.min(0.60, 0.30 / aspect) * 0.2867 * aspect); return [0, d, d * 0.17, 0, 0, 0, 0, -0.085, 32]; } const d = 1.75 / (0.242 * 0.2867 * Math.min(aspect, 1.76)); return [0, d, d * 0.15, 0, 0, 0, 0.173, -0.178, 32]; };
   const rim = (k) => (S.stacked ? [mix(0.25, 1.15, k), mix(8.0, 8.8, k), mix(10.4, 9.4, k), 0, 0, -0.2, 0, 0.13, 32] : [mix(0.25, 1.15, k), mix(6.4, 7.4, k) * wide(), mix(9.2, 8.2, k) * wide(), 0, 0, -0.1, 0.19, 0, 32]);
-  const beside = (i) => { const p = stands[clamp(i, 0, N - 1)].phi; return S.stacked ? [p + SIDE * 0.5, 16.8, 0.45, p, ROUND, FLOOR + 1.30, 0, 0.155, 40] : [p + SIDE, ROUND + 7.0 * wide() ** 1.25, FLOOR + 3.0 * wide(), p, ROUND, FLOOR + 1.62, 0.10, 0, 42]; };
-  const FINAL = (N - 0.5) / N * PI * 2 + 0.9;                  // from there you see the whole circle at the end
-  const above = () => { const p = stands[N - 1].phi; return S.stacked ? [p + 0.9, 36.5 * clamp(0.62 / aspect, 1, 1.36), 29.5 * clamp(0.62 / aspect, 1, 1.36), 0, 0, -2.2, 0, 0.21, 32] : [p + 0.9, 24 * wide(), 20.5 * wide(), 0, 0, -2.6, 0.22, 0, 32]; };
+  const beside = (i) => { const p = stands[clamp(i, 0, N - 1)].phi; return S.stacked ? keep([p + SIDE * 0.5, 16.8, 0.45, p, ROUND, FLOOR + 1.30, 0, 0.155, 40], 0.12, 0.602, seat[0], 66) : [p + SIDE, ROUND + 7.0 * wide() ** 1.25, FLOOR + 3.0 * wide(), p, ROUND, FLOOR + 1.62, 0.10, Math.max(0, 0.915 - seat[1]), 42]; };
+  const TURN = 2 * PI / N, FINAL = (N - 0.5) * TURN + TURN;    // from there you see the whole circle at the end, with a gap, not a work, at its widest points
+  const above = () => { const p = stands[N - 1].phi, k = clamp(0.62 / aspect, 1, 1.36); return S.stacked ? keep([p + TURN, 39.4 * k, 31.9 * k, 0, 0, -2.2, 0, 0.21, 32], 0.29 - 0.21 / k, 0.29 + 0.24 / k, seat[2], 62) : [p + TURN, 26 * wide(), 22.2 * wide(), 0, 0, -2.6, 0.22, 0, 32]; };
   const blend = (a, b, k) => a.map((v, i) => mix(v, b[i], k));
   function pose(u) {
     if (u < 1) return blend(poster(), rim(0), glide(u, 0.04, 1));
@@ -103,7 +108,7 @@ export function createHome(canvas, { phone = false, still = false, assets = '', 
 
   const ctl = S.run((dt, now) => {
     if (inside && room) return room.step(dt, now);
-    const u = where = now.t * END, v = u - FIRST, info = S.renderer.getDrawingBufferSize(size); aspect = now.aspect;
+    const u = where = now.t * END, v = u - FIRST, info = S.renderer.getDrawingBufferSize(size); aspect = now.aspect; tall = now.H; if (seat !== seatTo) { const q = still || !dt ? 1 : 1 - Math.exp(-dt * 6); seat = seat.every((x, i) => Math.abs(seatTo[i] - x) < 5e-4) ? seatTo : seat.map((x, i) => x + (seatTo[i] - x) * q); }
     wind.lerp(aim, 1 - Math.exp(-dt * 3));
     const p = pose(u), sway = (1 - push.k) * (S.stacked || still ? 0 : 1);
     tmp.copy(at(p[0] + wind.x * 0.035 * sway, p[1], p[2] - wind.y * 0.22 * sway)); look.copy(at(p[3], p[4], p[5]));
@@ -131,7 +136,7 @@ export function createHome(canvas, { phone = false, still = false, assets = '', 
 
     /* the fire: low under the name, four when you look in, one again for "one flame" and after */
     const four = ease(u, 0.55, 1.15) * (1 - ease(u, 3.95, 4.35)), flare = ease(u, 3.98, 4.22) * (1 - ease(u, 4.3, 4.9));
-    L.split.value = four; L.fuel.value = mix(mix(0.70, 0.84, warmth), mix(1, 0.92, four), ease(u, 0.05, 0.6)) + 0.26 * flare - 0.25 * ease(u, 12, 13);
+    L.split.value = four; L.fuel.value = mix(mix(0.70, 0.84, warmth), mix(1, 0.92, four), ease(u, 0.05, 0.6)) + 0.26 * flare - 0.25 * ease(u, FIRST + N, END);
     L.lean.value.set(wind.x * 0.35, 0).rotateAround({ x: 0, y: 0 }, -p[0]);
     const f = lamp.tick(dt, { spin: 1 + 0.6 * four }); if (!still) { const catching = ease(now.clock, 0.15, 1.7); L.flick.value *= mix(0.06, 1, catching * catching) * (1 + 0.35 * Math.sin(catching * PI)); }      // when the page opens, the fire catches
     for (let i = 0; i < 3; i++) { if (i === holding) grab[i] *= Math.exp(-dt * 10); else { lamp.rings[i].rotation.y += grab[i] * dt; grab[i] *= Math.exp(-dt * 2.2); } if (Math.abs(grab[i]) < 1e-3) grab[i] = 0; }
@@ -181,6 +186,7 @@ export function createHome(canvas, { phone = false, still = false, assets = '', 
   const swap = (yes) => { home.visible = !yes; [fill, torch, hearth, show, spare].forEach((l) => { l.visible = !yes; }); room.group.visible = yes; room.lights.forEach((l) => { l.visible = yes; }); };
   return Object.assign(ctl, {
     END, FIRST, place, furnish, count: N, stage: S,
+    room(...at) { seatTo = at; ctl.touch(); },
     hit(x, y) { ray.setFromCamera({ x, y }, camera); for (let i = 0; i < N; i++) if (stands[i].g.visible && ray.intersectObject(boxes[i], false).length) return i; return -1; },
     point(x, y) { aim.set(x, y); seenHand = 0; ctl.touch(); if (room) room.point(x, y); },
     pick(x, y) { ray.setFromCamera({ x, y }, camera); const hit = ray.intersectObjects(hull, false)[0]; return hit ? hit.object.userData.ring : -1; },

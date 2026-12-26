@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>The Wrong Formula 错误公式 — Yao Design Lab</title>
+<style>@view-transition { navigation: auto; }</style>      <!-- said here at once: the style sheet may arrive a moment too late for it -->
+<meta name="description" content="A phone game that looks like chalk on a blackboard. Whatever formula you write, the universe runs on it. 一个粉笔画风的手机游戏。你写什么公式，宇宙就照着什么运行。" />
+<meta name="theme-color" content="#0C1011" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@700&amp;display=swap&amp;text=%20%21%27%28%29%2B%2C-.0123456789%3A%3B%3D%3FABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz%C2%B2%C2%B3%C3%97%C3%B7%E2%80%98%E2%80%99%E2%80%9C%E2%80%9D" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500&amp;family=Instrument+Serif&amp;display=swap&amp;text=%20.ADEFLMOYabeginos" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&amp;display=swap&amp;text=%E4%B8%80%E4%B8%8A%E4%B8%8B%E4%B8%8D%E4%B8%AA%E4%B9%9F%E4%BA%86%E4%BB%A5%E4%BD%8D%E4%BD%A0%E5%85%AC%E5%85%AD%E5%85%B3%E5%86%99%E5%88%B0%E5%8D%81%E5%8F%AF%E5%90%A7%E5%9B%9B%E5%9C%88%E5%9C%A8%E5%9C%B0%E5%AD%90%E5%AE%83%E5%B0%91%E5%B0%B1%E5%B8%88%E5%B9%B3%E5%BC%8F%E6%84%8F%E6%95%85%E6%96%B9%E6%98%AF%E6%9C%88%E6%9C%89%E6%9D%A1%E6%9D%A5%E6%A0%BC%E6%A1%88%E6%AC%A1%E6%AD%A3%E7%90%83%E7%9A%84%E7%9D%A1%E7%A1%AE%E7%AC%AC%E7%AD%94%E7%BB%95%E8%80%81%E8%A1%A5%E8%A3%85%E8%A7%89%E8%AE%A9%E8%AF%A5%E8%B5%B7%E8%BA%BA%E8%BD%AC%E9%87%8C%E9%94%99" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@600&amp;display=swap&amp;text=%E2%80%9C%E2%80%9D%E3%80%82%E6%B2%A1%EF%BC%81%EF%BC%8C%EF%BC%9A%EF%BC%9F" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/lab/lab.css?v=0be691eb" />
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/",
+  "../assets/lab/kit.js": "../assets/lab/kit.js?v=5d5fb5b1",
+  "../assets/wrong-formula/board.js": "../assets/wrong-formula/board.js?v=baaf961e",
+  "../assets/wrong-formula/burst.js": "../assets/wrong-formula/burst.js?v=8fd5fb1d",
+  "../assets/wrong-formula/chalk.js": "../assets/wrong-formula/chalk.js?v=bf1502ce",
+  "../assets/wrong-formula/glass.js": "../assets/wrong-formula/glass.js?v=2c6c9b9a",
+  "../assets/wrong-formula/glyphs.js": "../assets/wrong-formula/glyphs.js?v=fb755b97",
+  "../assets/wrong-formula/last.js": "../assets/wrong-formula/last.js?v=1cbe4dbc",
+  "../assets/wrong-formula/law.js": "../assets/wrong-formula/law.js?v=269bbdc3",
+  "../assets/wrong-formula/lessons.js": "../assets/wrong-formula/lessons.js?v=eacc46b1",
+  "../assets/wrong-formula/man.js": "../assets/wrong-formula/man.js?v=79f17213",
+  "../assets/wrong-formula/scene.js": "../assets/wrong-formula/scene.js?v=7909c7db",
+  "../assets/wrong-formula/signs.js": "../assets/wrong-formula/signs.js?v=f06a2624",
+  "../assets/wrong-formula/stars.js": "../assets/wrong-formula/stars.js?v=5ba42438"
+} }
+</script>
+<link rel="modulepreload" href="https://unpkg.com/three@0.160.0/build/three.module.js" />
+<link rel="modulepreload" href="../assets/lab/kit.js?v=5d5fb5b1" />
+<link rel="modulepreload" href="../assets/wrong-formula/scene.js?v=7909c7db" />
+<link rel="modulepreload" href="../assets/wrong-formula/chalk.js?v=bf1502ce" />
+<link rel="modulepreload" href="../assets/wrong-formula/glyphs.js?v=fb755b97" />
+<link rel="modulepreload" href="../assets/wrong-formula/board.js?v=baaf961e" />
+<link rel="modulepreload" href="../assets/wrong-formula/signs.js?v=f06a2624" />
+<link rel="modulepreload" href="../assets/wrong-formula/law.js?v=269bbdc3" />
+<link rel="modulepreload" href="https://unpkg.com/three@0.160.0/examples/jsm/geometries/RoundedBoxGeometry.js" />
+
+<style>
+  :root {
+    --chalk: #f2efe6; --slate: #1e2426; --bg: #0c1011;
+    --lab-accent: #f2efe6; --lab-ink: #f2efe6; --lab-dim: rgba(242,239,230,0.80); --lab-line: rgba(242,239,230,0.30); --lab-glass: rgba(12,16,17,0.70); --lab-shade: rgba(8,11,12,0.92);
+    --hand: "Klee One", "LXGW WenKai TC", "Kaiti SC", "STKaiti", "KaiTi", serif;           /* Klee One only lends its commas and full stops: its link holds nothing else */
+    --read: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  }
+  .lang-en { --hand: "Kalam", "Chalkboard SE", "Segoe Print", cursive; --read: "Avenir Next", "Avenir", "Segoe UI", "Helvetica Neue", system-ui, sans-serif; }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--bg); }
+  body { background: var(--bg); color: var(--chalk); font-family: var(--read); font-size: 17px; line-height: 1.75; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: clip; }
+  ::selection { background: #f2efe6; color: #1e2426; }
+
+  /* ---------------------------------------------------------------- the pinned film
+     Camera, light and everything that moves belong to assets/wrong-formula/scene.js; here are only the words.
+     The length is the sum of the acts (see ACTS in the script), plus one screen. */
+  #track { position: relative; } .scene-on #track { height: var(--long, 2730vh); }
+  .stage { position: sticky; top: 0; height: 100vh; overflow: hidden; z-index: 2; }
+
+  .beat { position: absolute; top: 50%; width: clamp(330px, 33vw, 540px); translate: 0 -50%; transform: translateY(16px); opacity: 0; visibility: hidden; transition: opacity 0.5s ease, transform 0.8s cubic-bezier(0.2,0.7,0.2,1), visibility 0s 0.5s; }
+  .beat.on { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  .beat.l { left: max(28px, 6.4vw); }
+  .beat.r { right: max(28px, 6.0vw); }
+  .beat h2 { font-family: var(--hand); font-weight: 700; font-size: clamp(35px, 3.75vw, 60px); line-height: 1.28; color: var(--chalk); margin: 0 -0.2em 0.45em; padding: 0 0.2em; text-wrap: balance; -webkit-mask: url(../assets/wrong-formula/tooth.webp) 0 0 / 128px; mask: url(../assets/wrong-formula/tooth.webp) 0 0 / 128px; }      /* the mask ends where the box ends: the padding is for what a written letter hangs over it */
+  .lang-en .beat h2 { font-size: clamp(33px, 3.35vw, 54px); line-height: 1.17; letter-spacing: -0.005em; margin-bottom: 0.4em; }
+  .beat p { font-size: clamp(17px, 1.34vw, 21px); line-height: 1.8; text-wrap: balance; }
+  .lang-en .beat p { line-height: 1.58; font-size: clamp(17.5px, 1.38vw, 21.5px); }
+  .beat p + p { margin-top: 0.8em; }
+  .scene-on .beat h2 { filter: drop-shadow(0 1px 9px rgba(6,9,10,0.75)); }
+  .scene-on .beat p, .scene-on .beat small, .scene-on .beat li { text-shadow: 0 1px 14px rgba(6,9,10,0.85), 0 0 3px rgba(6,9,10,0.6); }
+  .scene-lit.waiting .lab-canvas { opacity: 0.22; transition-duration: 0.6s; }      /* the words are there, their picture is still being made */
+  .ln { display: inline-block; } @media (min-aspect-ratio: 4/5) { .lw { display: inline-block; } } .k { font-family: "Klee One", "LXGW WenKai TC", serif; -webkit-text-stroke: 0.022em currentColor; }          /* a character the first face only has in its traditional form */
+
+  /* a breath of shade behind the words, only as much as reading needs */
+  .veil { position: absolute; inset: 0; opacity: 0; transition: opacity 0.7s ease; pointer-events: none; }
+  .veil.on { opacity: 1; }
+  .veil.l { background: radial-gradient(ellipse 50% 66% at 15% 52%, rgba(8,11,12,0.62), rgba(8,11,12,0.36) 48%, transparent 80%); }
+  .veil.r { background: radial-gradient(ellipse 46% 62% at 84% 42%, rgba(8,11,12,0.58), rgba(8,11,12,0.34) 48%, transparent 80%); }
+  .veil.t { background: radial-gradient(ellipse 44% 30% at 22% 25%, rgba(8,11,12,0.56), rgba(8,11,12,0.30) 52%, transparent 84%); }
+
+  .lab-nav::before { inset: 0 0 -40px; -webkit-backdrop-filter: none; backdrop-filter: none; background: linear-gradient(180deg, rgba(7,10,11,0.88), rgba(7,10,11,0.58) 40%, rgba(7,10,11,0.20) 74%, transparent); -webkit-mask-image: none; mask-image: none; }
+
+  /* title: the game's own chalk lettering, standing on the board */
+  .beat.title { width: min(37vw, 56vh, 600px); top: 49%; transition: none; }
+  .beat.title h1 { line-height: 0; margin-left: -0.2vw; }
+  .beat.title h1 img { width: 100%; height: auto; display: block; }
+  .beat.title p { margin-top: 1.25em; font-size: clamp(17px, 1.40vw, 21.5px); line-height: 1.7; }
+  .lang-en .beat.title p { line-height: 1.5; }
+  .beat.title small { display: block; margin-top: 0.55em; font-size: 15px; line-height: 1.6; color: var(--lab-dim); }
+  .scene-on.again .beat, .scene-on.again .hint { opacity: 0 !important; transition: none !important; }
+  .hint { position: absolute; left: 0; right: 0; bottom: 30px; text-align: center; font-size: 14px; line-height: 1.5; color: var(--lab-dim); opacity: 0; transition: opacity 0.5s; pointer-events: none; }
+  .hint.on { opacity: 1; }
+  .hint i { display: inline-block; font-style: normal; margin-left: 8px; animation: sink 1.9s ease-in-out infinite; }
+  @keyframes sink { 0%,100% { transform: translateY(-1px); } 50% { transform: translateY(4px); } }
+
+  .beat.high { top: 14.5vh; translate: none; width: clamp(350px, 43vw, 680px); }          /* where the lower half of the picture is taken */
+  .beat.asleep { top: 36%; }
+  .beat.asleep .lead { font-family: var(--hand); font-weight: 700; font-size: clamp(29px, 2.85vw, 45px); line-height: 1.34; margin-inline: -0.2em; padding-inline: 0.2em; -webkit-mask: url(../assets/wrong-formula/tooth.webp) 0 0 / 128px; mask: url(../assets/wrong-formula/tooth.webp) 0 0 / 128px; }
+  .lang-en .beat.asleep .lead { font-size: clamp(28px, 2.6vw, 41px); line-height: 1.22; }
+
+  /* the signs on the tray can be taken: a place to grab for each of them, which goes along with the picture. A finger that moves on it still scrolls */
+  .sign { position: absolute; left: 0; top: 0; height: 13vh; z-index: 3; display: none; cursor: grab; touch-action: pan-y; -webkit-user-select: none; user-select: none; } .sign.on { display: block; } .sign:active { cursor: grabbing; }
+
+  /* one sentence for one picture: they change places */
+  .turns { display: grid; } .turns > * { grid-area: 1 / 1; margin: 0 !important; opacity: 0; visibility: hidden; transition: opacity 0.35s, visibility 0s 0.35s; } .turns > .on { opacity: 1; visibility: visible; transition: opacity 0.45s 0.15s, visibility 0s; }
+
+  /* the five formulas: written, not boxed */
+  .later { opacity: 0; visibility: hidden; transition: opacity 0.5s, visibility 0s 0.5s; } .on .later.on { opacity: 1; visibility: visible; transition-delay: 0s; }
+  .tries { list-style: none; margin: 0.9em 0 0 -12px; display: grid; justify-items: start; gap: 1px; }
+  .tries button { display: inline-flex; align-items: center; min-height: 47px; padding: 4px 18px 2px 12px; border: 0; border-radius: 0; background: none; cursor: pointer; color: var(--chalk); font: 700 25px/1.2 "Kalam", "Chalkboard SE", cursive; letter-spacing: 0.02em; text-align: left; white-space: nowrap; position: relative; opacity: 0.86; transition: opacity 0.2s, transform 0.2s; }
+  .tries button::after { content: ""; position: absolute; left: 12px; right: 18px; bottom: 5px; height: 3px; background: currentColor; -webkit-mask: url(../assets/wrong-formula/tooth.webp) 0 0 / 60px; mask: url(../assets/wrong-formula/tooth.webp) 0 0 / 60px; transform: scaleX(0.0); transform-origin: 0 50%; transition: transform 0.35s cubic-bezier(0.2,0.7,0.2,1); }
+  .tries button::before { content: ""; width: 0; height: 0; margin-right: 11px; border: 6px solid transparent; border-left: 9px solid currentColor; border-right: 0; opacity: 0.55; transition: opacity 0.2s, transform 0.2s; }
+  .tries button:hover, .tries button:focus-visible { opacity: 1; transform: translateX(3px); } .tries button:hover::before { opacity: 1; }
+  .tries button:hover::after { transform: scaleX(0.35); } .tries button[aria-pressed="true"] { opacity: 1; } .tries button[aria-pressed="true"]::after { transform: none; } .tries button[aria-pressed="true"]::before { opacity: 1; }
+  .verdict { min-height: 1.8em; margin-top: 0.55em !important; } .lang-en .verdict { min-height: 3.2em; }
+
+  .four { list-style: none; } .four li { font-size: clamp(18.5px, 1.52vw, 24px); line-height: 1.95; opacity: 0; transition: opacity 0.6s; } .four li.in { opacity: 0.78; } .four li.now { opacity: 1; } .four + p { margin-top: 0.7em; }
+  .lang-en .four li { line-height: 1.8; }
+
+  /* closing */
+  .go { display: inline-flex; align-items: center; gap: 12px; margin-top: 1.7em; padding: 15px 26px; border: 2px solid var(--chalk); border-radius: 999px; background: var(--chalk); color: #171c1e; text-decoration: none; font-size: 17.5px; font-weight: 600; line-height: 1.2; transition: transform 0.25s, box-shadow 0.25s; }
+  .go:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(0,0,0,0.5); } .go .arr { transition: transform 0.25s; } .go:hover .arr { transform: translateX(4px); }
+  .beat.end p + p { margin-top: 0.35em; }
+  /* --up: how far these words have gone up behind the film. Line by line they dissolve under the bar at the top */
+  .scene-on .beat.end { -webkit-mask: linear-gradient(180deg, transparent calc(var(--up, -400px) + 58px), #000 calc(var(--up, -400px) + 104px)); mask: linear-gradient(180deg, transparent calc(var(--up, -400px) + 58px), #000 calc(var(--up, -400px) + 104px)); }
+
+  /* after the film the picture goes up with the page, and the way on stands below it */
+  .scene-on .lab-next { padding-top: 6vh; padding-bottom: 5vh; }
+  .lab-next b { font-family: "Instrument Serif", "Bodoni Moda", serif; }
+  .foot { position: relative; z-index: 3; text-align: center; padding: 0 5vw 104px; }
+  .foot p { font-size: 14px; line-height: 1.7; color: var(--lab-dim); }
+  .foot a { color: var(--lab-ink); text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  .lab-enter { font-weight: 500; }
+  .plate { display: none; }
+
+  /* ---------------------------------------------------------------- phones and upright tablets: picture above, words below.
+     The same condition is given to Lab.scene at the bottom of this file. */
+  @media (max-width: 720px) and (max-aspect-ratio: 1/1), (max-aspect-ratio: 4/5) {
+    .stage { height: 100vh; height: 100svh; }
+    .beat, .beat.l, .beat.r, .beat.high, .beat.asleep { left: 22px; right: 22px; width: auto; top: auto; bottom: 86px; translate: none; }
+    .beat h2, .lang-en .beat h2 { font-size: 29px; line-height: 1.24; margin-bottom: 0.36em; }
+    .lang-en .beat h2 { font-size: 28px; line-height: 1.16; }
+    .beat p, .lang-en .beat p { font-size: 16.5px; line-height: 1.66; } .lang-en .beat p { line-height: 1.5; }
+    .beat p + p { margin-top: 0.6em; }
+    .veil.l { inset: 0 0 auto; height: 130%; transform: translateY(var(--from, 40svh)); transition: opacity 0.7s ease, transform 0.7s ease; background: linear-gradient(180deg, transparent, rgba(8,11,12,0.26) 6svh, rgba(8,11,12,0.66) 12svh, rgba(8,11,12,0.88) 19svh, rgba(8,11,12,0.96) 30svh); } .veil.r, .veil.t { display: none; }      /* it begins where the words of the chapter begin */
+    .beat.title { width: auto; top: 58px; bottom: auto; transition: opacity 0.45s ease, visibility 0s 0.45s; } .beat.title h1 { width: min(68vw, 31svh); margin: 0 auto; } .beat.title p { margin-top: 0.9em; font-size: 16.5px; line-height: 1.55; } .lang-en .beat.title p { font-size: 17px; line-height: 1.42; } .beat.title small { margin-top: 0.35em; font-size: 14px; line-height: 1.45; }
+    .scene-on .beat.title::before { content: ""; position: absolute; z-index: -1; left: -60px; right: -60px; top: -80px; bottom: -40px; background: linear-gradient(180deg, rgba(8,11,12,0.34), rgba(8,11,12,0.36) 50%, rgba(8,11,12,0.54) 72%, rgba(8,11,12,0.50) 90%, transparent); }      /* the evening comes from above */
+    .beat.asleep .lead, .lang-en .beat.asleep .lead { font-size: 25px; }
+    .tries { grid-template-columns: 1fr 1fr; gap: 0 6px; margin-top: 0.4em; } .tries button { font-size: 21.5px; min-height: 46px; padding: 3px 10px 1px 12px; } .tries li:first-child { grid-column: 1 / -1; } .tries button::before { margin-right: 9px; }
+    .verdict { min-height: 1.7em; margin-top: 0.25em !important; } .lang-en .verdict { min-height: 3em; }
+    .four li { font-size: 17px; line-height: 1.7; } .four + p { margin-top: 0.45em; }
+    .scene-on .four { display: grid; } .scene-on .four li { grid-area: 1 / 1; transition: opacity 0.25s; } .scene-on .four li.in { opacity: 0; } .scene-on .four li.now { transition: opacity 0.45s 0.2s; }      /* one teacher at a time, so that the picture has the room */
+    .scene-on .lab-next, .scene-on .foot { background: #080b0c; }
+    .scene-on #later > p, .scene-on #later > .tries { transition: opacity 0.5s; } .scene-on .on #later:not(.on) { opacity: 1; visibility: visible; } .scene-on #later:not(.on) > p { opacity: 0; } .scene-on #later:not(.on) > .tries { opacity: 0.42; pointer-events: none; }      /* until the circle is closed the formulas wait in grey: no black hole under the heading */
+    .go { margin-top: 1em; padding: 14px 22px; font-size: 17px; }
+    .hint { bottom: 12px; left: 146px; right: 118px; padding: 12px 0; font-size: 13px; color: var(--chalk); background: radial-gradient(closest-side, rgba(8,11,12,0.86), rgba(8,11,12,0.62) 60%, transparent); }
+    .foot { padding-bottom: 96px; }
+  }
+  /* an upright tablet: the same picture, words of its own size */
+  @media (min-width: 600px) and (max-aspect-ratio: 4/5) {
+    .beat, .beat.l, .beat.r, .beat.high, .beat.asleep { left: 44px; right: 44px; bottom: 104px; }
+    .beat h2 { font-size: 46px; } .lang-en .beat h2 { font-size: 44px; } .beat.asleep .lead { font-size: 40px; } .lang-en .beat.asleep .lead { font-size: 39px; }
+    .beat p, .lang-en .beat p, .four li { font-size: 22px; }
+    .beat.title { top: 72px; bottom: auto; } .beat.title h1 { width: min(58vw, 34svh); margin: 0; } .beat.title p, .lang-en .beat.title p { font-size: 23px; } .beat.title small { font-size: 18px; }
+    .tries button { font-size: 28px; min-height: 58px; } .go { font-size: 20px; padding: 18px 30px; } .hint { left: 38%; right: 38%; bottom: 22px; font-size: 15px; }
+  }
+  @media (max-height: 700px) and (min-aspect-ratio: 4/5) { .beat.title { width: min(36vw, 51vh); top: 47%; } #round { top: 46%; } .verdict, .lang-en .verdict { min-height: 1.7em; width: max-content; } .hint { display: none; } }      /* one line: a second one would run into the button */
+  /* a tablet on its side, a window nearly as high as it is wide: the board is smaller in it and the tray stands higher, so the lettering makes room and the last line stays on the slate */
+  @media (min-aspect-ratio: 101/100) and (max-aspect-ratio: 14/9), (min-width: 721px) and (min-aspect-ratio: 81/100) and (max-aspect-ratio: 1/1) { .beat.title { top: 44.5%; } .beat.title h1 { width: 82%; } }
+  /* a phone on its side, a very low window */
+  @media (max-height: 500px) and (min-aspect-ratio: 4/5) {
+    .beat, .beat.asleep { top: 47%; width: 40vw; } .beat.high { top: 52px; width: 46vw; }
+    .beat h2, .lang-en .beat h2 { font-size: 25px; line-height: 1.2; margin-bottom: 0.32em; } .beat.asleep .lead, .lang-en .beat.asleep .lead { font-size: 23px; }
+    .beat p, .lang-en .beat p { font-size: 15px; line-height: 1.5; } .beat p + p { margin-top: 0.4em; }
+    .beat.title { width: 40vw; top: 48%; } .beat.title h1 { width: 41vh; } .beat.title p, .lang-en .beat.title p { margin-top: 0.7em; font-size: 15px; line-height: 1.45; } .beat.title small { font-size: 13px; line-height: 1.45; margin-top: 0.3em; }
+    #teachers { top: 45%; } #hints { width: 44vw; } #round { width: 52vw; } .tries { grid-template-columns: auto auto; justify-content: start; gap: 0 8px; margin-top: 0.2em; } .tries li:first-child { grid-column: 1 / -1; } .tries button { font-size: 20px; min-height: 40px; } .verdict { margin-top: 0.1em !important; }
+    .four li, .lang-en .four li { font-size: 15.5px; line-height: 1.6; } .four + p { margin-top: 0.35em; }
+    .go { margin-top: 0.9em; padding: 12px 20px; font-size: 16px; } .hint { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .beat, .veil, .hint, .turns > *, .later, .four li, .tries button, .tries button::after { transition: none; } .hint i { animation: none; } }
+
+  /* ---------------------------------------------------------------- without WebGL: the same story as a quiet page with pictures */
+  body:not(.scene-on) .stage { position: relative; height: auto; overflow: visible; max-width: 1200px; margin: 0 auto; padding: 110px min(6vw, 80px) 30px; }
+  body:not(.scene-on) .beat { position: relative; inset: auto; width: auto; max-width: none; margin: 0 0 84px; translate: none; transform: none !important; opacity: 1 !important; visibility: visible; display: grid; grid-template-columns: 1.1fr 1fr; gap: 14px 48px; align-items: center; }
+  body:not(.scene-on) .beat > :not(.plate) { grid-column: 2; } @media (min-width: 1500px) { body:not(.scene-on) .beat h2 { font-size: 54px; } }
+  body:not(.scene-on) .beat > .plate { display: block; grid-column: 1; grid-row: 1 / span 6; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; background: var(--slate); }
+  body:not(.scene-on) .turns > *, body:not(.scene-on) .later { opacity: 1; visibility: visible; grid-area: auto; } body:not(.scene-on) .four li { opacity: 1; }
+  body:not(.scene-on) .tries, body:not(.scene-on) .try { display: none; } body:not(.scene-on) .veil, body:not(.scene-on) .hint, body:not(.scene-on) .sign { display: none; }
+  @media (max-width: 720px) { body:not(.scene-on) .beat { display: block; margin-bottom: 60px; } body:not(.scene-on) .beat > .plate { margin-bottom: 20px; } }
+</style>
+<noscript><style>.plate { display: none !important; } .beat > :not(.plate) { grid-column: 1 / -1 !important; }</style></noscript>
+</head>
+
+<body class="lang-cn">
+<script>(function (b) { var l = null; try { l = localStorage.getItem('ydl-lang'); } catch (e) {} b.classList.remove('lang-cn', 'lang-en'); b.classList.add(l === 'cn' || (l !== 'en' && /^zh/i.test(navigator.language || '')) ? 'lang-cn' : 'lang-en'); if (window.WebGL2RenderingContext) b.classList.add('scene-on'); })(document.body);</script>      <!-- before anything is painted: the right language, and not all the chapters at once -->
+<script>
+  (function () { var n = performance.getEntriesByType && performance.getEntriesByType('navigation')[0]; if (n && n.type !== 'navigate') document.body.classList.add('again'); })();      /* a reload, or back again: the browser is about to jump to where the reader was, so do not show the title first */
+</script>
+
+<canvas id="board" class="lab-canvas" aria-hidden="true"></canvas>
+
+<header class="lab-nav">
+  <a class="lab-home" href="../#work"><span class="arr">←</span>Yao Design Lab<span class="dot">.</span></a>
+  <span class="lab-name">The Wrong Formula</span>
+</header>
+
+<main>
+<div id="track">
+  <div class="stage" id="stage">
+    <div class="veil l"></div><div class="veil r"></div><div class="veil t"></div>
+
+    <section class="beat l title on" id="title">
+      <img class="plate" data-src="../assets/wrong-formula/flat-title.webp" alt="" />
+      <div>
+        <h1><img src="../assets/wrong-formula/lettering.webp" width="1240" height="1185" alt="The Wrong Formula" fetchpriority="high" /></h1>
+        <p><span data-lang="cn"><span class="ln">一个粉笔画风的手机游戏。</span><span class="ln">你写什么公式，</span><span class="ln">宇宙就照着什么运行。</span></span><span data-lang="en">A phone game that looks like chalk on a blackboard. Whatever formula you write, the universe runs on it.</span></p>
+        <small><span data-lang="cn"><span class="ln">iPhone 和 iPad，</span><span class="ln">中英双语，</span><span class="ln">App Store 免费下载</span></span><span data-lang="en"><span class="ln">iPhone and iPad, English and Chinese,</span> <span class="ln">free on the App Store</span></span></small>
+      </div>
+    </section>
+
+    <section class="beat l" id="level">
+      <img class="plate" data-src="../assets/wrong-formula/flat-signs.webp" alt="" />
+      <div>
+        <h2><span data-lang="cn"><span class="ln">第一关：</span><span class="ln">让月球绕地球一圈</span></span><span data-lang="en"><span class="lw">Level one:</span> <span class="lw">get the Moon around the Earth</span></span></h2>
+        <p><span data-lang="cn"><span class="ln">粉笔槽里有 G、M、m、r 和运算符号。</span><span class="ln">拖上去，就是一条公式。</span></span><span data-lang="en">On the tray are G, M, m, r and the operators. Drag them up and you have a formula.</span></p>
+      </div>
+    </section>
+
+    <section class="beat l" id="square">
+      <img class="plate" data-src="../assets/wrong-formula/flat-hit.webp" alt="" />
+      <div>
+        <h2><span data-lang="cn">少写了一个平方</span><span data-lang="en">One square short</span></h2>
+        <p class="later" id="bang"><span data-lang="cn"><span class="ln">引力太强，</span><span class="ln">月球一头撞上地球。</span></span><span data-lang="en"><span class="ln">The pull is too strong.</span> <span class="ln">The Moon slams into the Earth.</span></span></p>
+      </div>
+    </section>
+
+    <section class="beat l" id="purpose">
+      <img class="plate" data-src="../assets/wrong-formula/flat-face.webp" alt="" />
+      <div>
+        <h2><span data-lang="cn">“你故意的是吧？！”</span><span data-lang="en">“You did that on purpose?!”</span></h2>
+        <div class="turns" id="turns">
+          <p><span data-lang="cn"><span class="ln">错到第四次，</span><span class="ln">火柴人会走到屏幕前面</span><span class="ln">来骂你。</span></span><span data-lang="en">After the fourth mistake the stickman walks up to the screen to tell you off.</span></p>
+          <p><span data-lang="cn"><span class="ln">错到第八次，</span><span class="ln">一支粉笔把屏幕砸裂。</span></span><span data-lang="en">After the eighth mistake a piece of chalk cracks the screen.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="beat r asleep" id="asleep">
+      <img class="plate" data-src="../assets/wrong-formula/flat-sleep.webp" alt="" />
+      <div>
+        <p class="lead"><span data-lang="cn"><span class="ln">错到第十次，</span><span class="ln">它躺下睡觉。</span></span><span data-lang="en">After the tenth mistake he lies down and sleeps.</span></p>
+        <p><span data-lang="cn"><span class="ln">公式游戏最怕让人觉得在做题，</span><span class="ln">所以输也要输得好玩。</span></span><span data-lang="en">The danger with a formula game is that it feels like homework. So losing had to be fun too.</span></p>
+      </div>
+    </section>
+
+    <section class="beat l" id="round">
+      <img class="plate" data-src="../assets/wrong-formula/flat-round.webp" alt="" />
+      <div>
+        <h2><span data-lang="cn"><span class="ln">补上，</span><span class="ln">就转起来了</span></span><span data-lang="en">Add it, and round it goes</span></h2>
+        <div class="later" id="later">
+          <p><span data-lang="cn">月球走出一个完整的圆。<span class="try">换一条试试：</span></span><span data-lang="en">The Moon draws a full circle.<span class="try"> Now try another:</span></span></p>
+          <ul class="tries" id="tries">
+            <li><button type="button" data-law="right" aria-pressed="true">G M m ÷ r²</button></li>
+            <li><button type="button" data-law="once" aria-pressed="false">G M m ÷ r</button></li>
+            <li><button type="button" data-law="cube" aria-pressed="false">G M m ÷ r³</button></li>
+            <li><button type="button" data-law="none" aria-pressed="false">G M m</button></li>
+            <li><button type="button" data-law="times" aria-pressed="false">G M m × r</button></li>
+          </ul>
+          <p class="verdict" id="verdict" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="beat l high" id="boxes">
+      <img class="plate" data-src="../assets/wrong-formula/flat-boxes.webp" alt="" />
+      <div>
+        <h2><span data-lang="cn"><span class="ln">公式不该</span><span class="ln">装在格子里</span></span><span data-lang="en">A formula is not a form to fill in</span></h2>
+        <p><span data-lang="cn"><span class="ln">第一版要把每个字块放进格子，</span><span class="ln">公式一长就写不下。</span><span class="ln">后来格子全拿掉了，</span><span class="ln">写出来像你自己的字，</span><span class="ln">歪一点也没关系。</span></span><span data-lang="en">In the first version every piece went into a box, and long formulas did not fit. The boxes went. Now it looks like your own handwriting, a little crooked if you like.</span></p>
+      </div>
+    </section>
+
+    <section class="beat l" id="teachers">
+      <img class="plate" data-src="../assets/wrong-formula/flat-lessons.webp" alt="" />
+      <div>
+        <h2><span data-lang="cn"><span class="ln">四位老师，</span><span class="ln">十六关</span></span><span data-lang="en">Four teachers, sixteen levels</span></h2>
+        <ul class="four" id="four">
+          <li><span data-lang="cn">牛顿管引力。</span><span data-lang="en">Newton teaches gravity.</span></li>
+          <li><span data-lang="cn">伽利略管下落和摆。</span><span data-lang="en">Galileo teaches falling and swinging.</span></li>
+          <li><span data-lang="cn">麦克斯韦管电和磁。</span><span data-lang="en">Maxwell teaches electricity and magnetism.</span></li>
+          <li><span data-lang="cn">门捷列夫管原子。</span><span data-lang="en">Mendeleev teaches atoms.</span></li>
+        </ul>
+        <p class="later" id="hints"><span data-lang="cn">卡住了可以看提示：<span class="ln">一种说大白话，</span><span class="ln">一种讲原理。</span></span><span data-lang="en"><span class="ln">Stuck? There are two kinds of hint:</span> <span class="ln">one in plain words, one with the physics.</span></span></p>
+      </div>
+    </section>
+
+    <section class="beat l" id="workshop">
+      <img class="plate" data-src="../assets/wrong-formula/flat-stars.webp" alt="" />
+      <div>
+        <h2><span data-lang="cn"><span class="ln">也可以<span class="k">没</span>有</span><span class="ln">正确答案</span></span><span data-lang="en">Or no right answer at all</span></h2>
+        <p><span data-lang="cn"><span class="ln">创意工坊里有三十多样东西：</span><span class="ln">太阳、</span><span class="ln">磁铁、</span><span class="ln">火箭、</span><span class="ln">火柴人。</span><span class="ln">公式随便写，</span><span class="ln">看宇宙会变成什么样。</span></span><span data-lang="en">The workshop has more than thirty things: suns, magnets, a rocket, the stickman. Write any formula and see what becomes of the universe.</span></p>
+      </div>
+    </section>
+
+    <section class="beat l end" id="end">
+      <img class="plate" data-src="../assets/wrong-formula/flat-end.webp" alt="" />
+      <div>
+        <h2><span data-lang="cn">下一条你来写</span><span data-lang="en">The next one is yours</span></h2>
+        <p><span data-lang="cn">免费。<span class="ln">没有广告，</span><span class="ln">没有内购，</span><span class="ln">不用注册，</span><span class="ln">也不联网。</span></span><span data-lang="en">Free. No&nbsp;ads, nothing to&nbsp;buy, no&nbsp;account, no&nbsp;internet needed.</span></p>
+        <p><span data-lang="cn"><span class="ln">2026 年 9 月 9 日有了第一个想法，</span><span class="ln">10 月 5 日上架。</span></span><span data-lang="en">First idea on September 9, 2026. On the App Store on October 5.</span></p>
+        <a class="go" id="go" href="https://apps.apple.com/app/id6816597749" target="_blank" rel="noopener"><span data-lang="cn">在 App Store 下载</span><span data-lang="en">Get it on the App Store</span><span class="arr">→</span></a>
+      </div>
+    </section>
+
+    <p class="hint on"><span data-lang="cn">往下滚</span><span data-lang="en">Scroll</span><i>↓</i></p>
+  </div>
+</div>
+</main>
+
+<a class="lab-next" href="yao-flame.html"><small><span data-lang="cn">下一件作品</span><span data-lang="en">Next in the lab</span></small><b>YAO FLAME</b></a>
+
+<footer class="foot">
+  <p>The Wrong Formula · a Yao Design Lab project</p>
+  <p>© 2026 Daniel Rong · <a href="../#work"><span data-lang="cn">返回实验室</span><span data-lang="en">back to the lab</span></a></p>
+</footer>
+
+<a class="lab-enter" href="https://apps.apple.com/app/id6816597749" target="_blank" rel="noopener">
+  <span data-lang="cn">下载游戏</span><span data-lang="en">Get the game</span><span class="arr">→</span>
+</a>
+
+<div class="lab-lang" aria-label="Language">
+  <button type="button" data-set-lang="en">EN</button><button type="button" data-set-lang="cn">中文</button>
+</div>
+
+<script src="../assets/lab/page.js?v=dbaaba54" onerror="document.body.classList.remove('scene-on'); document.querySelectorAll('.plate').forEach(function (i) { i.src = i.dataset.src; })"></script>
+<script>
+  Lab.lang();
+  (function () {
+    const $ = (id) => document.getElementById(id), track = $('track'), hint = document.querySelector('.hint'), veils = { l: document.querySelector('.veil.l'), r: document.querySelector('.veil.r'), t: document.querySelector('.veil.t') };
+    const title = $('title'), turns = [...$('turns').children], four = [...$('four').children], tries = [...$('tries').querySelectorAll('button')], verdict = $('verdict');
+
+    /* the acts of the film: name, length in hundredths of a screen height. scene.js moves everything by the same list. */
+    const ACTS = [['title', 42], ['toTray', 62], ['tray', 40], ['write', 122], ['toRun', 50], ['run', 84], ['hit', 68], ['toMan', 40], ['walk', 146], ['face', 86], ['back', 52], ['throw', 44], ['crack', 74], ['bed', 74], ['sleep', 82], ['rise', 76], ['orbit', 106], ['play', 112], ['toBox', 54], ['boxes', 62], ['wipe', 52], ['free', 46], ['toTree', 92], ['tree', 68], ['toTower', 84], ['tower', 72], ['toField', 84], ['field', 70], ['toTable', 84], ['table', 80], ['toStars', 108], ['stars', 96], ['clean', 104], ['toEnd', 60], ['end', 54]];
+    const at = {}, sum = ACTS.reduce((s, a) => s + a[1], 0); { let x = 0; for (const [k, n] of ACTS) at[k] = [x / sum, (x += n) / sum]; } track.style.setProperty('--long', sum + 100 + 'vh');
+    const part = (k, f) => at[k][0] + (at[k][1] - at[k][0]) * f;
+    /* when which words are up. They come when their picture is there, and leave before it does */
+    const WHEN = [['title', -1, part('toTray', 0.46)], ['level', part('toTray', 0.84), part('write', 0.985)], ['square', part('toRun', 0.80), part('toMan', 0.40)], ['purpose', part('walk', 0.93), part('back', 0.42)], ['purpose', part('crack', 0.05), part('bed', 0.10)], ['asleep', part('sleep', 0.16), part('rise', 0.14)], ['round', part('orbit', 0.02), part('toBox', 0.16)], ['boxes', part('toBox', 0.82), part('toTree', 0.10)],
+      ['teachers', part('toTree', 0.90), part('toTower', 0.06)], ['teachers', part('toTower', 0.92), part('toField', 0.06)], ['teachers', part('toField', 0.92), part('toTable', 0.06)], ['teachers', part('toTable', 0.92), part('toStars', 0.05)], ['workshop', part('toStars', 0.92), part('clean', 0.04)], ['end', part('toEnd', 0.66), 9]];
+    /* In pixels: the size of the picture (it may be taller than the stage, because it reaches behind the bars of the browser), the middle of the title, and where the words of
+       each chapter begin (those of the title: where they end). On phones the scene composes its pictures for the room they leave */
+    const board = $('board'), all = [...document.querySelectorAll('.beat')], edge = {}; let W = 1, H = 1, titleX = 0, titleY = 0, shaded = null;
+    function measure() { W = board.clientWidth || innerWidth; H = board.clientHeight || innerHeight; titleX = title.offsetLeft; titleY = title.offsetTop - title.offsetHeight / 2; edge.foot = $('stage').clientHeight; for (const el of all) edge[el.id] = el === title ? el.offsetTop + el.offsetHeight : el.offsetTop; shaded = null; }
+    const toggle = (el, c, on) => { if (el.classList.contains(c) !== on) el.classList.toggle(c, on); };
+
+    function show(t) {
+      let id = ''; for (const [k, a, b] of WHEN) if (t >= a && t < b) id = k; for (const el of all) toggle(el, 'on', el.id === id);
+      const el = id && $(id), P = scene.small.matches; toggle(veils.l, 'on', !!el && (P ? el !== title : el.classList.contains('l') && !el.classList.contains('high'))); toggle(veils.r, 'on', !!el && el.classList.contains('r')); toggle(veils.t, 'on', !!el && el.classList.contains('high'));
+      if (P && el && el !== title && el !== shaded) { shaded = el; veils.l.style.setProperty('--from', `calc(${edge[id]}px - ${id === 'purpose' ? 20 : 12}svh)`); }      // the stickman stands right behind his own words: there the dark begins earlier
+      toggle(turns[0], 'on', t < at.crack[0]); toggle(turns[1], 'on', t >= at.crack[0]); toggle($('later'), 'on', t >= part('orbit', 0.90)); toggle($('bang'), 'on', t >= part('run', 0.94)); toggle($('hints'), 'on', t >= part('toTable', 0.92));
+      const n = t < part('toTower', 0.5) ? 0 : t < part('toField', 0.5) ? 1 : t < part('toTable', 0.5) ? 2 : 3; four.forEach((l, i) => { toggle(l, 'in', i < n); toggle(l, 'now', i === n); });
+      toggle(hint, 'on', t < part('toTray', 0.05));
+    }
+    /* level one can be played. A mouse pulls a sign up from the tray; a finger taps it, because a finger that moves scrolls, and then the film lifts the signs */
+    const grips = [];
+    function grip(c) {
+      const el = document.createElement('i'), at = (e) => [e.clientX / W * 2 - 1, 1 - e.clientY / H * 2], hand = () => scene.controller && scene.controller.hand; let from = null; el.className = 'sign'; el.setAttribute('aria-hidden', 'true'); $('stage').append(el);
+      el.addEventListener('pointerdown', (e) => { if (e.button || !hand()) return; from = [e.clientX, e.clientY]; if (e.pointerType === 'touch') return; e.preventDefault(); el.setPointerCapture(e.pointerId); hand().take(c, ...at(e)); });
+      el.addEventListener('pointermove', (e) => { if (hand() && el.hasPointerCapture(e.pointerId) && e.pointerType !== 'touch') hand().move(...at(e)); });
+      el.addEventListener('pointerup', (e) => { if (!from || !hand()) return; const tap = Math.hypot(e.clientX - from[0], e.clientY - from[1]) < 8; from = null; if (e.pointerType === 'touch') { if (!tap) return; hand().take(c, ...at(e)); } hand().drop(tap); });
+      el.addEventListener('pointercancel', (e) => { from = null; if (hand() && e.pointerType !== 'touch') hand().drop(); });
+      return { c, el, xy: [0, 0], free: false, x: 0, now: '' };
+    }
+    /* where they are, and only while the chapter lasts */
+    function lay(t) {
+      const on = t >= part('toTray', 0.9) && t < part('write', 0.9) && !!scene.controller; if (!on) { for (const g of grips) toggle(g.el, 'on', false); return; }
+      const { hand } = scene.controller; if (!grips.length) grips.push(...hand.LOOSE.map(grip));
+      for (const g of grips) { g.free = hand.find(g.c, g.xy); g.x = (g.xy[0] * 0.5 + 0.5) * W; g.y = (0.5 - g.xy[1] * 0.5) * H; toggle(g.el, 'on', g.free); }
+      for (const g of grips) if (g.free) {                         // never wider than the way to its neighbour, never higher than the way to the other line (the formula stands right above the tray): every sign has a finger of its own
+        let w = H * 0.11, h = H * 0.13; for (const o of grips) if (o !== g && o.free) { const dx = Math.abs(o.x - g.x), dy = Math.abs(o.y - g.y); if (dx > dy) w = Math.min(w, dx); else h = Math.min(h, dy); }
+        const where = `translate(${g.x.toFixed(0)}px,${g.y.toFixed(0)}px) translate(-50%,-50%)`, now = `${where} ${w.toFixed(0)} ${h.toFixed(0)}`;
+        if (now !== g.now) { g.now = now; g.el.style.width = w.toFixed(0) + 'px'; g.el.style.height = h.toFixed(0) + 'px'; g.el.style.transform = where; }
+      }
+    }
+
+    /* what the scene tells us in every frame: the time of the picture (the camera follows the scroll bar a little later, and the words go with the camera),
+       and how the place on the board where the lettering stands has moved.
+       held: a part of the film is still being made and the picture stands; the words go on with the reader. dim: it takes longer.
+       leap: he has jumped. Then the words of the new place come at once and wait there for the camera, or those of all the chapters in between would flash by */
+    let moved = '', held = false, leap = false; const lit = () => document.body.classList.contains('scene-lit');
+    function place(t) { const there = scene.controller ? scene.controller.where() : t, way = Math.abs(there - t); leap = leap ? way > 0.001 : way > 0.08; return held || leap ? there : t; }
+    function hud(h) {
+      held = h.held; toggle(document.body, 'waiting', h.dim); if (lit()) show(place(h.t)); lay(h.t);
+      if (h.t < part('toTray', 0.6) && !scene.small.matches) {
+        const x0 = (h.x * 0.5 + 0.5) * W - titleX, y0 = (0.5 - h.y * 0.5) * H - titleY, m = `translate(${h.dx.toFixed(1)}px,${h.dy.toFixed(1)}px) scale(${h.s.toFixed(4)})`;
+        if (m !== moved) { moved = m; title.style.transformOrigin = `${x0.toFixed(1)}px ${y0.toFixed(1)}px`; title.style.transform = m; title.style.opacity = Math.max(0, 1 - Lab.ease(h.t, part('toTray', 0.16), part('toTray', 0.44))).toFixed(3); }
+      } else if (moved) { moved = ''; title.style.transform = title.style.opacity = ''; }
+    }
+
+    measure(); addEventListener('resize', measure); if (window.ResizeObserver) new ResizeObserver(measure).observe(board);      // both before the scene listens itself: it asks for the new places
+    const scene = Lab.scene({
+      canvas: board, phone: '(max-width: 720px) and (max-aspect-ratio: 1/1), (max-aspect-ratio: 4/5)',
+      load: ({ phone, still }) => import('../assets/wrong-formula/scene.js').then((m) => m.createBoard(board, { phone, still, acts: ACTS, onHud: hud, gone: past, room: (k) => edge[k] / H, assets: '../assets/wrong-formula/' })),
+      onReady(c) { c.say(speaks()); c.onLaw((k) => { mark(k, false); verdict.textContent = ''; }); if (document.fonts) { document.fonts.load('700 60px Kalam').then(() => c.letters()).catch(() => {}); document.fonts.ready.then(() => { measure(); c.touch(); }); } },
+      onFail() { flat(); },
+    });
+    const speaks = () => (document.body.classList.contains('lang-cn') ? 'cn' : 'en');
+    document.addEventListener('ydl-lang', () => { measure(); if (scene.controller) scene.controller.say(speaks()); });
+    function flat() { held = false; document.body.classList.remove('waiting'); document.querySelectorAll('.plate[data-src]').forEach((i) => { i.loading = 'lazy'; i.src = i.dataset.src; i.removeAttribute('data-src'); }); title.style.transform = title.style.opacity = ''; for (const v of Object.values(veils)) v.classList.remove('on'); }
+    if (!scene.on) flat();
+
+    /* The window can change its height (a phone turned over, a window made smaller). Lab.place keeps the moment, in the film and behind it. */
+    const when = Lab.place(scene, () => Lab.through(track), track);
+    /* how many windows the page has moved on after the film. The scene asks for it at the moment it draws, so that the picture sticks to the page. */
+    function past() { return Math.max(0, innerHeight - track.getBoundingClientRect().bottom) / innerHeight; }
+    /* and how high the closing words have gone up by then */
+    let up = ''; const end = $('end'); function climb(t) { const y = t < 1 ? '' : Math.round(-end.getBoundingClientRect().top) + 'px'; if (y !== up) { up = y; end.style.setProperty('--up', y); } }
+    function update() { const t = when(); climb(t); scene.set(t, past()); if (scene.on && (held || !scene.controller || !lit())) show(place(t)); }
+
+    /* the game: five formulas, and what becomes of the Moon */
+    const SAYS = { right: ['绕了一圈，牛顿点头。', 'Once around. Newton nods.'], once: ['撞上了，引力太强。', 'It hits the Earth. Too strong.'], cube: ['飞走了，引力太弱。', 'It flies off. Too weak.'], none: ['远近一个样，月球被拽进地球。', 'The same pull at any distance. The Moon is dragged in.'], times: ['越远拉得越狠，全乱了。', 'The farther away, the harder the pull. Chaos.'] };
+    let told = 0;
+    function mark(k, tell) {
+      tries.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.law === k))); clearTimeout(told); if (!tell) return;
+      verdict.textContent = ''; const wait = scene.controller ? scene.controller.takes(k) : 0; told = setTimeout(() => { verdict.innerHTML = `<span data-lang="cn">${SAYS[k][0]}</span><span data-lang="en">${SAYS[k][1]}</span>`; }, wait);      // first it happens, then it is said
+    }
+    $('tries').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; mark(b.dataset.law, true); if (scene.controller) scene.controller.choose(b.dataset.law); });
+
+    Lab.onScroll(update);
+    const found = () => { removeEventListener('scroll', found); requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.remove('again'))); }; addEventListener('scroll', found, { passive: true }); setTimeout(found, 260);
+  })();
+</script>
+
+</body>
+</html>

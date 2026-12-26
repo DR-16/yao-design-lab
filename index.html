@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Yao Design Lab</title>
 <style>@view-transition { navigation: auto; }</style>      <!-- said here at once: the style sheet may arrive a moment too late for it -->
-<meta name="description" content="Yao Design Lab: the personal lab of Daniel Rong. Seven works around one fire." />
+<meta name="description" content="Yao Design Lab: the personal lab of Daniel Rong. Ten works around one fire." />
 <meta name="theme-color" content="#050308" />
 <script>document.documentElement.className = 'fonts-wait'; setTimeout(function () { document.documentElement.classList.remove('fonts-wait'); }, 1300);</script>      <!-- the name waits for its own letters, but not for long; see home.js -->
 <link rel="icon" href="assets/lab/flame.svg" type="image/svg+xml" />
@@ -15,7 +15,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@800&text=WHOIAMYTSLBEXFRD%20&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500&text=%E7%81%AB%E7%84%B0%E7%9A%84%E5%BD%A2%E6%88%90%EF%BC%8C%E4%BB%8E%E4%B8%8D%E5%8F%AA%E6%98%AF%E4%B8%80%E7%A7%8D%E5%85%83%E7%B4%A0%E5%9B%9B%E7%87%83%E7%83%A7%E8%AF%AD%E8%A8%80%E5%90%8C%E5%9B%A2%E6%B2%A1%E6%9C%89%E6%9C%80%E7%BB%88%E7%89%88%E6%9C%AC%E3%80%82%E4%B8%8B%E4%B8%AA&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
 <link rel="stylesheet" href="assets/lab/lab.css?v=0be691eb" />
-<link rel="stylesheet" href="assets/home/home.css?v=a516a11e" />
+<link rel="stylesheet" href="assets/home/home.css?v=ef9bb84e" />
 <script type="importmap">
 { "imports": {
   "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
@@ -36,11 +36,11 @@
   "./assets/gesture-core/hand.js": "./assets/gesture-core/hand.js?v=e1698254",
   "./assets/gesture-core/object.js": "./assets/gesture-core/object.js?v=0f37c14e",
   "./assets/gesture-core/rig.js": "./assets/gesture-core/rig.js?v=4c31c316",
-  "./assets/home/about.js": "./assets/home/about.js?v=c2e3e0f6",
+  "./assets/home/about.js": "./assets/home/about.js?v=e954e4eb",
   "./assets/home/lantern.js": "./assets/home/lantern.js?v=16b633d7",
   "./assets/home/room.js": "./assets/home/room.js?v=f8c26471",
-  "./assets/home/scene.js": "./assets/home/scene.js?v=5f8749c4",
-  "./assets/lab/kit.js": "./assets/lab/kit.js?v=88244c24",
+  "./assets/home/scene.js": "./assets/home/scene.js?v=53c2ea0c",
+  "./assets/lab/kit.js": "./assets/lab/kit.js?v=5d5fb5b1",
   "./assets/lessons-in-chemistry/apparatus.js": "./assets/lessons-in-chemistry/apparatus.js?v=b966a0c2",
   "./assets/lessons-in-chemistry/glass.js": "./assets/lessons-in-chemistry/glass.js?v=0c02eb9b",
   "./assets/lessons-in-chemistry/object.js": "./assets/lessons-in-chemistry/object.js?v=768a048e",
@@ -50,13 +50,23 @@
   "./assets/still/cloth.js": "./assets/still/cloth.js?v=a0c81ea0",
   "./assets/still/needle.js": "./assets/still/needle.js?v=6d4a338f",
   "./assets/still/object.js": "./assets/still/object.js?v=24b082bc",
+  "./assets/stock-agent/object.js": "./assets/stock-agent/object.js?v=076b607b",
+  "./assets/stock-agent/recorder.js": "./assets/stock-agent/recorder.js?v=a34a8e9f",
+  "./assets/stock-agent/shapes.js": "./assets/stock-agent/shapes.js?v=65c25dca",
   "./assets/whiskey-on-vinyl/object.js": "./assets/whiskey-on-vinyl/object.js?v=cae9b1c2",
-  "./assets/whiskey-on-vinyl/turntable.js": "./assets/whiskey-on-vinyl/turntable.js?v=164f173e"
+  "./assets/whiskey-on-vinyl/turntable.js": "./assets/whiskey-on-vinyl/turntable.js?v=164f173e",
+  "./assets/wrong-formula/board.js": "./assets/wrong-formula/board.js?v=baaf961e",
+  "./assets/wrong-formula/chalk.js": "./assets/wrong-formula/chalk.js?v=bf1502ce",
+  "./assets/wrong-formula/glyphs.js": "./assets/wrong-formula/glyphs.js?v=fb755b97",
+  "./assets/wrong-formula/object.js": "./assets/wrong-formula/object.js?v=38c7eac6",
+  "./assets/yao-flame/object.js": "./assets/yao-flame/object.js?v=49a899b8",
+  "./assets/yao-flame/racket.js": "./assets/yao-flame/racket.js?v=8fa48026",
+  "./assets/yao-flame/shuttle.js": "./assets/yao-flame/shuttle.js?v=364ecfce"
 } }
 </script>
 <link rel="modulepreload" href="https://unpkg.com/three@0.160.0/build/three.module.js" />
-<link rel="modulepreload" href="assets/lab/kit.js?v=88244c24" />
-<link rel="modulepreload" href="assets/home/scene.js?v=5f8749c4" />
+<link rel="modulepreload" href="assets/lab/kit.js?v=5d5fb5b1" />
+<link rel="modulepreload" href="assets/home/scene.js?v=53c2ea0c" />
 <link rel="modulepreload" href="assets/home/lantern.js?v=16b633d7" />
 </head>
 <body class="lang-en">
@@ -106,53 +116,74 @@
         <a class="cover" href="projects/ai-revolution.html" tabindex="-1" aria-hidden="true"><img src="assets/home/covers/economy-ai-revolution.jpg" width="320" height="320" alt="" loading="lazy" /></a>
         <p class="el"><span data-lang="en">Economy</span><span data-lang="cn">经济</span></p>
         <h3><a href="projects/ai-revolution.html">The AI Revolution</a></h3>
-        <p><span data-lang="en">A small game you can play. Finish high school in 2026, make four decisions, and see where ten years of AI leave you.</span><span data-lang="cn">一个能玩的小游戏。2026 年高中毕业，做四个决定，看看 AI 的十年把你带到哪里。</span></p>
+        <p><span data-lang="en">A small game you can play. Finish high school in 2026, make four decisions, and see where ten years of AI leave you.</span><span data-lang="cn"><b>一个能玩的小游戏。</b><b>2026 年高中毕业，</b><b>做四个决定，</b><b>看看 AI 的十年把你带到哪里。</b></span></p>
         <a class="go" href="projects/ai-revolution.html"><span data-lang="en">See how it was made</span><span data-lang="cn">看它是怎么做的</span></a>
       </article>
       <article class="work economy" data-work="compare">
         <a class="cover" href="projects/compare.html" tabindex="-1" aria-hidden="true"><img src="assets/home/covers/economy-car-compare.jpg" width="320" height="320" alt="" loading="lazy" /></a>
         <p class="el"><span data-lang="en">Economy</span><span data-lang="cn">经济</span></p>
         <h3><a href="projects/compare.html">Compare</a></h3>
-        <p><span data-lang="en">For people who don’t know cars. Type two models and get one report, side by side.</span><span data-lang="cn">给不懂车的人。输入两款车名，得到一份左右并列的对比报告。</span></p>
+        <p><span data-lang="en">For people who don’t know cars. Type two models and get one report, side by side.</span><span data-lang="cn"><b>给不懂车的人。</b><b>输入两款车名，</b><b>得到一份左右并列的对比报告。</b></span></p>
         <a class="go" href="projects/compare.html"><span data-lang="en">Get in the car</span><span data-lang="cn">上车看看</span></a>
+      </article>
+      <article class="work economy" data-work="stock-agent">
+        <a class="cover" href="projects/stock-agent.html" tabindex="-1" aria-hidden="true"><img src="assets/home/covers/economy-stock-agent.jpg" width="320" height="320" alt="" loading="lazy" /></a>
+        <p class="el"><span data-lang="en">Economy</span><span data-lang="cn">经济</span></p>
+        <h3><a href="projects/stock-agent.html">Stock Agent</a></h3>
+        <p><span data-lang="en">Name a company. Five rule-based experts each look at one side of it, and where they don’t know, they say so.</span><span data-lang="cn"><b>输入一家公司，</b><b>五个规则专家各看一面。</b><b>不知道的地方，</b><b>就写不知道。</b></span></p>
+        <a class="go" href="projects/stock-agent.html"><span data-lang="en">Watch the pens</span><span data-lang="cn">看笔怎么走</span></a>
       </article>
       <article class="work emotion" data-work="aive">
         <a class="cover" href="projects/aive.html" tabindex="-1" aria-hidden="true"><img src="assets/home/covers/emotion-ai-girlfriend.jpg" width="320" height="320" alt="" loading="lazy" /></a>
         <p class="el"><span data-lang="en">Emotion</span><span data-lang="cn">情感</span></p>
         <h3><a href="projects/aive.html">AIve</a></h3>
-        <p><span data-lang="en">A chat companion that runs only on your own computer. She has moods, remembers things, and takes her time.</span><span data-lang="cn">一个只跑在你自己电脑上的聊天伴侣。她有情绪，会记事，要慢慢才熟。</span></p>
+        <p><span data-lang="en">A chat companion that runs only on your own computer. She has moods, remembers things, and takes her time.</span><span data-lang="cn"><b>一个只跑在你自己电脑上的聊天伴侣。</b><b>她有情绪，</b><b>会记事，</b><b>要慢慢才熟。</b></span></p>
         <a class="go" href="projects/aive.html"><span data-lang="en">Look into her room</span><span data-lang="cn">去她房间看看</span></a>
       </article>
       <article class="work emotion" data-work="gesture-core">
         <a class="cover" href="projects/gesture-core.html" tabindex="-1" aria-hidden="true"><img src="assets/home/covers/emotion-gesture-core.jpg" width="320" height="320" alt="" loading="lazy" /></a>
         <p class="el"><span data-lang="en">Emotion</span><span data-lang="cn">情感</span></p>
         <h3><a href="projects/gesture-core.html">Gesture Core</a></h3>
-        <p><span data-lang="en">Raise a hand to the camera and conduct fifteen thousand points of light.</span><span data-lang="cn">对着摄像头抬起手，隔空指挥一万五千颗发光的粒子。</span></p>
+        <p><span data-lang="en">Raise a hand to the camera and conduct fifteen thousand points of light.</span><span data-lang="cn"><b>对着摄像头抬起手，</b><b>隔空指挥一万五千颗发光的粒子。</b></span></p>
         <a class="go" href="projects/gesture-core.html"><span data-lang="en">Raise your hand</span><span data-lang="cn">抬起手</span></a>
       </article>
       <article class="work welfare" data-work="lessons-in-chemistry">
         <a class="cover" href="projects/lessons-in-chemistry.html" tabindex="-1" aria-hidden="true"><img src="assets/home/covers/welfare-lessons-chemistry.jpg" width="320" height="320" alt="" loading="lazy" /></a>
         <p class="el"><span data-lang="en">Welfare</span><span data-lang="cn">公益</span></p>
         <h3><a href="projects/lessons-in-chemistry.html">Lessons in Chemistry</a></h3>
-        <p><span data-lang="en">A game based on Bonnie Garmus’s novel. You are a woman chemist in 1952. At every fork, you choose.</span><span data-lang="cn">改编自 Bonnie Garmus 的小说。你是 1952 年的一位女化学家，走到岔路口，由你来选。</span></p>
+        <p><span data-lang="en">A game based on Bonnie Garmus’s novel. You are a woman chemist in 1952. At every fork, you choose.</span><span data-lang="cn"><b>改编自 Bonnie Garmus 的小说。</b><b>你是 1952 年的一位女化学家，</b><b>走到岔路口，由你来选。</b></span></p>
         <a class="go" href="projects/lessons-in-chemistry.html"><span data-lang="en">Enter the lab</span><span data-lang="cn">走进实验室</span></a>
+      </article>
+      <article class="work welfare" data-work="wrong-formula">
+        <a class="cover" href="projects/wrong-formula.html" tabindex="-1" aria-hidden="true"><img src="assets/home/covers/welfare-wrong-formula.jpg" width="320" height="320" alt="" loading="lazy" /></a>
+        <p class="el"><span data-lang="en">Welfare</span><span data-lang="cn">公益</span></p>
+        <h3><a href="projects/wrong-formula.html">The Wrong Formula</a></h3>
+        <p><span data-lang="en">A phone game that looks like chalk on a blackboard. The universe runs on the formula you write, even when it is wrong.</span><span data-lang="cn"><b>一个粉笔画风的手机游戏。</b><b>你写什么公式，</b><b>宇宙就照着什么运行，</b><b>写错了也照做。</b></span></p>
+        <a class="go" href="projects/wrong-formula.html"><span data-lang="en">Step up to the board</span><span data-lang="cn">走到黑板前</span></a>
+      </article>
+      <article class="work welfare" data-work="yao-flame">
+        <a class="cover" href="projects/yao-flame.html" tabindex="-1" aria-hidden="true"><img src="assets/home/covers/welfare-yao-flame.jpg" width="320" height="320" alt="" loading="lazy" /></a>
+        <p class="el"><span data-lang="en">Welfare</span><span data-lang="cn">公益</span></p>
+        <h3><a href="projects/yao-flame.html">YAO FLAME</a></h3>
+        <p><span data-lang="en">Badminton rackets by a student: drawn, made, and given away.</span><span data-lang="cn"><b>一个学生做的羽毛球拍：</b><b>画出来，</b><b>做出来，</b><b>送出去。</b></span></p>
+        <a class="go" href="projects/yao-flame.html"><span data-lang="en">Pick up a racket</span><span data-lang="cn">拿起球拍</span></a>
       </article>
       <article class="work creative" data-work="whiskey-on-vinyl">
         <a class="cover" href="projects/whiskey-on-vinyl.html" tabindex="-1" aria-hidden="true"><img src="assets/home/covers/creative-whiskey.jpg" width="320" height="320" alt="" loading="lazy" /></a>
         <p class="el"><span data-lang="en">Creative</span><span data-lang="cn">创意</span></p>
         <h3><a href="projects/whiskey-on-vinyl.html">Whiskey on Vinyl</a></h3>
-        <p><span data-lang="en">A bar that hasn’t been built yet. Walk in, sit down, and stay for one side of a record.</span><span data-lang="cn">一间还没建的酒吧。走进去，坐下来，听完一面唱片。</span></p>
+        <p><span data-lang="en">A bar that hasn’t been built yet. Walk in, sit down, and stay for one side of a record.</span><span data-lang="cn"><b>一间还没建的酒吧。</b><b>走进去，</b><b>坐下来，</b><b>听完一面唱片。</b></span></p>
         <a class="go" href="projects/whiskey-on-vinyl.html"><span data-lang="en">Walk in</span><span data-lang="cn">走进去</span></a>
       </article>
       <article class="work creative" data-work="still">
         <a class="cover" href="projects/still.html" tabindex="-1" aria-hidden="true"><img src="assets/home/covers/creative-still.jpg" width="320" height="320" alt="" loading="lazy" /></a>
         <p class="el"><span data-lang="en">Creative</span><span data-lang="cn">创意</span></p>
         <h3><a href="projects/still.html">STILL</a></h3>
-        <p><span data-lang="en">A quiet T-shirt brand with nothing printed on the front. The brand is a class exercise. The website is real.</span><span data-lang="cn">一个安静的 T 恤品牌，正面不印 logo。品牌是一次课堂作业，网站是真的。</span></p>
+        <p><span data-lang="en">A quiet T-shirt brand with nothing printed on the front. The brand is a class exercise. The website is real.</span><span data-lang="cn"><b>一个安静的 T 恤品牌，</b><b>正面不印 logo。</b><b>品牌是一次课堂作业，</b><b>网站是真的。</b></span></p>
         <a class="go" href="projects/still.html"><span data-lang="en">Follow the thread</span><span data-lang="cn">跟着线走</span></a>
       </article>
       <nav class="index" aria-label="Works">
-        <a href="#ai-revolution">The AI Revolution</a><a href="#compare">Compare</a><a href="#aive">AIve</a><a href="#gesture-core">Gesture Core</a><a href="#lessons-in-chemistry">Lessons in Chemistry</a><a href="#whiskey-on-vinyl">Whiskey on Vinyl</a><a href="#still">STILL</a>
+        <a href="#ai-revolution">The AI Revolution</a><a href="#compare">Compare</a><a href="#stock-agent">Stock Agent</a><a href="#aive">AIve</a><a href="#gesture-core">Gesture Core</a><a href="#lessons-in-chemistry">Lessons in Chemistry</a><a href="#wrong-formula">The Wrong Formula</a><a href="#yao-flame">YAO FLAME</a><a href="#whiskey-on-vinyl">Whiskey on Vinyl</a><a href="#still">STILL</a>
       </nav>
     </div>
   </section>
@@ -178,6 +209,6 @@
 </div>
 
 <script src="assets/lab/page.js?v=dbaaba54" onerror="document.body.classList.remove('scene-on')"></script>
-<script src="assets/home/home.js?v=0fb93709"></script>
+<script src="assets/home/home.js?v=46fc744c"></script>
 </body>
 </html>

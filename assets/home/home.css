@@ -58,7 +58,7 @@ main { position: relative; z-index: 2; }
 .names b::before { content: ""; width: 9px; height: 14px; border-radius: 50% 50% 50% 50% / 68% 68% 34% 34%; background: currentColor; box-shadow: 0 0 14px currentColor; }
 
 /* ------------------------------------------------------------- the works */
-.works { height: 1010vh; margin-top: -100vh; }
+.works { --n: 10; height: calc(100vh + var(--n) * 130vh); margin-top: -100vh; }      /* --n: how many works there are */
 .works .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 .work {
   position: absolute; left: 60vw; right: 5vw; top: 50%; transform: translateY(-46%); opacity: 0; visibility: hidden;
@@ -79,7 +79,7 @@ main { position: relative; z-index: 2; }
 .go span { color: var(--ink); } .go::after { content: "→"; transition: transform 0.25s; }
 .go:hover { background: rgba(255, 255, 255, 0.10); } .go:hover::after { transform: translateX(5px); }
 .index { position: absolute; left: 50%; bottom: 32px; transform: translateX(-50%); display: flex; gap: 4px; }
-.index a { padding: 8px 11px; font-size: 14px; white-space: nowrap; text-decoration: none; color: var(--dim); border-bottom: 1px solid transparent; transition: color 0.25s, border-color 0.25s; }
+.index a { padding: 8px clamp(5px, 5px + (100vw - 1024px) * 0.0145, 11px); font-size: clamp(12px, 1.18vw, 14px); white-space: nowrap; text-decoration: none; color: var(--dim); border-bottom: 1px solid transparent; transition: color 0.25s, border-color 0.25s; }
 .index a:hover { color: var(--ink); } .index a.on { color: var(--ink); border-color: currentColor; }
 
 .panning .burns h2, .panning .names, .panning .work { opacity: 0 !important; }
@@ -95,6 +95,7 @@ main { position: relative; z-index: 2; }
 
 @media (min-aspect-ratio: 1/1) and (min-width: 761px) { .contact-in { margin-left: 58vw; padding-right: 3vw; } .contact .last { font-size: clamp(30px, 3.75vw, 66px); white-space: nowrap; } }
 .board p, .work p { text-wrap: pretty; }
+.work p b { font-weight: inherit; display: inline-block; }                  /* Chinese lines end after a comma or a full stop, never inside a word */
 
 /* ----------------------------------------------- inside the rings (About) */
 .into { position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: 0; background: radial-gradient(circle, #fff3dc, #ffb155 34%, #7a2a08 72%, #120404); }
@@ -116,7 +117,7 @@ main { position: relative; z-index: 2; }
 .board.on { opacity: 1; visibility: visible; transform: translateY(-50%); transition-delay: 0s; }
 .board img { display: none; }
 .board h2 { hanging-punctuation: first; text-spacing-trim: trim-start; color: var(--ink); font-family: "Instrument Serif", "Noto Serif SC", "Songti SC", serif; font-weight: 400; font-size: clamp(38px, 4.7vw, 74px); line-height: 1.04; letter-spacing: -0.01em; text-wrap: balance; }
-.lang-cn .board h2 { font-family: "Noto Serif SC", "Songti SC", serif; font-weight: 500; font-size: clamp(32px, 3.5vw, 56px); line-height: 1.24; letter-spacing: 0.01em; }
+.lang-cn .board h2 { font-family: "Noto Serif SC", "Songti SC", serif; font-weight: 500; font-size: clamp(32px, 3.5vw, 56px); line-height: 1.24; letter-spacing: 0.01em; word-break: keep-all; }      /* long headlines carry a <wbr> where a line may end */
 .board p { margin-top: 24px; max-width: 29em; font-size: clamp(17px, 1.32vw, 21px); line-height: 1.68; color: rgba(244, 239, 230, 0.90); }
 .lines p { position: absolute; left: 0; right: 0; bottom: 13vh; text-align: center; text-wrap: balance; font-family: "Instrument Serif", "Noto Serif SC", "Songti SC", serif; font-size: clamp(30px, 3.7vw, 58px); line-height: 1.2; opacity: 0; transform: translateY(16px); transition: opacity 0.6s, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); text-shadow: 0 0 30px #000, 0 0 10px rgba(0, 0, 0, 0.8); }
 .lang-cn .lines p { font-family: "Noto Serif SC", "Songti SC", serif; font-size: clamp(25px, 2.7vw, 44px); }
@@ -144,16 +145,16 @@ main { position: relative; z-index: 2; }
   .burns h2 { left: 6vw; right: 6vw; top: 74%; font-size: min(17.5vw, 13vh); }
   .lang-cn .burns h2 { font-size: min(16vw, 12vh); }
   .burns h2 small { font-size: 17px; margin-top: 0.7em; }
-  .works { height: 860vh; }
-  .work, .work.on { left: 6vw; right: 6vw; top: auto; bottom: 96px; transform: none; }
+  .works { height: calc(100vh + var(--n) * 108.5vh); }
+  .work, .work.on { left: 6vw; right: 6vw; top: auto; bottom: 96px; bottom: clamp(64px, 100svh - 740px, 96px); transform: none; }      /* low screens: the words stand lower, the picture gets the room */
   .work { transform: translateY(18px); }
   .work .el span { color: var(--ink); } .work .el { text-shadow: 0 0 10px rgba(5, 3, 8, 0.9); }
   .work .cover { position: absolute; right: 0; bottom: 0; width: 64px; margin: 0; }
   .work h3 { margin-top: 8px; font-size: clamp(38px, 11.6vw, 76px); }
   .work p { margin-top: 12px; font-size: 17px; }
   .go { margin-top: 18px; padding: 12px 22px; }
-  .index { gap: 0; bottom: auto; top: 74px; } .index a { width: 30px; height: 26px; padding: 0; font-size: 0; border: 0; position: relative; }
-  .index a::after { content: ""; position: absolute; left: 3px; right: 3px; top: 12px; height: 2px; background: currentColor; opacity: 0.5; } .index a.on::after { opacity: 1; }
+  .index { gap: 0; bottom: 16px; left: 6vw; transform: none; } .index a { width: min(26px, (94vw - 128px) / 10); height: 36px; padding: 0; font-size: 0; border: 0; position: relative; }      /* in one line with the language switch: at the top they ran through the lit letters of the lantern */
+  .index a::after { content: ""; position: absolute; left: 0; right: 5px; top: 17px; height: 2px; background: currentColor; opacity: 0.5; } .index a.on::after { opacity: 1; }
   .contact { min-height: 120vh; align-items: flex-end; } .contact-in { margin-left: 6vw; padding: 0 6vw 92px 0; }
   .lab-nav nav a { padding: 8px 8px; font-size: 14px; }
   .about-back { left: 14px; top: 14px; }
@@ -164,7 +165,11 @@ main { position: relative; z-index: 2; }
   .flat .board:has(img) { display: block; } .flat .board img { width: 60%; margin: 0 0 24px; }
 }
 @media (max-height: 720px) and (min-aspect-ratio: 1/1) { .work .cover { display: none; } }
-@media (min-width: 721px) and (max-width: 1100px) and (min-aspect-ratio: 1/1) { .index { left: calc(50% - 50px); } }
+@media (max-width: 1500px) and (min-aspect-ratio: 1/1) { .index { left: calc(50% - 65px); gap: 0; } }      /* the middle of what the language switch leaves free */
+@media (max-width: 1010px) and (min-aspect-ratio: 1/1) {                                                      /* ten names no longer fit: strokes, as on a phone */
+  .index a { width: 30px; height: 26px; padding: 0 !important; font-size: 0 !important; border: 0; position: relative; }
+  .index a::after { content: ""; position: absolute; left: 3px; right: 3px; top: 12px; height: 2px; background: currentColor; opacity: 0.5; } .index a.on::after { opacity: 1; }
+}
 @media (min-aspect-ratio: 1/1) and (max-height: 520px) { .lab-lang { left: auto; right: 14px; } .w-lab { top: 15vh; font-size: 25vh; } .contact .last { font-size: 30px; } .contact dl { margin-top: 18px; gap: 4px 20px; font-size: 15px; } .contact-in { padding-top: 60px; } .index a { padding: 6px 8px; font-size: 12px; } }
 @media (max-height: 560px) and (min-aspect-ratio: 1/1) { .whose { display: none; } .index { bottom: 10px; } .work p { margin-top: 10px; font-size: 15px; } .go { margin-top: 12px; padding: 9px 18px; } }
 
@@ -178,7 +183,8 @@ body:not(.scene-on) .poster .stage { position: relative; background: radial-grad
 body:not(.scene-on) .burns .stage { position: static; height: auto; padding: 8vh 4.6vw; display: flex; flex-wrap: wrap; gap: 0.2em 0.9em; }
 body:not(.scene-on) .burns h2 { position: static; opacity: 1; transform: none; font-size: clamp(34px, 5vw, 70px); } body:not(.scene-on) .burns small, body:not(.scene-on) .names, body:not(.scene-on) .index, body:not(.scene-on) .play { display: none; }
 body:not(.scene-on) .works .stage { position: static; height: auto; padding: 6vh 4.6vw; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 56px 40px; }
-body:not(.scene-on) .work { position: static; opacity: 1; visibility: visible; transform: none; }
+body:not(.scene-on) .work { position: relative; inset: auto; scroll-margin-top: 100px; opacity: 1; visibility: visible; transform: none; }      /* relative, so that on upright screens each cover stays in the corner of its own work */
+body:not(.scene-on) .work .cover { display: block; }                       /* in low windows too: here it is the only picture of the work */
 body:not(.scene-on) .work h3 { font-size: 46px; }
 body:not(.scene-on) .contact { min-height: 0; } body:not(.scene-on) .contact-in { margin-left: 4.6vw; }
 

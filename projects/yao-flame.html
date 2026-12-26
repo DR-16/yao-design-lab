@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>YAO FLAME · 画出来，做出来，送出去 — Yao Design Lab</title>
+<style>@view-transition { navigation: auto; }</style>      <!-- said here at once: the style sheet may arrive a moment too late for it -->
+<meta name="description" content="Badminton rackets by a student. Drawn, then made, then given away. 一个学生做的羽毛球拍。先画出来，再做出来，最后送出去。" />
+<meta name="theme-color" content="#060303" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500&text=Yao%20Design%20Lab.&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;600&display=swap&text=%C2%B7%E2%86%92%E3%80%81%E3%80%82%E4%B8%80%E4%B8%89%E4%B8%8A%E4%B8%8B%E4%B8%8D%E4%B8%A4%E4%B8%AA%E4%B8%AD%E4%B9%88%E4%B9%9F%E4%BA%86%E4%BA%A4%E4%BA%BA%E4%BB%80%E4%BB%8E%E4%BB%A5%E4%BB%B6%E4%BC%99%E4%BC%9A%E4%BC%B4%E4%BF%A1%E5%81%8F%E5%81%9A%E5%85%88%E5%85%B3%E5%86%8D%E5%87%BA%E5%88%B6%E5%8C%BA%E5%8D%81%E5%8D%8E%E5%8D%95%E5%8D%B0%E5%8E%BB%E5%8F%8C%E5%8F%91%E5%8F%96%E5%8F%A5%E5%8F%A6%E5%90%88%E5%90%8E%E5%91%8A%E5%92%8C%E5%93%81%E5%93%A5%E5%9B%9E%E5%9B%BE%E5%9C%A8%E5%9C%BA%E5%9D%87%E5%A4%96%E5%A4%9C%E5%A4%B4%E5%A7%8B%E5%AD%A6%E5%AE%9E%E5%AE%A4%E5%AE%B6%E5%B0%8F%E5%B7%AE%E5%B7%B1%E5%B9%B4%E5%B9%BF%E5%BA%A7%E5%BC%80%E5%BC%B9%E5%BD%A2%E5%BD%B1%E5%BE%80%E5%BE%97%E5%BF%83%E5%BF%AB%E5%BF%B5%E6%84%8F%E6%84%9F%E6%88%90%E6%89%80%E6%89%8B%E6%89%93%E6%8A%8A%E6%8B%8D%E6%8C%A5%E6%8F%A1%E6%94%AF%E6%94%BB%E6%95%B4%E6%96%B0%E6%97%A5%E6%97%A7%E6%98%AF%E6%9B%B4%E6%9C%80%E6%9C%88%E6%9C%89%E6%9D%86%E6%9D%A1%E6%9D%A5%E6%9E%81%E6%A0%B9%E6%A1%86%E6%A6%82%E6%AC%BE%E6%AF%9B%E6%AF%AB%E6%B2%A1%E6%B3%95%E6%B8%A9%E6%BB%91%E7%81%AB%E7%83%AD%E7%84%B0%E7%88%B1%E7%8A%B6%E7%8E%B0%E7%90%83%E7%94%9F%E7%94%BB%E7%9A%84%E7%9B%AE%E7%9B%B4%E7%9B%B8%E7%9C%8B%E7%9C%9F%E7%9D%80%E7%A1%AC%E7%A4%BE%E7%A7%8D%E7%A9%BA%E7%AB%99%E7%B1%B3%E7%B2%97%E7%B3%BB%E7%BA%B8%E7%BB%86%E7%BB%95%E7%BB%99%E7%BD%91%E7%BE%BD%E8%87%AA%E8%89%B2%E8%A1%A1%E8%A5%BF%E8%A7%89%E8%B5%B0%E8%B5%B7%E8%BF%94%E8%BF%9B%E9%80%81%E9%80%82%E9%80%A0%E9%82%A3%E9%83%BD%E9%87%8C%E9%87%8D%E9%95%9C%E9%99%90%E9%9D%A2%E9%A1%B9%E9%A2%9C%E9%A6%86%E9%AA%8C%EF%BC%8C%EF%BC%9A" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/lab/lab.css?v=0be691eb" />
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/",
+  "../assets/lab/kit.js": "../assets/lab/kit.js?v=5d5fb5b1",
+  "../assets/yao-flame/fire.js": "../assets/yao-flame/fire.js?v=7aa2e6fa",
+  "../assets/yao-flame/hall.js": "../assets/yao-flame/hall.js?v=49380ede",
+  "../assets/yao-flame/places.js": "../assets/yao-flame/places.js?v=8e8bda13",
+  "../assets/yao-flame/racket.js": "../assets/yao-flame/racket.js?v=8fa48026",
+  "../assets/yao-flame/scene.js": "../assets/yao-flame/scene.js?v=56bee593",
+  "../assets/yao-flame/shuttle.js": "../assets/yao-flame/shuttle.js?v=364ecfce",
+  "../assets/yao-flame/swing.js": "../assets/yao-flame/swing.js?v=91b7f684",
+  "../assets/yao-flame/tubes.js": "../assets/yao-flame/tubes.js?v=9291e9ce"
+} }
+</script>
+<link rel="modulepreload" href="https://unpkg.com/three@0.160.0/build/three.module.js" />
+<link rel="modulepreload" href="../assets/lab/kit.js?v=5d5fb5b1" />
+<link rel="modulepreload" href="../assets/yao-flame/scene.js?v=56bee593" />
+<link rel="modulepreload" href="../assets/yao-flame/racket.js?v=8fa48026" />
+<link rel="modulepreload" href="../assets/yao-flame/fire.js?v=7aa2e6fa" />
+<link rel="modulepreload" href="../assets/yao-flame/places.js?v=8e8bda13" />
+<link rel="modulepreload" href="../assets/yao-flame/tubes.js?v=9291e9ce" />
+<link rel="modulepreload" href="../assets/yao-flame/swing.js?v=91b7f684" />
+<link rel="modulepreload" href="../assets/yao-flame/shuttle.js?v=364ecfce" />
+<link rel="modulepreload" href="../assets/yao-flame/hall.js?v=49380ede" />
+
+<style>
+  :root {
+    --night: #060303; --ink: #f7f2ec; --soft: rgba(247,242,236,.84); --flame: #ffbf7d; --hot: #ff8a3c;
+    --lab-accent: var(--hot); --lab-ink: var(--ink); --lab-dim: rgba(247,242,236,.80); --lab-line: rgba(255,214,178,.28); --lab-glass: rgba(16,8,6,.66); --lab-shade: rgba(6,3,3,.80);
+    --display: "Sora", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--night); color: var(--ink); font-family: var(--display); font-weight: 400; line-height: 1.7; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+  body { overflow-x: clip; }
+  a { color: inherit; }
+  ::selection { background: var(--hot); color: #160804; }
+  .lab-enter { font-family: var(--display); }
+
+  /* ---------------------------------------------------------- the film */
+  .film { position: relative; }
+  .scene-on .film { height: 2180vh; }                                    /* LAST below: 24.2 pictures of film on 20.8 screens of scrolling, and one to stand on */
+  .stage { position: relative; z-index: 2; }
+  .scene-on .stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+  @supports (height: 1svh) { .scene-on .stage { height: 100svh; } }
+
+  h1, h2, .big { font-weight: 300; line-height: 1.16; letter-spacing: -.022em; }
+  h1 b, h2 b, .big b { font-weight: 600; color: var(--flame); }
+  .lang-cn h2, .lang-cn .big { letter-spacing: .005em; line-height: 1.32; font-weight: 300; }
+  .beat h2 { font-size: clamp(34px, 3.65vw, 60px); }
+  .lang-cn .beat h2 { font-size: clamp(33px, 3.35vw, 56px); }
+  .beat p { font-size: 17px; line-height: 1.72; color: var(--soft); }
+  .lang-cn .beat p { font-size: 17px; line-height: 1.82; }
+  .beat h2 + p { margin-top: 1.05em; }
+  .beat p, .beat h2, .ways li, .end p, .end .big { text-wrap: balance; }
+  .w { display: inline-block; }                                          /* Chinese lines end after a comma or a full stop, never inside a word */
+
+  .scene-on .beat { position: absolute; left: 7vw; top: 16vh; width: min(29vw, 440px); opacity: 0; visibility: hidden; transform: translateY(14px); transition: opacity .18s, transform .5s cubic-bezier(.2,.7,.2,1), visibility 0s .18s; }
+  .scene-on .beat.on { opacity: 1; visibility: visible; transform: none; transition: opacity .65s .16s, transform .95s cubic-bezier(.2,.7,.2,1) .16s, visibility 0s; }      /* the old words go before the new ones come */
+
+  .scene-on .title { top: 0; bottom: 0; width: min(33vw, 520px); display: flex; flex-direction: column; justify-content: center; }
+  .title h1 { font-size: clamp(50px, 6.2vw, 104px); line-height: 1.02; letter-spacing: -.035em; }
+  .title h1 b { display: block; }
+  .title .what { margin-top: 1.5em; font-size: clamp(18px, 1.42vw, 22px); line-height: 1.62; color: var(--ink); }
+  .lang-cn .title .what { font-size: clamp(18px, 1.42vw, 22px); line-height: 1.75; }
+  .title .what small { display: block; margin-top: 1em; font-size: 15px; line-height: 1.6; color: var(--lab-dim); }
+  .hint { display: none; }
+  .scene-on .hint { display: block; position: absolute; left: 7vw; bottom: 104px; font-size: 14px; letter-spacing: .02em; color: var(--lab-dim); opacity: 0; transition: opacity .5s; }
+  .scene-on .hint.on { opacity: 1; }
+  .hint::after { content: ""; display: inline-block; width: 1px; height: 26px; margin-left: 12px; vertical-align: -9px; background: linear-gradient(180deg, transparent, var(--hot)); }
+  @media (prefers-reduced-motion: no-preference) { .hint::after { animation: drop 2.4s ease-in-out infinite; transform-origin: top; } @keyframes drop { 0% { transform: scaleY(0); } 55% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } } }
+
+  .scene-on .draw { top: 25vh; width: min(24vw, 380px); }
+  .scene-on .thin { top: 15vh; width: min(37vw, 560px); }
+  .scene-on .made { left: auto; right: 7vw; top: 14vh; width: min(30vw, 450px); }                /* the head comes in from the left here, so the words stand on the right */
+  .scene-on .ways { width: min(24.5vw, 372px); }
+  .scene-on .hall { top: 15vh; width: min(31vw, 520px); }
+  .motto { margin-top: 1.5em; padding-left: 1em; border-left: 2px solid var(--hot); font-size: 18px !important; line-height: 1.55 !important; color: var(--ink) !important; }
+  .motto small { display: block; font-size: 13.5px; color: var(--lab-dim); }
+  .scene-on .motto { opacity: 0; transition: opacity .7s; } .scene-on .motto.on { opacity: 1; }
+
+  /* three rackets, three lines: the one whose racket is out in front is lit */
+  .ways ol { list-style: none; margin-top: 1.7em; }
+  .ways li { position: relative; padding: .72em 0 .72em 62px; font-size: 17px; line-height: 1.6; color: var(--ink); }
+  .ways li b { position: absolute; left: 0; top: .72em; font-weight: 600; letter-spacing: -.01em; color: var(--c); }
+  .scene-on .ways li > span { transition: opacity .5s; opacity: .82; } .scene-on .ways li.now > span { opacity: 1; }      /* a flag in front of the lamp keeps the wall dark behind these words (scene.js) */
+  .ways li::before { content: ""; position: absolute; left: 0; right: 30%; bottom: 0; height: 1px; background: var(--c); transform: scaleX(0); transform-origin: left; transition: transform .8s cubic-bezier(.2,.7,.2,1); } .scene-on .ways li.now::before { transform: scaleX(1); }
+
+  /* his photograph, as a print */
+  .print { width: min(100%, 330px, 34vh, calc((100vh - 470px) * 1.1)); margin-top: 1.9em; padding: 9px 9px 0; background: #f3eee6; box-shadow: 0 18px 44px rgba(0,0,0,.55); transform: rotate(-1.4deg); }
+  .print img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; background: #54463d; }
+  .print figcaption { padding: 7px 2px 9px; font-size: 13.5px; line-height: 1.5; color: #3a312b; }
+
+  /* the three measures under the three shafts; scene.js says where they are */
+  .mm { display: none; } .scene-on .mm { display: block; position: absolute; left: 0; top: 0; margin: 0; font-size: 15px; font-weight: 600; line-height: 1; letter-spacing: .01em; color: var(--ink); opacity: 0; white-space: nowrap; will-change: transform; pointer-events: none; transition: opacity .2s; }
+
+  /* ----------------------------------------------------------- the end: the words come once and stand still while the mark takes shape */
+  .end { position: relative; z-index: 2; }
+  .scene-on .end { min-height: 160vh; margin-top: 100vh; display: flex; align-items: flex-start; padding: 0 7vw; }
+  .scene-on .end > div { position: sticky; top: 36vh; opacity: 0; pointer-events: none; transition: opacity .7s; } .scene-on .end.on > div, .scene-on .end:focus-within > div { opacity: 1; pointer-events: auto; }
+  .scene-on .end > div::before { content: ""; position: absolute; z-index: -1; inset: -90px -120px -90px -9vw; background: radial-gradient(closest-side, rgba(2,4,20,.78), rgba(2,4,20,.5) 60%, transparent); pointer-events: none; }      /* the lines of the court stay quiet behind the words */
+  .at-end .lab-enter { opacity: 0; visibility: hidden; transition: opacity .4s, visibility 0s .4s; }            /* the same link stands beside the flame */
+  .end .big { font-size: clamp(36px, 4.05vw, 66px); max-width: 9.5em; }
+  .lang-cn .end .big { font-size: clamp(36px, 3.9vw, 62px); }
+  .end .big span span { display: block; }
+  .open { display: inline-flex; align-items: center; gap: .75em; margin-top: 2em; padding: .92em 1.75em .95em; border-radius: 999px; background: linear-gradient(120deg, #ffb35e, #ff6f2b 62%, #f2481c); color: #1b0803; text-decoration: none; font-size: 17px; font-weight: 600; line-height: 1.3; transition: transform .25s, box-shadow .25s; }
+  .open:hover { transform: translateY(-2px); box-shadow: 0 14px 40px rgba(255,110,40,.34); }
+  .open .arr { transition: transform .25s; } .open:hover .arr { transform: translateX(4px); }
+  .lab-next { padding: 16vh 6vw 6vh; } .scene-on .lab-next { margin-top: 10vh; background: linear-gradient(180deg, transparent, rgba(3,5,18,.80) 62%, #04060f); } .scene-on .foot { background: #04060f; }
+  .lab-next b { font-family: var(--display); font-weight: 300; letter-spacing: -.02em; font-size: clamp(32px, 4.6vw, 66px); }
+  .foot { position: relative; z-index: 3; text-align: center; padding: 0 5vw 44px; font-size: 14px; color: var(--lab-dim); }
+  .foot a { color: var(--ink); text-underline-offset: 4px; text-decoration-thickness: 1px; }
+
+  /* on a tablet held sideways the ten begin further left: the words stay beside them */
+  @media (min-aspect-ratio: 1/1) and (max-aspect-ratio: 159/100) { .scene-on .ten { width: 24.5vw; } }
+
+  /* where there is room beside the ten, his photograph is larger */
+  @media (min-aspect-ratio: 8/5) and (min-height: 800px) { .scene-on .print { width: min(100%, 400px, 42vh); } }
+  /* a low window, a small laptop with all its bars: the motto keeps clear of the grip */
+  @media (min-aspect-ratio: 1/1) and (max-height: 680px) { .made h2 + p { margin-top: .75em; } .made .motto { margin-top: .7em; } }
+
+  /* ---------------------------------------------------------- upright screens: their own pictures (scene.js), the words above them, in the first and the last places below */
+  @media (max-aspect-ratio: 1/1) {
+    .scene-on .beat { left: 24px; right: 24px; width: auto; max-width: 560px; top: 84px; }
+    .beat h2, .lang-cn .beat h2 { font-size: clamp(31px, 8.7vw, 56px); }
+    .beat p, .lang-cn .beat p, .ways li { font-size: clamp(16.5px, 2.3vw, 20px); line-height: 1.66; }
+    .beat h2 + p { margin-top: .75em; }
+    .scene-on .title { top: auto; bottom: 88px; display: block; } .title h1 { font-size: clamp(54px, 16.4vw, 108px); } .title .what { margin-top: .85em; font-size: clamp(17px, 2.5vw, 22px) !important; } .title .what small { margin-top: .55em; font-size: 14.5px; }
+    .scene-on .title::before, .scene-on .hall::before { content: ""; position: absolute; z-index: -1; left: -24px; width: 100vw; bottom: -88px; height: calc(100% + 88px + 15vh); background: linear-gradient(180deg, transparent, rgba(8,3,3,.62) 26%, rgba(6,3,3,.90) 62%, rgba(6,3,3,.94)); pointer-events: none; }
+    .scene-on .hall { top: auto; bottom: 84px; } .scene-on .hall::before { background: linear-gradient(180deg, transparent, rgba(3,8,26,.45) 26%, rgba(3,7,22,.95) 50%, rgba(3,7,22,.97)); }      /* clear above the near racket, quiet behind the paragraph */
+    .scene-on .hint { display: none; }
+    .scene-on .made { right: auto; width: 54vw; } .motto { margin-top: 1.2em; font-size: clamp(16.5px, 2.3vw, 20px) !important; }
+    .scene-on .ways { width: auto; } .ways ol { margin-top: .7em; } .ways li { padding: .46em 0 .46em 56px; } .ways li b { top: .46em; } .ways li::before { right: 0; }
+    .scene-on .ten { bottom: 88px; } .scene-on .ten .print { position: absolute; left: 0; right: 0; bottom: 0; margin: 0 auto; width: min(74vw, 460px, calc((100vh - 386px) * 1.12)); width: min(74vw, 460px, calc((100svh - 386px) * 1.12)); opacity: 0; transition: opacity .7s; } .scene-on .ten.empty .print { opacity: 1; }      /* the photograph lies where the ten have been */
+    .scene-on .end { padding: 0 24px; } .scene-on .end > div { top: 57vh; } .scene-on .end > div::before { display: none; }
+    .scene-on .end::before { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height: 62vh; background: linear-gradient(180deg, transparent, rgba(2,5,20,.72) 48%, rgba(2,4,16,.86)); opacity: 0; transition: opacity .7s; pointer-events: none; } .scene-on .end.on::before { opacity: 1; }
+    .end .big, .lang-cn .end .big { font-size: clamp(33px, 9.4vw, 60px); } .open { margin-top: 1.5em; }
+    .lab-next { padding-bottom: 60px; } .foot { padding-bottom: 96px; }
+  }
+  /* low ones: with Safari's own bars an iPhone has 390 x 664, not 390 x 844 */
+  @media (max-aspect-ratio: 1/1) and (max-height: 760px) {
+    .scene-on .beat:not(.title):not(.hall) { top: 64px; }
+    .beat h2, .lang-cn .beat h2 { font-size: clamp(27px, 7.4vw, 56px); }
+    .beat p, .lang-cn .beat p, .ways li { font-size: 16px; line-height: 1.46; }
+    .ways ol { margin-top: .5em; } .ways li { padding: .28em 0 .28em 48px; } .ways li b { top: .28em; }
+  }
+  /* a phone on its side */
+  @media (min-aspect-ratio: 1/1) and (max-height: 520px) {
+    .scene-on .beat, .scene-on .thin, .scene-on .draw, .scene-on .hall { top: 58px; width: 33vw; } .scene-on .thin { width: min(60vw, 440px); } .scene-on .made { top: 58px; width: 32vw; } .scene-on .title { top: 20px; bottom: 40px; }
+    .title h1 { font-size: 46px; } .title .what, .lang-cn .title .what { font-size: 15px; line-height: 1.5; margin-top: .9em; } .title .what small { font-size: 13px; margin-top: .5em; } .scene-on .hint { display: none; }
+    .beat h2, .lang-cn .beat h2 { font-size: 26px; } .beat p, .lang-cn .beat p, .ways li { font-size: 15px; line-height: 1.55; } .beat h2 + p { margin-top: .6em; }
+    .scene-on .ways { width: 30vw; } .ways ol { margin-top: .6em; } .ways li { padding: .35em 0 .35em 50px; } .ways li b { top: .35em; } .scene-on .motto, .scene-on .print { display: none; }      /* no room beside the shaft; the motto is written on it, and again at the end */
+    .scene-on .hall::before { content: ""; position: absolute; z-index: -1; inset: -58px -9vw -40px -7vw; background: linear-gradient(90deg, rgba(8,3,3,.92), rgba(8,3,3,.86) 70%, transparent); -webkit-mask-image: linear-gradient(#000 calc(100% - 46px), transparent); mask-image: linear-gradient(#000 calc(100% - 46px), transparent); pointer-events: none; }      /* the net goes into the dark before it reaches the words */
+    .lab-lang { left: auto; right: 14px; }
+    .scene-on .end > div { top: 24vh; } .end .big, .lang-cn .end .big { font-size: 30px; } .open { margin-top: 1.1em; padding: .7em 1.4em; font-size: 15px; }
+  }
+  /* and with Safari's bars: 750 x 340; the narrow ones too: 667 x 375 */
+  @media (min-aspect-ratio: 1/1) and (max-height: 360px), (min-aspect-ratio: 1/1) and (max-height: 520px) and (max-width: 700px) {
+    .scene-on .beat, .scene-on .thin, .scene-on .draw, .scene-on .hall, .scene-on .made { top: 56px; } .scene-on .title { top: 30px; bottom: 44px; } .title h1 { font-size: 38px; }
+    .scene-on .ways, .scene-on .hall { width: 36vw; }
+    .beat h2, .lang-cn .beat h2 { font-size: 23px; } .beat p, .lang-cn .beat p, .ways li, .title .what, .lang-cn .title .what { font-size: 14.5px; line-height: 1.42; } .beat h2 + p { margin-top: .4em; } .ways ol { margin-top: .35em; } .ways li { padding: .22em 0 .22em 46px; } .ways li b { top: .22em; }
+  }
+
+  /* ---------------------------------------- without the scene: the same words beside pictures of it, standing still */
+  .plate { display: none; }
+  body:not(.scene-on) .print { width: min(100%, 330px); }
+  body:not(.scene-on) .stage { max-width: 1080px; margin: 0 auto; padding: 110px 24px 20px; }
+  body:not(.scene-on) .beat { display: grid; grid-template-columns: 1.25fr 1fr; gap: 0 44px; align-items: center; margin-bottom: 84px; }
+  body:not(.scene-on) .beat > .plate { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; border-radius: 6px; background: #120806; }
+  body:not(.scene-on) .title .what { margin-top: 1em; }
+  body:not(.scene-on) .end { max-width: 1080px; margin: 0 auto; padding: 0 24px 40px; display: grid; grid-template-columns: 1.25fr 1fr; gap: 0 44px; align-items: center; }
+  body:not(.scene-on) .end > .plate { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; border-radius: 6px; background: #04060f; }
+  body:not(.scene-on) .end .big { max-width: none; font-size: clamp(30px, 3vw, 44px); }
+  body:not(.scene-on) .foot { padding-bottom: 104px; }
+  @media (max-width: 720px), (max-aspect-ratio: 1/1) { body:not(.scene-on) .beat, body:not(.scene-on) .end { display: block; margin-bottom: 64px; } body:not(.scene-on) .plate { margin-bottom: 22px; } .print { max-width: 330px; } }
+  body.scene-on:not(.scene-lit) .beat { transition: none; } body.scene-on:not(.scene-lit) .beat:not(.title) { opacity: 0 !important; }      /* until the picture is there, only the title may stand in the dark */
+  @media (prefers-reduced-motion: reduce) { .scene-on .film { height: 1100vh; } .beat, .hint, .motto, .ways li, .ways li::before, .end > div, .lab-canvas { transition: none !important; } }
+</style>
+</head>
+
+<body class="lang-cn">
+<script>(function (b) { var l = null; try { l = localStorage.getItem('ydl-lang'); } catch (e) {} b.classList.remove('lang-cn', 'lang-en'); b.classList.add(l === 'cn' || (l !== 'en' && /^zh/i.test(navigator.language || '')) ? 'lang-cn' : 'lang-en'); if (window.WebGL2RenderingContext) b.classList.add('scene-on'); })(document.body);</script>      <!-- before anything is painted: the right language, and not all the chapters at once -->
+
+<canvas id="flame" class="lab-canvas" aria-hidden="true"></canvas>
+
+<header class="lab-nav">
+  <a class="lab-home" href="../#yao-flame"><span class="arr">←</span>Yao Design Lab<span class="dot">.</span></a>
+  <span class="lab-name">YAO FLAME</span>
+</header>
+
+<main>
+<div class="film" id="track">
+  <div class="stage" id="stage">
+
+    <section class="beat title on">
+      <img class="plate" data-flat="fire" alt="" width="1100" height="688" />
+      <div>
+        <h1>YAO <b>FLAME</b></h1>
+        <p class="what"><span data-lang="cn">一个学生做的羽毛球拍。先画出来，再做出来，最后送出去。</span><span data-lang="en">Badminton rackets by a student. Drawn, then made, then given away.</span>
+          <small><span data-lang="cn">学生概念项目，不是生意</span><span data-lang="en">A student concept project, not a business</span></small></p>
+      </div>
+    </section>
+    <p class="hint on"><span data-lang="cn">往下滑</span><span data-lang="en">Scroll</span></p>
+
+    <section class="beat draw">
+      <img class="plate" data-flat="sheet" alt="" width="1100" height="688" />
+      <div>
+        <h2><span data-lang="cn">先<b>画</b></span><span data-lang="en">First, a <b>drawing</b></span></h2>
+        <p><span data-lang="cn">拍框的形状，中杆的粗细，握在手里的感觉，都从纸上开始。</span><span data-lang="en">The shape of the frame, the thickness of the shaft, the feel in the hand: it all began on paper.</span></p>
+      </div>
+    </section>
+
+    <section class="beat thin">
+      <img class="plate" data-flat="tubes" alt="" width="1100" height="688" />
+      <div>
+        <h2><span data-lang="cn">差 <b>0.7 毫米</b></span><span data-lang="en"><b>0.7 millimetres</b> apart</span></h2>
+        <p><span data-lang="cn">三款球拍，三根中杆：7.0、6.6、6.3 毫米。最细的那根是实心的，另外两根是空心的。</span><span data-lang="en">Three rackets, three shafts: 7.0, 6.6 and 6.3 mm. The thinnest is solid. The other two are hollow.</span></p>
+      </div>
+    </section>
+    <p class="mm" aria-hidden="true">7.0 mm</p><p class="mm" aria-hidden="true">6.6 mm</p><p class="mm" aria-hidden="true">6.3 mm</p>
+
+    <section class="beat made">
+      <img class="plate" data-flat="made" alt="" width="1100" height="688" />
+      <div>
+        <h2><span data-lang="cn"><b>做</b>出来</span><span data-lang="en">Then, a <b>racket</b></span></h2>
+        <p><span data-lang="cn">和一家制造伙伴一起，把图做成了真的球拍。颜色取自火焰。</span><span data-lang="en">With a manufacturing partner, the drawing became a real racket. Its colours come from a flame.</span></p>
+        <p class="motto"><small><span data-lang="cn">印在中杆上的一句</span><span data-lang="en">Printed on the shaft</span></small>Play with passion. Believe in yourself.</p>
+      </div>
+    </section>
+
+    <section class="beat ways">
+      <img class="plate" data-flat="wall" alt="" width="1100" height="688" />
+      <div>
+        <h2><span data-lang="cn">三种<b>打法</b></span><span data-lang="en">Three ways to <b>play</b></span></h2>
+        <ol>
+          <li style="--c:#ff7d9d"><b>B25</b><span data-lang="cn">均衡：单打双打都合适。</span><span data-lang="en">Balanced: at home in singles and doubles.</span></li>
+          <li style="--c:#dbee5a"><b>A25</b><span data-lang="cn">进攻：杆偏硬，回弹快。</span><span data-lang="en">Attack: a stiff shaft, a quick rebound.</span></li>
+          <li style="--c:#b7e2ea"><b>X25</b><span data-lang="cn">极限：小拍面，挥得最快。</span><span data-lang="en">Extreme: a small head, the fastest swing.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="beat ten">
+      <img class="plate" data-flat="ten" alt="" width="1100" height="688" />
+      <div>
+        <h2><span data-lang="cn">十支球拍，<b>送出去了</b></span><span data-lang="en">Ten rackets, <b>given away</b></span></h2>
+        <p><span data-lang="cn">2026 年 1 月 28 日，十支新球拍交给了西&#8288;温哥华社区中心。没有广告，也没有条件。</span><span data-lang="en">On January 28, 2026, ten new rackets went to the West Vancouver Community Centre. No advertising, no conditions.</span></p>
+        <figure class="print"><img data-src="../assets/yao-flame/ten.webp" alt="Ten finished YAO FLAME rackets side by side on a dark wooden floor, their strings in many colours" width="800" height="600" /><figcaption><span data-lang="cn">成品实拍</span><span data-lang="en">The finished rackets, photographed</span></figcaption></figure>
+      </div>
+    </section>
+
+    <section class="beat hall">
+      <img class="plate" data-flat="hall" alt="" width="1100" height="688" />
+      <div>
+        <h2><span data-lang="cn">网站是一座<b>球馆</b></span><span data-lang="en">The website is a <b>badminton hall</b></span></h2>
+        <p><span data-lang="cn">旧网站看不出和火焰有什么关系，所以整个重做了。在新网站里往下滑，镜头会绕着夜里的球场走，场上两个人影一直在打。</span><span data-lang="en">The old site had nothing of the flame in it, so it was rebuilt from scratch. On the new one, as you scroll, the camera walks around a court at night where two silhouettes never stop playing.</span></p>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<section class="end" id="end">
+  <img class="plate" data-flat="mark" alt="" width="1100" height="688" />
+  <div>
+    <h2 class="big"><span data-lang="cn"><span>以热爱出发，</span><span><b>相信自己。</b></span></span><span data-lang="en"><span>Play with passion.</span><span><b>Believe in yourself.</b></span></span></h2>
+    <a class="open" href="https://dr-16.github.io/yaoflame/" target="_blank" rel="noopener"><span data-lang="cn">走进球馆</span><span data-lang="en">Walk into the hall</span><span class="arr">→</span></a>
+  </div>
+</section>
+</main>
+
+<a class="lab-next" href="whiskey-on-vinyl.html"><small><span data-lang="cn">下一件作品</span><span data-lang="en">Next in the lab</span></small><b>Whiskey on Vinyl</b></a>
+
+<footer class="foot">
+  <p>© 2026 Daniel Rong · <a href="../#work"><span data-lang="cn">返回实验室</span><span data-lang="en">Back to the lab</span></a></p>
+</footer>
+
+<a class="lab-enter" href="https://dr-16.github.io/yaoflame/" target="_blank" rel="noopener"><span data-lang="cn">走进球馆</span><span data-lang="en">Walk into the hall</span><span class="arr">→</span></a>
+<div class="lab-lang" aria-label="Language"><button type="button" data-set-lang="en">EN</button><button type="button" data-set-lang="cn">中文</button></div>
+
+<script src="../assets/lab/page.js?v=dbaaba54" onerror="document.body.classList.remove('scene-on')"></script>
+<script>
+  Lab.lang();
+  for (const e of document.querySelectorAll('main [data-lang="cn"]')) if (!e.children.length) e.innerHTML = e.textContent.replace(/[^，。：；？！]+[，。：；？！]*/g, '<span class="w">$&</span>');
+  (function () {
+    const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], { clamp } = Lab;
+    /* the film: what happens when, counted in pictures (scene.js does the pictures), and which words are up meanwhile */
+    const MARKS = {
+      back: [0.40, 1.40], crane: [1.30, 2.75], lamp: [1.95, 2.65], rise: [3.20, 4.60],
+      tubes: [4.30, 5.30], hair: [5.55, 6.95], leave: [6.95, 7.85],
+      cone: [7.60, 8.55], shaft: [8.65, 9.70], head: [9.85, 10.70], strings: [10.30, 11.55],
+      wall: [11.80, 12.90], turns: [[13.0, 13.95], [13.95, 14.85], [14.85, 15.70]],
+      floor: [15.80, 16.85], glide: [16.80, 18.10], away: [18.50, 19.95], shuttle: [19.80, 20.65], struck: [20.95, 22.50], walk: [22.10, 24.20], end: 24.2,
+    }, LAST = MARKS.end;
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const WORDS = [['.title', -1, 0.50], ['.draw', 2.74, 4.02], ['.thin', 5.22, 7.05], ['.made', 8.10, 11.86, 9.72], ['.ways', 12.80, 15.78], ['.ten', 17.75, 20.02, 19.94], ['.hall', 22.42, LAST - 0.03]].map(([s, a, b, tall = b]) => [$(s), a, b, tall]);      // tall: on an upright screen the racket's head needs the whole width
+    if (still) [1.6, 4.6, 7.5, 12.3, 16.7, 21.2].forEach((x, i) => { WORDS[i][2] = x; WORDS[i][3] = i === 3 ? 9.9 : x; WORDS[i + 1][1] = x; });      // reduced motion: standing pictures (scene.js, STILLS), each with its words
+    const track = $('#track'), end = $('#end'), canvas = $('#flame'), body = document.body, hint = $('.hint'), motto = $('.motto'), ways = $$('.ways li'), ten = $('.ten'), mm = $$('.mm'), photo = $('.print img'), plates = $$('.plate');
+    let whole = true;                                                       // is everything that belongs into the picture in it? On a first visit that can take a moment, and the words wait for it
+    const show = () => { if (!photo.src) photo.src = photo.dataset.src; };
+    const flat = () => { show(); plates.forEach((i) => { if (!i.src) { i.loading = 'lazy'; i.src = '../assets/yao-flame/flat-' + i.dataset.flat + '.webp'; } }); };
+
+    const scene = Lab.scene({ canvas, load: ({ phone, still }) => import('../assets/yao-flame/scene.js').then((m) => m.createFlame(canvas, { phone, still, marks: MARKS, assets: '../assets/yao-flame/', onLabels, onWhole(all) { whole = all; update(); } })), onReady: update, onFail() { flat(); update(); } });
+    const place = Lab.place(scene, () => Lab.through(track), track);
+
+    /* the measures stand under the shafts wherever the camera is */
+    function onLabels(k, at) { if (at.some((v) => (0.5 - v.y * 0.5) * canvas.clientHeight > canvas.clientHeight - (innerHeight < 521 ? 60 : 100))) k = 0; mm.forEach((el, i) => { el.style.opacity = Math.abs(at[i].x) > 1 - 68 / canvas.clientWidth ? 0 : k.toFixed(3); /* a measure the edge of the screen would cut stays away */ if (k > 0) el.style.transform = `translate(${((at[i].x * 0.5 + 0.5) * canvas.clientWidth).toFixed(1)}px,${((0.5 - at[i].y * 0.5) * canvas.clientHeight).toFixed(1)}px) translate(-50%,0)`; }); }
+
+    function update() {
+      place(); const t = Lab.through(track), s = t * LAST, e = Lab.after(track, end); scene.set(t, e);
+      if (!scene.on) { flat(); mm.forEach((el) => { el.style.opacity = 0; }); body.classList.remove('at-end'); return; }
+      const tall = innerWidth < innerHeight * 1.02; for (const [el, a, b, c] of WORDS) el.classList.toggle('on', s >= a && s < (tall ? c : b) && (whole || s < 0.5));
+      hint.classList.toggle('on', s < 0.12 && !still); motto.classList.toggle('on', s >= 9.0 || still); ten.classList.toggle('empty', s >= (still ? 19.0 : 19.2)); if (s > 14) show();
+      ways.forEach((el, i) => el.classList.toggle('now', still || s >= MARKS.turns[i][0] - 0.05 && s < MARKS.turns[i][1] - 0.02));
+      const here = whole && e > (still ? 0.5 : 0.82) && end.querySelector('.big').getBoundingClientRect().top > (tall ? innerHeight * 0.50 : 70); end.classList.toggle('on', here); body.classList.toggle('at-end', here);      // it leaves before it would slide under the top bar
+    }
+    Lab.onScroll(update);
+  })();
+</script>
+
+</body>
+</html>

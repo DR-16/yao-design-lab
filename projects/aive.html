@@ -25,12 +25,12 @@
   "../assets/aive/forged.js": "../assets/aive/forged.js?v=f94e9812",
   "../assets/aive/scene.js": "../assets/aive/scene.js?v=c9414592",
   "../assets/aive/town.js": "../assets/aive/town.js?v=17138b12",
-  "../assets/lab/kit.js": "../assets/lab/kit.js?v=88244c24"
+  "../assets/lab/kit.js": "../assets/lab/kit.js?v=5d5fb5b1"
 } }
 </script>
 <link rel="modulepreload" href="https://unpkg.com/three@0.160.0/build/three.module.js" />
 <link rel="modulepreload" href="https://unpkg.com/three@0.160.0/examples/jsm/geometries/RoundedBoxGeometry.js" />
-<link rel="modulepreload" href="../assets/lab/kit.js?v=88244c24" />
+<link rel="modulepreload" href="../assets/lab/kit.js?v=5d5fb5b1" />
 <link rel="modulepreload" href="../assets/aive/scene.js?v=c9414592" />
 <link rel="modulepreload" href="../assets/aive/forged.js?v=f94e9812" />
 <link rel="modulepreload" href="../assets/aive/evening.js?v=dc23bc45" />
@@ -204,12 +204,12 @@
     .w-title, .lang-en .w-title { top: 76px; } .w-title h1 { font-size: min(13.4vw, 6.9vh, 92px); margin: 6px 0 8px; } .words p { font-size: max(16px, 2.2vw); line-height: 1.6; } .words .over { font-size: 14px; } br.wide { display: none; } .lang-en .w-title h1 { font-size: min(8.7vw, 6.6vh, 78px); }
     .w-who { top: 86px; } .w-night { top: 82px; }
     .w-title::before, .w-who::before, .w-night::before { content: ""; position: absolute; z-index: -1; inset: -90px -8vw -46px; background: linear-gradient(180deg, rgba(38, 18, 54, 0.62), rgba(38, 18, 54, 0.46) 74%, transparent); }
-    .side { top: auto; bottom: 0; height: 39.5vh; height: 39.5svh; min-height: 316px; align-content: start; left: 0; right: 0; padding: 26px var(--left) 84px; background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--tint) 94%, transparent) 14%, var(--tint) 40%); opacity: 0; transition: opacity 0.4s, --tint 0.9s; z-index: 5; width: auto; }
+    .side { top: auto; bottom: 0; height: 39.5vh; height: calc(39.5svh + 100lvh - 100svh); min-height: 316px; min-height: calc(316px + 100lvh - 100svh); align-content: start; left: 0; right: 0; padding: 26px var(--left) 84px; padding-bottom: calc(84px + 100lvh - 100svh); background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--tint) 94%, transparent) 14%, var(--tint) 40%); opacity: 0; transition: opacity 0.4s, --tint 0.9s; z-index: 5; width: auto; }
     .side[data-mood="play"] { --tint: #47203f; } .side[data-mood="cold"] { --tint: #1d2450; } .side[data-mood="hurt"] { --tint: #32204a; }      /* her lamp is out of the picture here, so the panel takes its colour */
     .side::before { display: none; } .side.on { opacity: 1; } .side h3 { font-size: min(6.9vw, 40px); margin: 5px 0 6px; } .lang-en .side h3 { font-size: min(6.7vw, 42px); } .side h3 br { display: none; } .side p { font-size: max(16px, 2.1vw); line-height: 1.56; } .side .over { font-size: 14px; } .side .note { margin-top: 6px; font-size: 15px; } .moods { margin-top: 11px; } .moods > span { padding: 3px 14px; }
     .dots4 { grid-row: 1; justify-self: end; align-self: center; margin: 0; }
     .end { padding-top: 60vh; } .end-in { width: auto; min-height: 100vh; min-height: 100svh; align-content: start; padding-top: 90px; } .end h2, .lang-en .end h2 { font-size: min(10vw, 5.6vh, 64px); margin-bottom: 10px; } .end p { font-size: max(16px, 2.1vw); line-height: 1.6; } .end .need { margin-top: 6px; font-size: 15px; } .go { margin: 16px 0 0; gap: 10px; } .end .lab-next { width: auto; padding: 5vh 0 6vh; }
-    .hint { bottom: 86px; }
+    .hint { bottom: 86px; bottom: calc(86px + 100lvh - 100svh); }      /* the room is as high as the glass, the buttons stand above Safari's bar: the line belongs above the buttons */
   }
   @media (max-aspect-ratio: 21/20) and (max-height: 700px) { .w-title, .lang-en .w-title { top: 62px; } .w-title::before { bottom: -96px; } .words p { line-height: 1.5; } }
   @media (max-width: 400px) { .side .over { font-size: 13px !important; } .dots4 { gap: 7px; } .dots4 i { width: 7px; height: 7px; } .dots4 i.now { width: 18px; } }

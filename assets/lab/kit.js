@@ -334,7 +334,7 @@ export function createStage(canvas, {
       const old = cur, oldE = curE, pull = still ? 1 : 1 - Math.exp(-dt * follow);
       cur += (goal - cur) * pull; curE += (goalE - curE) * pull;
       if (Math.abs(goal - cur) < 4e-5) cur = goal; if (Math.abs(goalE - curE) < 2e-4) curE = goalE;
-      const moved = cur - old, active = moved !== 0 || curE !== oldE || dirty; now.active = active; if (Math.abs(moved) + Math.abs(curE - oldE) > 1.5e-4) lastMove = ts;      // the last slow millimetres do not count idle = active ? 0 : idle + dt;
+      const moved = cur - old, active = moved !== 0 || curE !== oldE || dirty; now.active = active; if (Math.abs(moved) + Math.abs(curE - oldE) > 1.5e-4) lastMove = ts;      /* the last slow millimetres do not count */ idle = active ? 0 : idle + dt;
       if (!active && (still || opts.quiet)) return;
       // nobody scrolls: 30 pictures a second (or 60 / every), fewer the longer the page lies there; measured in time, because some screens run at 120
       if (idle > 1.5 && carry + dt < Math.max((opts.every || 2) / 60, idle > 120 ? 0.08 : idle > 45 ? 0.045 : 0) - 0.004) { carry += dt; return; }
@@ -428,9 +428,9 @@ export function createStage(canvas, {
     (function walk(o) { if (!o.visible) return; if (o.material && (!o.frustumCulled || !o.geometry || (mirror && o.layers.isEnabled(MIRROR)) || frustum.intersectsObject(o))) list.add(o); o.children.forEach(walk); })(scene);
     return list;
   }
-  /* a moment in which nobody scrolls (but do not wait for long) */
+  /* a moment in which nobody scrolls (but do not wait for long, and not at all while something is missing in the picture) */
   let lastMove = 0;
-  async function calm(patience = 400) { if (!patience) return rest(); const from = performance.now(); do await new Promise((ok) => (window.requestIdleCallback ? window.requestIdleCallback(ok, { timeout: 120 }) : setTimeout(ok, 30))); while (performance.now() - lastMove < 200 && performance.now() - from < patience); }
+  async function calm(patience = 400) { if (!patience) return rest(); const from = performance.now(); do await new Promise((ok) => (window.requestIdleCallback ? window.requestIdleCallback(ok, { timeout: 120 }) : setTimeout(ok, 30))); while (!(lacking && lacking.length) && performance.now() - lastMove < 200 && performance.now() - from < patience); }
   /* draw every kind of thing in there once, unseen; pause() is awaited before each portion; only(object) = not all of them;
      world, eye, samples: for things that live in a scene and a picture of their own */
   const shown = new Set(), mark = (o, samples = smooth) => samples + '|' + (shadows && o.castShadow) + '|' + kind(o);

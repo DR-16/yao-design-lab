@@ -11,7 +11,7 @@ const WORDS = [
   { en: ['Creation is how I learn', 'I was born in 2009. Since the age of fifteen, creating value has become one of the ways I define myself.'],
     cn: ['创造是我学习的方式', '我出生于 2009 年。从十五岁起，创造价值成为我定义自己的方式之一。'] },
   { en: ['“Don’t ever leave yourself behind today”', 'Each step forward helps build the future I want to live in: a world full of action. Right now, I am better.'],
-    cn: ['“别把今天的自己留在身后”', '每一步向前，都在搭建我想要生活的未来：一个充满行动的世界。此刻的我，更好了。'] },
+    cn: ['“别把今天的自己<wbr>留在身后”', '每一步向前，都在搭建我想要生活的未来：一个充满行动的世界。此刻的我，更好了。'] },
   { en: ['I am still figuring things out', 'This lab is a record of exploration, experiments and continuous learning.'],
     cn: ['我还在摸索', '这个实验室，是一份关于探索、实验与持续学习的记录。'] },
   { en: ['This is Daniel Rong', 'A young creator. A persistent builder. A teenager from West Vancouver. Still learning, still exploring, still building.'],
@@ -19,11 +19,11 @@ const WORDS = [
   { en: ['Ideas are usually invisible', 'Most ideas are never seen. This lab exists to make those ideas visible, to give them a place where they can be explored, questioned and shared.'],
     cn: ['想法通常是看不见的', '大多数想法从未被看见。这个实验室的存在，是为了让这些想法被看见，给它们一个可以被探索、被质疑、被分享的地方。'] },
   { en: ['Projects tell a different story', 'Finished work only shows the outcome. What interests me more is everything behind it: the experiments, revisions, failures and unexpected turns. This lab focuses on the process, not just the result.'],
-    cn: ['项目讲述的是另一种故事', '完成的作品只展示结果。我更感兴趣的是它背后的一切：实验、修改、失败，以及意料之外的转折。这个实验室关注的是过程，而不只是结果。'] },
+    cn: ['项目讲述的是<wbr>另一种故事', '完成的作品只展示结果。我更感兴趣的是它背后的一切：实验、修改、失败，以及意料之外的转折。这个实验室关注的是过程，而不只是结果。'] },
   { en: ['Different worlds can meet here', 'Badminton, business, artificial intelligence, photography, design and storytelling may seem unrelated. Yet within this space they can intersect, influence one another and become part of the same creative journey.'],
-    cn: ['不同世界可以在这里相遇', '羽毛球、商业、人工智能、摄影、设计、叙事，看似毫无关联。但在这个空间里，它们能彼此交汇、相互影响，成为同一段创作旅程的一部分。'] },
+    cn: ['不同世界可以<wbr>在这里相遇', '羽毛球、商业、人工智能、摄影、设计、叙事，看似毫无关联。但在这个空间里，它们能彼此交汇、相互影响，成为同一段创作旅程的一部分。'] },
   { en: ['This is an ongoing experiment', 'This is not the final version of a portfolio. It is an evolving laboratory of ideas. New projects will appear, old projects will be reimagined, and the experiment itself will continue to grow.'],
-    cn: ['这是一场持续进行的实验', '这不是一份作品集的最终版本。它是一个不断演化的想法实验室。新项目会出现，旧项目会被重新构想，实验本身也会继续生长。'] },
+    cn: ['这是一场<wbr>持续进行的实验', '这不是一份作品集的最终版本。它是一个不断演化的想法实验室。新项目会出现，旧项目会被重新构想，实验本身也会继续生长。'] },
 ];
 const LINES = [['Too many ideas…', '我经常思考很多'], ['Not everything becomes reality', '但并非所有都会成真'], ['However, the process changed me', '即使如此，过程改变了我'], ['So I built this lab', '于是我建造了这个实验室']];
 const LAST = {

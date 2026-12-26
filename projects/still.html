@@ -19,7 +19,7 @@
 { "imports": {
   "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
   "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/",
-  "../assets/lab/kit.js": "../assets/lab/kit.js?v=88244c24",
+  "../assets/lab/kit.js": "../assets/lab/kit.js?v=5d5fb5b1",
   "../assets/still/cloth.js": "../assets/still/cloth.js?v=a0c81ea0",
   "../assets/still/needle.js": "../assets/still/needle.js?v=6d4a338f",
   "../assets/still/scene.js": "../assets/still/scene.js?v=7fb3d512",
@@ -27,7 +27,7 @@
 } }
 </script>
 <link rel="modulepreload" href="https://unpkg.com/three@0.160.0/build/three.module.js" />
-<link rel="modulepreload" href="../assets/lab/kit.js?v=88244c24" />
+<link rel="modulepreload" href="../assets/lab/kit.js?v=5d5fb5b1" />
 <link rel="modulepreload" href="../assets/still/scene.js?v=7fb3d512" />
 <link rel="modulepreload" href="../assets/still/cloth.js?v=a0c81ea0" />
 <link rel="modulepreload" href="../assets/still/needle.js?v=6d4a338f" />
@@ -172,6 +172,7 @@
     .scene-on .end { align-items: flex-end; padding: 0 24px 22vh; }
     .lab-next { padding-bottom: 60px; } .foot { padding-bottom: 96px; }
   }
+  @media (max-width: 720px) and (max-height: 780px) { .scene-on .hint { display: none; } }      /* Safari's bars leave no room for it: it was printed over the line above */
   /* a phone on its side */
   @media (min-width: 721px) and (max-height: 520px) {
     .scene-on .hint { bottom: 16px; }

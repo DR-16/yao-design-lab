@@ -2,10 +2,10 @@
 (function () {
   'use strict';
   var $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
-  var clamp = Lab.clamp, ease = Lab.ease, END = 13, FIRST = 5;                       // the same units as in scene.js
+  var clamp = Lab.clamp, ease = Lab.ease, FIRST = 5;                                 // the same units as in scene.js
   var canvas = $('#lab'), poster = $('.poster'), burns = $('.burns'), works = $('.works'), contact = $('.contact');
   var words = [$('.w-yao'), $('.w-design'), $('.w-lab'), $('.slogan'), $('.whose')], lines = $$('.burns h2'), names = $$('.names b');
-  var items = $$('.work'), index = $$('.index a'), into = $('#into'), current = -1, u = 0, about = null, busy = false;
+  var items = $$('.work'), END = FIRST + items.length + 1, index = $$('.index a'), into = $('#into'), current = -1, u = 0, about = null, busy = false;
 
   Lab.lang();
 
@@ -16,7 +16,7 @@
     links.forEach(function (l) { if (l.sheet && l.media !== 'print') next(); else l.addEventListener('load', next); });      // the page itself stops waiting after 1.3 s, see index.html
   })();
 
-  /* where we are, in scene units: poster 0…1, lines 1…5, works 5…12, contact 12…13 */
+  /* where we are, in scene units: poster 0…1, lines 1…5, then one unit for every work, and one for the end */
   function when() {
     var y = window.scrollY, vh = window.innerHeight, a = burns.offsetTop, b = works.offsetTop, c = contact.offsetTop - vh, z = document.documentElement.scrollHeight - vh;
     if (y < a) return y / Math.max(1, a);
@@ -32,15 +32,22 @@
     canvas: canvas, phone: '(max-aspect-ratio: 1/1)',
     load: function (o) {
       return import('./scene.js').then(function (m) {
-        return m.createHome(canvas, { phone: o.phone, still: o.still, assets: 'assets/', works: items.map(function (el) { return { slug: el.dataset.work, element: ['economy', 'emotion', 'welfare', 'creative'].filter(function (k) { return el.classList.contains(k); })[0] }; }), onElements: showNames, onTime: words_ });
+        var c = m.createHome(canvas, { phone: o.phone, still: o.still, assets: 'assets/', works: items.map(function (el) { return { slug: el.dataset.work, element: ['economy', 'emotion', 'welfare', 'creative'].filter(function (k) { return el.classList.contains(k); })[0] }; }), onElements: showNames, onTime: words_ }); measure(c); return c;
       });
     },
     onReady: function (ctl) { furnish(ctl); settled(); },
     onFail: function () { var was = document.body.classList.contains('mode-about'); if (about) { about.close(); about = null; document.body.classList.remove('mode-about'); } update(); settled(); if (was) openAbout(0); },
   });
 
+  /* the picture makes room for the words: on a phone it ends where they begin, on a computer above the row of names. Safari's own bar shortens the pinned part but not the picture, so it has to be measured */
+  function measure(c) {
+    c = c && c.room ? c : scene.controller; var h = canvas.clientHeight, row = $('.index'); if (!c || !h) return;
+    c.room(Math.min.apply(null, items.map(function (el) { return el.offsetTop; })) / h, row.offsetParent ? row.offsetTop / h : 1, (row.parentNode.clientHeight - $('.contact-in').offsetHeight) / h);
+  }
+  window.addEventListener('resize', measure); document.addEventListener('ydl-lang', measure); if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', measure);
+
   /* the things arrive one after another once the first picture is up, the nearest first */
-  var THINGS = { 'ai-revolution': 'ai-revolution', compare: 'compare', aive: 'aive', 'gesture-core': 'gesture-core', 'lessons-in-chemistry': 'lessons-in-chemistry', 'whiskey-on-vinyl': 'whiskey-on-vinyl', still: 'still' };
+  var THINGS = { 'ai-revolution': 'ai-revolution', compare: 'compare', aive: 'aive', 'gesture-core': 'gesture-core', 'lessons-in-chemistry': 'lessons-in-chemistry', 'whiskey-on-vinyl': 'whiskey-on-vinyl', still: 'still', 'stock-agent': 'stock-agent', 'wrong-formula': 'wrong-formula', 'yao-flame': 'yao-flame' };
   function furnish(ctl) {
     var left = items.map(function (_, i) { return i; }), idle = window.requestIdleCallback || function (f) { return setTimeout(f, 60); };
     (function next() {
@@ -61,7 +68,7 @@
   function update() {
     if (document.body.classList.contains('mode-about')) return;                        // the room inside the rings has its own scroll
     u = moment() * END; scene.set(clamp(u / END));
-    if (!scene.on) { words.forEach(function (el) { if (el) el.style.cssText = ''; }); return; }
+    if (!scene.on) { words.forEach(function (el) { if (el) el.style.cssText = ''; }); document.body.classList.toggle('at-top', window.scrollY < 40); return; }
     if (!document.body.classList.contains('scene-lit')) words_(u);
   }
   /* a text is on only while the scroll AND the camera are at its place, or it comes before its picture and slides over it */
@@ -102,7 +109,7 @@
     var id = a.getAttribute('href').slice(1), n = items.findIndex(function (el) { return el.dataset.work === id; });
     e.preventDefault();
     if (id === 'about') return openAbout(0);
-    if (id === 'work') return goTo(whereIs(0));
+    if (id === 'work') n = 0;
     if (n >= 0) { if (!scene.on) return items[n].scrollIntoView(); return goTo(whereIs(n)); }
     goTo(id === 'contact' ? document.documentElement.scrollHeight : 0);
   });
